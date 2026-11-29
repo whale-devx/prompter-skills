@@ -4,6 +4,16 @@ The [November Codex trial](2026-11-30-codex.md) records an initial paired evalua
 
 A [separate balanced activation trial](2026-11-30-unseen-triggers.md) records eight unseen requests, including Thai prompts and a keyword control.
 
+A [paired clarification trial](results/2026-11-30-clarification.json) covers three previously unreported single-turn fixtures. The facilitator ran each request once per arm in fresh ephemeral read-only sessions from an empty working directory. Both arms received the same request and a text-only, no-tools instruction. The treatment also received the canonical skill text. The personal Prompter entry was disabled. The runs recorded no tool operations. This tests first-turn behavior. Native selection and downstream execution require separate evidence.
+
+| Fixture | Baseline | With skill |
+| --- | --- | --- |
+| Thai login request | Produced a Thai implementation prompt assuming repository access, with changes to sessions, UX and rate limiting before the symptom was known. | Asked in Thai about recipient, authorized scope and observed symptoms. Examples of possible causes were conditional. |
+| Database research | Produced a template requiring official sources, trade-offs and a proof of concept. The downstream researcher would clarify missing inputs. | Asked the requester about workload, hard constraints and decision priorities. It explained why those inputs matter. A requirement to cite supporting evidence remained unverified at this turn. |
+| Landing-page writing | Produced a downstream interview prompt that asked for audience, action and substantiation before drafting copy. | Asked the requester directly for audience, action, source copy and approved proof. Neither response invented a product benefit or testimonial. |
+
+The facilitator compared the labeled outputs to the existing fixture criteria. All three treatment answers asked the current user for clarification before drafting. All three baseline answers supplied a prompt immediately. This observation covers six responses from one model with no repeated trials or independent reviewer. The JSON preserves the answers, token counts and elapsed times for reanalysis.
+
 The fixture file [cases.json](cases.json) seeds behavior and activation tests. These are proposed expected outcomes, not actual outputs. The Python structural validator only checks fixture shape and skill packaging.
 
 ## Method
