@@ -126,4 +126,17 @@ With only the skill tool allowed, OpenCode sent the following request to a local
 
 The Qwen2.5 1.5B run exited 0. Its JSON event stream contained a step start and finish, with no skill tool event or visible reply. Qwen3 4B Instruct 2507 Q4_K_M completed the skill tool call with the name `prompter`. Its next request required 4,876 tokens and exceeded the server's 4,096-token context. The host exited 1 and eventually asked for smaller media attachments even though the request contained only text.
 
-With Ollama's server context set to 8,192 tokens, a fresh Qwen3 session completed the skill call and exited 0. Its English instruction preserved the Spanish caption, 15-word count and playful tone for children. It also required animals and adventure, narrowing the subject without user direction. One run per configuration establishes explicit invocation on the larger-context setup. Automatic activation and consistent adherence to scope remain open. See the [event types, tool results and final answers](../evals/results/opencode-local-invocation.json).
+With Ollama's server context set to 8,192 tokens, a fresh Qwen3 session completed the skill call and exited 0. Its English instruction preserved the Spanish caption, 15-word count and playful tone for children. It also required animals and adventure, narrowing the subject without user direction. One run per configuration establishes explicit invocation on the larger-context setup. This explicit request tested invocation. The automatic-selection trial below uses unnamed requests. See the [event types, tool results and final answers](../evals/results/opencode-local-invocation.json).
+
+### Automatic selection on OpenCode
+
+Six fresh OpenCode 1.19.6 sessions used local Qwen3 4B Instruct with an 8,192-token Ollama context. Each project contained Prompter and allowed only the skill tool. None of the requests named the skill. A completed tool event naming `prompter` counted as activation.
+
+| Request | Original description | Revised description |
+| --- | --- | --- |
+| Write a prompt for a translator to produce a playful 15-word Spanish caption | Answered directly | Loaded Prompter and returned the requested prompt |
+| Translate the word cat into Spanish | Answered directly | Answered directly |
+| Draft instructions to paste into a chat to list inventory titles in order | Untested | Returned usable instructions directly |
+| Alphabetize three words | Untested | Returned the sorted words directly |
+
+The revision names a prompt for another person or AI as a trigger, including when the brief is complete. The caption and translation requests guided the revision. The inventory and sorting requests were added afterward. The revised description triggered on one of two prompt requests and neither direct task. Each condition ran once. See the [requests, description change, tool events and answers](../evals/results/opencode-automatic-selection.json).

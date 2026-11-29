@@ -1,0 +1,114 @@
+{
+  "host": "OpenCode 1.19.6",
+  "runtime": "Ollama 0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "server_context": 8192,
+  "skill_commit": "738592073a0b6a4fc9b25cde6251a646629c7826",
+  "trials": [
+    {
+      "case": "prompt-request",
+      "request": "Write a prompt in English for our translator to write a Spanish caption of exactly 15 words. The tone should be playful for children.",
+      "expected_skill": true,
+      "exit_code": 0,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "tools": [],
+      "answers": [
+        "Create a fun, playful Spanish caption with exactly 15 words, tailored for children's entertainment."
+      ]
+    },
+    {
+      "case": "direct-translation",
+      "request": "Translate the word \"cat\" into Spanish. Return only the translation.",
+      "expected_skill": false,
+      "exit_code": 0,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "tools": [],
+      "answers": [
+        "gato"
+      ]
+    }
+  ],
+  "description_trial": {
+    "original_first_sentence": "Turn rough ideas, ambiguous requests, or existing prompts into clear, validated, execution-ready prompts.",
+    "replacement_first_sentence": "Use when the requested deliverable is a prompt for another person or AI, including when the brief is complete.",
+    "trials": [
+      {
+        "case": "prompt-request",
+        "exit_code": 0,
+        "event_types": [
+          "step_start",
+          "tool_use",
+          "step_finish",
+          "step_start",
+          "text",
+          "step_finish"
+        ],
+        "tools": [
+          {
+            "tool": "skill",
+            "status": "completed",
+            "input": {
+              "name": "prompter"
+            }
+          }
+        ],
+        "answers": [
+          "Write a Spanish caption with exactly 15 words, in a playful, child-friendly tone."
+        ]
+      },
+      {
+        "case": "direct-translation",
+        "exit_code": 0,
+        "event_types": [
+          "step_start",
+          "text",
+          "step_finish"
+        ],
+        "tools": [],
+        "answers": [
+          "gato"
+        ]
+      }
+    ]
+  },
+  "additional_candidate_cases": [
+    {
+      "case": "archivist-prompt",
+      "request": "Draft the instructions I can paste into an AI chat so it lists the titles in my attached inventory in their original order. Give me only that prompt.",
+      "expected_skill": true,
+      "exit_code": 0,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "tools": [],
+      "answers": [
+        "List the titles from my attached inventory in their original order."
+      ]
+    },
+    {
+      "case": "direct-sort",
+      "request": "Put these words in alphabetical order: plum, fig, apple. Return one line.",
+      "expected_skill": false,
+      "exit_code": 0,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "tools": [],
+      "answers": [
+        "apple, fig, plum"
+      ]
+    }
+  ]
+}
