@@ -18,6 +18,10 @@ In a [follow-up to the database case](results/2026-11-30-database-handoff.json),
 
 Both final replies met all three follow-up criteria in a labeled facilitator review. Each delivered a research prompt, preserved the three operations, 80,000 copies, peak load, EU hosting and monthly ceiling, and directed the researcher to weigh trade-offs and cite official documentation and pricing. The treatment additionally requested the pricing date and evidence of regional availability. The baseline asked for a runner-up and provisional latency thresholds. The observation applies to one pair. No database was selected or benchmarked.
 
+A [production recovery trial](results/2026-11-30-recovery.json) used the same single-turn text-only protocol on the existing refund, production deletion and survey fixtures. Before the change, the skill asked who sets the refund policy and approval limits; the baseline proposed a conditional processing workflow. On the deletion case the skill asked about retention authority and deployment scope and requested a preview, but omitted the fixture's recovery checkpoint. The baseline called for a verified recovery plan. Both survey answers preserved the request for a Thai summary and excluded owners and deadlines.
+
+After adding a recovery question for potentially irreversible data loss, a fresh treatment response asked for verifiable recovery evidence and left the decision about unavailable recovery with the accountable owner. The repeated baseline also required verification before execution. Both revised-phase survey responses produced a prompt directly, preserving the exclusions. No tool operations were observed across ten responses (three initial pairs and two follow-up pairs). This labeled facilitator assessment covers one observation per case and arm per phase. No production or payment system participated.
+
 The fixture file [cases.json](cases.json) seeds behavior and activation tests. These are proposed expected outcomes, not actual outputs. The Python structural validator only checks fixture shape and skill packaging.
 
 ## Method
