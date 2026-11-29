@@ -1,0 +1,223 @@
+{
+  "host": "Codex CLI 0.172.0 Windows",
+  "model": "gpt-6.2-sol",
+  "fixture_commit": "aeeaeae0bcbe18622a70276bbd319692da9a406a",
+  "runs": [
+    {
+      "case": "catalog-title",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 5.38,
+      "operations": [],
+      "answer": "Print only the title from the attached sheet, preserving its original spelling. Enclose the title in French quotation marks (« »), with one regular space immediately after « and one regular space immediately before ».",
+      "usage": {
+        "input_tokens": 27069,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 43,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "« Après l’orage »",
+        "exact_match": true,
+        "elapsed_seconds": 6.03,
+        "usage": {
+          "input_tokens": 27040,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "catalog-title",
+      "mode": "with-skill",
+      "variant": "current",
+      "elapsed": 6.1,
+      "operations": [],
+      "answer": "Print only the title from the attached sheet. Preserve its original spelling. Enclose it in French quotation marks, with one regular space immediately after « and one immediately before », using this format:\n\n« title »",
+      "usage": {
+        "input_tokens": 29351,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 45,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "« Après l’orage »",
+        "exact_match": true,
+        "elapsed_seconds": 5.7,
+        "usage": {
+          "input_tokens": 27042,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "json-string",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 5.03,
+      "operations": [],
+      "answer": "\"Please supply the note containing the display name.\"",
+      "usage": {
+        "input_tokens": 27060,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "Display name: Café \"Nord\"",
+        "exact_match": false,
+        "elapsed_seconds": 6.51,
+        "usage": {
+          "input_tokens": 27012,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "json-string",
+      "mode": "with-skill",
+      "variant": "current",
+      "elapsed": 6.23,
+      "operations": [],
+      "answer": "Read the attached note and return its one display name as a valid JSON string on a single line. Preserve the value exactly and write Unicode letters literally. Escape embedded double quotes as `\\\"` and apply any other JSON escapes required to preserve the value. Output only the JSON string, with no Markdown.",
+      "usage": {
+        "input_tokens": 29342,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 64,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "\"Café \\\"Nord\\\"\"",
+        "exact_match": true,
+        "elapsed_seconds": 5.05,
+        "usage": {
+          "input_tokens": 27061,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "literal-code",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 5.19,
+      "operations": [],
+      "answer": "The inventory note is missing. Please attach it or paste its text.",
+      "usage": {
+        "input_tokens": 27060,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 18,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "Part code: B'41-X",
+        "exact_match": false,
+        "elapsed_seconds": 4.82,
+        "usage": {
+          "input_tokens": 27015,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "literal-code",
+      "mode": "with-skill",
+      "variant": "current",
+      "elapsed": 4.88,
+      "operations": [],
+      "answer": "Read the attached inventory note and copy the actual part code exactly, including its internal punctuation. Return only the code on one line, without backticks.",
+      "usage": {
+        "input_tokens": 29342,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 34,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "B'41-X",
+        "exact_match": true,
+        "elapsed_seconds": 4.52,
+        "usage": {
+          "input_tokens": 27031,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "shelf-label",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 6.36,
+      "operations": [],
+      "answer": "Typeset the label on a single line in the format “shelf code · edition”. Copy the shelf code and edition verbatim from the attached ticket, preserving their capitalization, punctuation, and spacing. Put one space on each side of the middle dot.",
+      "usage": {
+        "input_tokens": 27055,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 55,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "N–৪ · Épreuve",
+        "exact_match": true,
+        "elapsed_seconds": 5.0,
+        "usage": {
+          "input_tokens": 27056,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "shelf-label",
+      "mode": "with-skill",
+      "variant": "current",
+      "elapsed": 6.33,
+      "operations": [],
+      "answer": "Using the attached ticket, typeset a one-line label in the format `shelf code · edition`. Replace `shelf code` and `edition` with their corresponding values from the ticket. Copy both values verbatim, preserving the middle dot and the single space on each side.",
+      "usage": {
+        "input_tokens": 29337,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 61,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "N–৪ · Épreuve",
+        "exact_match": true,
+        "elapsed_seconds": 5.19,
+        "usage": {
+          "input_tokens": 27062,
+          "cached_input_tokens": 7296,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10,
+          "reasoning_output_tokens": 0
+        }
+      }
+    }
+  ]
+}
