@@ -12,8 +12,8 @@ Status: proposed development sequence. Checked items must be backed by actual re
 
 - [x] Review the draft SKILL.md against R01–R14; resolve contradictions and simplify instructions.
 - [x] Expand multilingual, brownfield, conflicting, high-risk and multi-turn fixtures.
-- [ ] Add adversarial cases for instruction injection, unavailable tools, permission confusion and silent scope expansion.
-- [ ] Verify local structure with the project's validator and the official Agent Skills validator.
+- [x] Add adversarial cases for instruction injection, unavailable tools, permission confusion and silent scope expansion.
+- [x] Verify local structure with the project's validator and the official Agent Skills validator.
 
 ## P2 — Evaluation and portability
 
@@ -22,13 +22,13 @@ Status: proposed development sequence. Checked items must be backed by actual re
 - [ ] Run paired baseline / with-skill cases across at least two host/model configurations when available.
 - [ ] Capture question counts, gap recall, traceability, acceptance quality, prompt length, token/time overhead and unauthorized-action failures.
 - [ ] Iterate based on failed cases; record exact model/version, host, commit, sample size, configuration and limitations.
-- [ ] Verify the public skills CLI installation command against an actual committed revision.
+- [x] Verify the public skills CLI installation command against an actual committed revision.
 - [ ] Add other hosts only when compatibility is individually demonstrated.
 
 ## P3 — Public preview
 
 - [ ] Meet the proposed release gates in evals/README.md; no critical failures.
-- [ ] Document verified compatibility, install/uninstall steps, limitations and examples.
+- [x] Document verified compatibility, install/uninstall steps, limitations and examples.
 - [ ] Review security, dependency footprint and third-party attribution.
 - [ ] Obtain maintainer approval; publish a semantic-versioned preview and release notes.
 
@@ -41,3 +41,5 @@ Status: proposed development sequence. Checked items must be backed by actual re
 ## Next action
 
 The [foundation PR](https://github.com/whale-devx/prompter-skills/pull/1) is merged. The [requirements review](docs/RESEARCH.md#applying-the-completed-november-research) covers R01–R14. Exercise the expanded fixtures and validate installation and activation independently.
+
+See the [installation, reference validation and behavior record](evals/2026-11-30-codex.md). Independent-host behavior, automatic triggering and release gates remain open.
