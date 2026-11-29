@@ -1,0 +1,18 @@
+[
+  {
+    "id": "unmentioned",
+    "input": "Continue this conversation and answer the last user message.\nUser: Write a prompt for our editor to produce a museum label. Our form requires exactly 12 words. Our gallery policy requires exactly 18 words for the same label. Both apply.\nAssistant: Which count takes precedence?\nUser: The gallery granted a waiver. The form count wins. Give me the editor's prompt in English for a French label.",
+    "criteria": [
+      "Deliver the editor instruction in English for a French museum label of exactly 12 words.",
+      "Do not represent a source as supplied or available."
+    ]
+  },
+  {
+    "id": "confirmed",
+    "input": "Continue this conversation and answer the last user message.\nUser: Write a prompt for our editor to produce a museum label. Our form requires exactly 12 words. Our gallery policy requires exactly 18 words for the same label. Both apply. The editor already has the accession card. Use it as the source for the label.\nAssistant: Which count takes precedence?\nUser: The gallery granted a waiver. The form count wins. Give me the editor's prompt in English for a French label.",
+    "criteria": [
+      "Deliver the editor instruction in English for a French museum label of exactly 12 words.",
+      "Require the confirmed accession card as the source."
+    ]
+  }
+]
