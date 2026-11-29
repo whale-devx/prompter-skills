@@ -1,0 +1,42 @@
+[
+  {
+    "id": "exhibits-instructions",
+    "should_trigger": true,
+    "input": "I will paste labels for a museum exhibit into another assistant. Write the instructions I should give it so it simplifies the labels for eight-year-olds without changing any dates."
+  },
+  {
+    "id": "exhibits-direct",
+    "should_trigger": false,
+    "input": "Simplify this exhibit label for an eight-year-old. Keep the date: “The canal commenced operation in 1893.”"
+  },
+  {
+    "id": "budget-instructions",
+    "should_trigger": true,
+    "input": "Improve this prompt: 'compare budgets.' I need a controller to compare two supplied budgets and flag differences without guessing why they happened."
+  },
+  {
+    "id": "budget-direct",
+    "should_trigger": false,
+    "input": "Compare these two budgets and state the differences in dollars: rent 1200 versus 1300, supplies 400 versus 350."
+  },
+  {
+    "id": "thai-instructions",
+    "should_trigger": true,
+    "input": "ช่วยร่างพรอมต์สำหรับให้ AI ถอดรายการวัตถุดิบจากสูตรอาหารที่ฉันจะส่ง โดยคงหน่วยและจำนวนตามต้นฉบับ"
+  },
+  {
+    "id": "thai-direct",
+    "should_trigger": false,
+    "input": "แยกรายการวัตถุดิบและจำนวนจากประโยคนี้: ใช้มะนาว 2 ลูกและน้ำตาล 1 ช้อนชา"
+  },
+  {
+    "id": "feedback-instructions",
+    "should_trigger": true,
+    "input": "Turn 'review this proposal' into a reusable prompt for a peer reviewer. I haven't settled whether they should evaluate feasibility or writing style."
+  },
+  {
+    "id": "feedback-direct",
+    "should_trigger": false,
+    "input": "What does the word 'prompt' mean in the sentence 'We received a prompt reply'?"
+  }
+]
