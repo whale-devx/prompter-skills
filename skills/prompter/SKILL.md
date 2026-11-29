@@ -56,7 +56,7 @@ Check the intended recipient's capabilities, inputs, permissions and verificatio
 
 ## 5. Generate the prompt
 
-Return exactly one copy-ready prompt when the requirements are sufficiently clear. Adapt detail to the task, language and target agent. Use ordinary Markdown or plain text; no provider-specific syntax is necessary. Include only applicable sections:
+Return exactly one copy-ready prompt when the requirements are sufficiently clear. Adapt detail to the task, language and target agent. Use ordinary Markdown or plain text; no provider-specific syntax is necessary. For a complete brief, start with the user's wording. Change only what the recipient needs to use it directly: address the recipient, carry over source references, and keep the specified deliverables, conditions and authority. Treat verification as your own comparison against the brief. A new downstream obligation needs an explicit requirement or a concrete feasibility reason. For more complex handoffs, include only applicable sections:
 
 - Context and objective
 - Available inputs and source of truth

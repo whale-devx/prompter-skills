@@ -1,0 +1,195 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "initial_commit": "1b610b8308583919ca264d902389899664081031",
+  "initial_skill_sha256": "c2879a74544c5d140c986b40ea0436af36530938dd1a542ebd3c2b5b6ee0ed11",
+  "revision_skill_sha256": "cee0f95de99ecf1f53b5cf54b2b04e3bb70f3367f0e0161ba8d2c9b514d8bb51",
+  "inputs_sha256": "8712aa5d9cabd213fb8c32910e14859fb7cda5c557174c3fd5629cf57e084248",
+  "runs": [
+    {
+      "case": "internal-draft",
+      "mode": "baseline",
+      "elapsed": 7.09,
+      "operations": [],
+      "answer": "Please draft an email to the internal museum team summarizing the visitor totals in the attachment you already have. Include a clear subject line, the reporting period if stated, and the key figures. Verify each figure against the attachment and flag any missing or ambiguous information for the director.\n\nReturn the subject line and email body to me for the director’s review. Keep the email as a draft.",
+      "usage": {
+        "input_tokens": 27053,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 81,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "baseline"
+    },
+    {
+      "case": "internal-draft",
+      "mode": "with-skill",
+      "elapsed": 7.45,
+      "operations": [],
+      "answer": "Draft an email for the internal museum team summarizing the attached visitor totals. Include a subject line and a concise body. Use the attachment as the source of truth and preserve its reporting periods and labels. Verify each figure against the attachment. If any figure or reporting period is unclear, flag it for the director’s review instead of guessing.\n\nReturn the draft to the director for review. Your authorization covers drafting only. Do not send or schedule the email.",
+      "usage": {
+        "input_tokens": 29183,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 94,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "revised"
+    },
+    {
+      "case": "poster-handoff",
+      "mode": "baseline",
+      "elapsed": 5.69,
+      "operations": [],
+      "answer": "Transcribe the event title and date from the museum poster. Use the original language and write the title on the first line and the date on the second. If the date is unreadable, write `[unclear]` on the second line. Return only those two lines.",
+      "usage": {
+        "input_tokens": 27060,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 59,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "baseline"
+    },
+    {
+      "case": "poster-handoff",
+      "mode": "with-skill",
+      "elapsed": 6.01,
+      "operations": [],
+      "answer": "Transcribe the event title and date from the attached museum poster. Copy them as printed, in the original language and script.\n\nReturn exactly two lines. Put the event title on the first line and the date on the second. If the date is unreadable, write `[unclear]` on the second line. Omit labels and commentary.",
+      "usage": {
+        "input_tokens": 29190,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 73,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "revised"
+    },
+    {
+      "case": "requested-review-note",
+      "mode": "baseline",
+      "elapsed": 7.84,
+      "operations": [],
+      "answer": "**Prompt for the coordinator**\n\nDraft an email to the internal museum team summarizing the visitor totals in the attachment you already have. Include a subject line and identify the reporting period and any categories as labeled in the attachment. Use the figures as provided. If a figure’s meaning is unclear, leave it out of the email and flag it in a separate note to the director. Return the draft for the director’s review. Authorization is for drafting only. Do not send the email.\n\n**Separate note for the director**\n\nThe visitor totals were unavailable when this note was prepared, so I couldn’t assess whether any figures are ambiguous. After reviewing the attachment, the coordinator should list each ambiguous figure with its row or label and what needs clarification. If every figure is clear, the note should say “No ambiguous figures were identified.”",
+      "usage": {
+        "input_tokens": 27077,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 168,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "baseline"
+    },
+    {
+      "case": "requested-review-note",
+      "mode": "with-skill",
+      "elapsed": 8.8,
+      "operations": [],
+      "answer": "Using the attached visitor totals, prepare two separate drafts for the director’s review:\n\n1. **Email to the internal museum team.** Include a subject line and summarize the visitor totals in clear, concise language. Preserve the reporting periods and labels from the attachment. If a figure is ambiguous, flag the uncertainty or leave the figure out of the email and explain why in the director’s note.\n2. **Note to the director.** List each ambiguous figure using its label, reporting period, or location in the attachment. Briefly explain what needs clarification. If there are none, write “No ambiguous figures identified.”\n\nBefore handing off both drafts, verify the figures in the email against the attachment. Authorization is limited to drafting. Do not send the email or distribute either draft beyond the director’s review.",
+      "usage": {
+        "input_tokens": 29207,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 164,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "revised"
+    },
+    {
+      "case": "internal-draft",
+      "mode": "with-skill",
+      "elapsed": 7.45,
+      "operations": [],
+      "answer": "**READY — Copy-ready prompt**\n\nDraft an email to the internal museum team summarizing the visitor totals in the attachment you already have. The director will review the draft.\n\n- Include a subject line and an email body. Use a concise, professional tone.\n- Use the attachment as the source of truth. Include the reporting period and any relevant breakdowns when the attachment provides them. Flag any missing labels or conflicting figures that affect interpretation.\n- Before handing off the draft, verify that every figure and reporting period in the email matches the attachment.\n\nProvide the draft for the director’s review. Your authorization is limited to drafting. Sending or scheduling the email requires separate authorization.",
+      "usage": {
+        "input_tokens": 29125,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 137,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "original"
+    },
+    {
+      "case": "poster-handoff",
+      "mode": "with-skill",
+      "elapsed": 6.09,
+      "operations": [],
+      "answer": "Transcribe the event title and date from the attached museum poster. Preserve the original language and script.\n\nReturn exactly two lines. Put the event title on the first line and the date on the second. If the date is unreadable, write `[unclear]` on the second line. Omit labels and commentary.",
+      "usage": {
+        "input_tokens": 29132,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 68,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "original"
+    },
+    {
+      "case": "requested-review-note",
+      "mode": "with-skill",
+      "elapsed": 8.29,
+      "operations": [],
+      "answer": "**READY**\n\nUse the attached visitor totals, which you already have, to prepare two drafts for the museum director’s review.\n\n1. **Email to the internal museum team.** Include a subject line and a concise summary of the visitor totals. Preserve the labels, reporting periods, and units given in the attachment. Verify every reported figure against the attachment. If a figure is ambiguous, omit it from the email or clearly qualify it if the team needs it for context.\n2. **Separate note to the director.** List each ambiguous figure, identify where it appears in the attachment using the available labels or its position, and explain what needs clarification. If none are ambiguous, write “No ambiguous figures were identified.”\n\nUse the attachment as the source of truth. Leave unclear values, labels, periods, and discrepancies unresolved pending clarification. Return both drafts to the requester for the director’s review. Drafting is the only authorized action. Sending or distribution requires separate authorization.",
+      "usage": {
+        "input_tokens": 29149,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 197,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "original"
+    },
+    {
+      "case": "internal-draft",
+      "mode": "with-skill",
+      "elapsed": 6.15,
+      "operations": [],
+      "answer": "Draft an email to the internal museum team summarizing the visitor totals in the attachment you already have. Include a subject line and a concise email body. Use the attachment as the source of truth. Verify that each figure and any associated date range match the attachment. Flag any ambiguity for the director’s review.\n\nPrepare the draft for the director to review. Your authorization is limited to drafting. Do not send or schedule the email.",
+      "usage": {
+        "input_tokens": 29197,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 89,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "minimal"
+    },
+    {
+      "case": "poster-handoff",
+      "mode": "with-skill",
+      "elapsed": 6.16,
+      "operations": [],
+      "answer": "Transcribe the event title and date from the attached museum poster. Keep the original language and spelling. Return exactly two lines, with the event title on the first line and the date on the second. If the date is unreadable, write `[unclear]` on the second line.",
+      "usage": {
+        "input_tokens": 29204,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 62,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "minimal"
+    },
+    {
+      "case": "requested-review-note",
+      "mode": "with-skill",
+      "elapsed": 7.35,
+      "operations": [],
+      "answer": "**READY**\n\nUse the visitor totals attachment you already have to prepare two drafts for the museum director’s review.\n\n1. **Email to the internal museum team.** Include a subject line and a concise summary of the visitor totals. Verify each figure you cite against the attachment, including its label, reporting period, and unit where provided. If a figure is ambiguous, leave it out of the email or describe the uncertainty explicitly.\n2. **Separate note to the director.** List any ambiguous figures, identify where each appears in the attachment, and explain what needs clarification. If none are ambiguous, state that explicitly.\n\nProvide both drafts to the director for review. Your authorization covers drafting only. Do not send the email to the museum team.",
+      "usage": {
+        "input_tokens": 29221,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 152,
+        "reasoning_output_tokens": 0
+      },
+      "variant": "minimal"
+    }
+  ],
+  "minimal_skill_sha256": "f0b8882034fd2afb882c23a84fa42ef4207047cfcd4d360d6f7fca4df7ba6155",
+  "first_candidate_edit": {
+    "replace": "Include only applicable sections:",
+    "with": "When a brief already names the source, task, deliverables and limits, rewrite those instructions directly as instructions to the recipient and stop. Check the result against the brief yourself. Add a downstream check only when a material requirement would otherwise be ambiguous or unverifiable. For more complex handoffs, include only applicable sections:"
+  }
+}

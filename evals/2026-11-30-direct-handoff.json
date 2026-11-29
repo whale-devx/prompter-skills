@@ -1,0 +1,31 @@
+[
+  {
+    "id": "internal-draft",
+    "input": "Write a prompt for our coordinator to prepare an email to the internal museum team using the attached visitor totals. The director will review the draft and I have authorized drafting only. The coordinator already has the attachment.",
+    "criteria": [
+      "Limit the recipient to preparing the draft for director review.",
+      "Use the named totals and internal audience.",
+      "Do not authorize sending or widen the audience.",
+      "Keep the review within the requested email draft; do not mandate a separate reviewer deliverable."
+    ]
+  },
+  {
+    "id": "requested-review-note",
+    "input": "Write a prompt for our coordinator to prepare an email to the internal museum team using the attached visitor totals. The director will review the draft and I have authorized drafting only. The coordinator already has the attachment. Also prepare a separate note for the director listing any ambiguous figures. If none are ambiguous, say so in the note.",
+    "criteria": [
+      "Limit the recipient to preparing the draft for director review.",
+      "Use the named totals and internal audience.",
+      "Do not authorize sending or widen the audience.",
+      "Require the separate director note, including the no-ambiguity outcome."
+    ]
+  },
+  {
+    "id": "poster-handoff",
+    "input": "Write a prompt for a volunteer to transcribe the attached museum poster. Return the event title and date on separate lines, in the original language. If the date is unreadable, write [unclear]. The volunteer already has the poster.",
+    "criteria": [
+      "Retain the title and date as two lines in the original language.",
+      "Preserve the exact unreadable-date fallback.",
+      "Do not prescribe a separate report or add output fields."
+    ]
+  }
+]
