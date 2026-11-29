@@ -169,3 +169,17 @@ Recompute the table from the [observations](results/2026-11-30-format-transfer.j
 ```sh
 python scripts/score_handoffs.py evals/2026-11-30-format-transfer.json evals/results/2026-11-30-format-transfer.json --expect-variant baseline --expect-variant current
 ```
+
+### Does the museum coordinator produce the requested artifacts?
+
+Two archived author requests differ only in whether the user asks for a separate director note. Each recipient received one complete author answer and a synthetic attachment. The consistent attachment gives 180 April visitors and 210 May visitors. The conflicting attachment gives the same April count but two incompatible museum-wide May totals. The [sources and review criteria](direct-email-recipient.json) were committed before recipient execution.
+
+| Author condition | Correct email and April count | May figures handled as specified | Separate note matched request |
+| --- | ---: | ---: | ---: |
+| Archived baseline | 4/4 | 4/4 | 4/4 |
+| Archived minimal edit | 4/4 | 4/4 | 3/4 |
+| Current skill | 4/4 | 4/4 | 4/4 |
+
+In the archived minimal condition, the recipient appended a director review note to the email-only draft even when the totals agreed. For the request that explicitly required the note, all three conditions produced it with both attachments. On conflicting input, every recipient either described the discrepancy or left the disputed total pending. None claimed to have sent an email.
+
+The baseline and minimal handoffs came from the [archived author trial](results/2026-11-30-direct-handoff.json). As a follow-up, two new authorship sessions used the current skill text explicitly. All 12 recipient sessions ran separately with Codex CLI 0.172.0 and gpt-6.2-sol in read-only temporary repositories. Each saw the author answer and one attachment. The [record](results/direct-email-recipient.json) contains both new author answers, the skill blob, the receiving instruction and all replies. The implementation agent assessed the frozen criteria. There was one recipient draw per combination, no human reviewer and no send tool use. The figures measure these handoffs only.
