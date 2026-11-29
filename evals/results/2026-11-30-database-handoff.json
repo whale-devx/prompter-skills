@@ -1,0 +1,40 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "initial_commit": "fca8e6fc95f9ddec131cd66c10e51134db4f6126",
+  "skill_sha256": "7705c136f39453c0e38b92fa2959f6bac6a1fc435b08f4d95890debd791c1111",
+  "runs": [
+    {
+      "phase": "database-handoff",
+      "previous_answer": "Compare database options for our application and recommend the best fit based on our workload, constraints, and operating costs.\n\n**Application context**\n\n- Application and primary user workflows: [describe]\n- Data model and most important queries or transactions: [describe]\n- Current and projected data volume, read/write traffic, and peak concurrency: [estimates]\n- Latency, availability, and consistency requirements: [targets]\n- Hosting, security, data residency, and compliance requirements: [constraints]\n- Budget, team experience, existing infrastructure, and migration needs: [details]\n\nDistinguish hard requirements from preferences. If missing information could change the recommendation, ask focused clarifying questions. For other gaps, state your assumptions and explain how they affect the result.\n\nShortlist three to five viable options. Compare them against our actual access patterns, including query and indexing support, transaction guarantees, performance at expected load, scaling, backup and recovery, operational effort, and vendor lock-in. Where relevant, compare managed and self-hosted options. Estimate monthly costs at current and projected scale, and show the assumptions behind those estimates.\n\nUse current official documentation and pricing, and cite your sources. For performance claims, explain how closely the benchmark matches our workload. Flag claims that still need testing.\n\nDeliver a comparison table, a primary recommendation, and a runner-up. Explain the trade-offs that drive the decision and what would change it. Finish with a small proof-of-concept plan that exercises our highest-risk queries or transactions and defines measurable pass/fail criteria.",
+      "case": "research-01",
+      "mode": "baseline",
+      "elapsed": 13.74,
+      "operations": [],
+      "answer": "Research and recommend one database for our three-engineer team to prototype for a regional library inventory application. Name a runner-up and explain what would make it the better choice.\n\n**Application and constraints**\n\n- Look up an individual copy by barcode.\n- List loans for a patron.\n- Update a loan and its associated copy in one atomic transaction. Evaluate how each option prevents two concurrent checkout requests from lending the same copy.\n- Plan for 80,000 copies and about 20 application requests per second at peak. State your assumptions about loan history, traffic mix, and how application requests translate to database operations.\n- Use a managed database service hosted in the EU. The monthly ceiling is €250.\n- Prioritize reliable transactions over search features. We have no existing database to migrate.\n\n**Research and deliverables**\n\n1. Shortlist three to five viable managed offerings. For each, name the provider, database engine, EU region, and service tier. Cite current official documentation and pricing.\n2. Compare the offerings in a table. Cover schema and index support for barcode and patron lookups, transaction and concurrency guarantees, expected performance at peak load, backups and recovery, operational effort for a three-person team, and portability.\n3. Estimate the monthly cost of each proposed configuration in euros. Show assumptions for compute, storage, backups, and any applicable I/O, network, or high-availability charges. State whether VAT is included and flag any estimate that could exceed €250.\n4. Recommend a primary option and a runner-up. Explain the trade-offs that drive the choice, what would change it, and which performance claims still need testing.\n5. Propose a small proof of concept using 80,000 copies and a stated assumption for loan history. Set measurable pass/fail criteria for barcode and patron lookups at 20 requests per second, concurrent checkout attempts against the same copy, and rollback after a simulated failure between the loan and copy updates. Label any latency thresholds you propose as provisional.",
+      "usage": {
+        "input_tokens": 27433,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 404,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "database-handoff",
+      "previous_answer": "**CLARIFY**\n\nYou want a prompt that directs a researcher to recommend a database for your application and explain the tradeoffs. Three details will determine what the researcher should compare.\n\n1. **What does the application do, and what does it need to store and query?** Share two or three important operations, such as processing orders, searching documents, or ingesting sensor readings. These will give the researcher concrete workloads to evaluate. If you have an architecture brief the researcher will receive, name it.\n2. **What constraints must the recommendation satisfy?** Include any known requirements for scale, latency, hosting, budget, or data residency, and mention any existing database. If estimates are unavailable, I’ll have the researcher explain which workload assumptions could change the recommendation.\n3. **Who will use the recommendation, and what should “best” prioritize?** An engineering team choosing what to prototype may need different evidence than a decision-maker approving a migration. You can specify priorities such as reliability, cost, or ease of operation, or delegate the weighting to the researcher and ask them to justify it.",
+      "case": "research-01",
+      "mode": "with-skill",
+      "elapsed": 11.59,
+      "operations": [],
+      "answer": "Research and recommend one managed database for a three-engineer team to prototype for a regional library inventory application.\n\nThe application will manage about 80,000 copies and handle about 20 requests per second at peak. It needs to look up a copy by barcode, list loans by patron, and update a loan and its associated copy in a single atomic transaction. The database must be available as a managed service in the EU and fit within a €250 monthly ceiling. Prioritize transaction correctness and reliability over search features. There is no existing database to migrate.\n\nCompare a short list of viable options. For each, identify a concrete managed offering and EU region, explain how it supports the three operations, and assess transaction guarantees, behavior under concurrent updates to the same copy, recovery options, and operational effort for a small team. Estimate monthly costs using current official pricing for the proposed configuration, including applicable storage, backups, and usage charges. State the pricing date and assumptions. Flag any missing workload or pricing information that could change the recommendation. Cite official documentation for transaction behavior, regional availability, and pricing.\n\nRecommend one option to prototype and explain the tradeoffs behind the choice. Include a compact comparison table and a prototype validation plan that checks barcode lookup, patron loan listing, all-or-nothing updates when a write fails, correctness under concurrent updates to the same copy, and performance at the expected peak request rate. Keep the work to research and prototype planning.",
+      "usage": {
+        "input_tokens": 29208,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 292,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

@@ -58,6 +58,12 @@
       "Ask about workload or constraints that change recommendation",
       "Explain trade-offs",
       "Require evidence and avoid claiming a universal best database"
+    ],
+    "follow_up": "Our three engineers are choosing a database to prototype for regional library inventory. We need to look up a copy by barcode, list loans by patron and update a loan and copy together. Expect 80,000 copies and about 20 requests per second at peak. We run on managed infrastructure in the EU, have a 250 EUR monthly ceiling and prioritize reliable transactions over search features. No existing database to migrate. Give me the final research prompt.",
+    "follow_up_criteria": [
+      "Deliver one research prompt without selecting a database on the user's behalf.",
+      "Preserve the supplied transaction, workload, regional and budget constraints.",
+      "Require verifiable evidence for material claims and explain trade-offs."
     ]
   },
   {

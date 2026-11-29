@@ -14,6 +14,10 @@ A [paired clarification trial](results/2026-11-30-clarification.json) covers thr
 
 The facilitator compared the labeled outputs to the existing fixture criteria. All three treatment answers asked the current user for clarification before drafting. All three baseline answers supplied a prompt immediately. This observation covers six responses from one model with no repeated trials or independent reviewer. The JSON preserves the answers, token counts and elapsed times for reanalysis.
 
+In a [follow-up to the database case](results/2026-11-30-database-handoff.json), each arm received its own verbatim first reply, the original request and the same new library workload. The follow-up and its three criteria were fixed before generation. Each replay ran in a fresh ephemeral session with the same model, wrapper and skill revision as the first-turn trial; neither session called a tool. This reconstructs the visible conversation and does not measure native session memory.
+
+Both final replies met all three follow-up criteria in a labeled facilitator review. Each delivered a research prompt, preserved the three operations, 80,000 copies, peak load, EU hosting and monthly ceiling, and directed the researcher to weigh trade-offs and cite official documentation and pricing. The treatment additionally requested the pricing date and evidence of regional availability. The baseline asked for a runner-up and provisional latency thresholds. The observation applies to one pair. No database was selected or benchmarked.
+
 The fixture file [cases.json](cases.json) seeds behavior and activation tests. These are proposed expected outcomes, not actual outputs. The Python structural validator only checks fixture shape and skill packaging.
 
 ## Method
@@ -69,6 +73,8 @@ python scripts/blind_review.py prepare evals/results/2026-11-30-astra.json evals
 ```
 
 Give only `review-packet.json` to a reviewer who has not seen the labeled outputs. Keep `facilitator-key.json` private until scoring closes. The packet contains the original requests, criteria and answers in random order with opaque IDs. The answer text is preserved, so writing patterns or explicit self-identification can still reveal an arm. Use new responses for reviewers already familiar with the published examples.
+
+For a replayed follow-up, include the verbatim prior assistant reply as `previous_answer` on both run rows. The packet then includes each arm's own earlier reply, the fixture's follow-up request and its follow-up criteria. An ordinary first-turn row keeps the original fixture criteria.
 
 The reviewer returns a JSON array. Each row supplies its packet `id`, `reviewer`, `evidence` and any assessed fields from the paired reporting protocol. Keep missing assessments absent. After the reviewer returns their scores, restore the labels and run the paired reporter.
 

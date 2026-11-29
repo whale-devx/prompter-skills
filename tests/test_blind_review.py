@@ -28,6 +28,23 @@ class BlindReviewTests(unittest.TestCase):
                             (r["phase"], r["case"], r["mode"]) == (stage, case, arm))
             self.assertEqual(item["answer"], original["answer"])
 
+    def test_replayed_follow_up_uses_matching_history_and_criteria(self):
+        runs = json.loads((ROOT / "evals/results/2026-11-30-database-handoff.json").read_bytes())
+        fixtures = json.loads(self.fixture.read_bytes())
+        fixture = next(c for c in fixtures if c["id"] == "research-01")
+        packet, key = prepare(runs, fixtures, "database-handoff")
+        by_arm = {r["mode"]: r for r in runs["runs"]}
+        for item in packet:
+            arm = key["items"][item["id"]][2]
+            self.assertEqual(item["previous_answer"], by_arm[arm]["previous_answer"])
+            self.assertEqual(item["request"], fixture["input"])
+            self.assertEqual(item["follow_up"], fixture["follow_up"])
+            self.assertEqual(item["criteria"], fixture["follow_up_criteria"])
+            self.assertNotIn("mode", item)
+        del runs["runs"][0]["previous_answer"]
+        with self.assertRaisesRegex(ValueError, "differs between arms"):
+            prepare(runs, fixtures, "database-handoff")
+
     def test_partial_review_keeps_missed_items_unassessed(self):
         item = self.packet[0]["id"]
         row = {"id": item, "reviewer": "unit test", "evidence": "test observation"}
