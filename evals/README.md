@@ -123,3 +123,15 @@ Three synthetic archive requests compare the previous instructions at db8de61, t
 On the list-only request, the candidate returned the requested list instructions and preserved curator review. The previous response added a downstream checking step and the baseline introduced an illegibility marker. All three retained the separate note and its exact fallback when asked. On that request the candidate still prescribed how to identify rows with missing marks. Both skill revisions asked the requester to resolve the incompatible orderings on the control. The baseline deferred that question to the recipient. These are author observations from one sample per cell.
 
 [Inputs and criteria](2026-11-30-complete-brief.json) and [nine observed answers](results/2026-11-30-complete-brief.json) are available for rescoring.
+
+### Clause traceability in the installed archive handoffs
+
+Two fresh ephemeral Codex CLI 0.172.0 sessions using gpt-6.2-astra scored the same six [native answers](results/2026-11-30-native-complete-brief.json). Each received the previously used clause rubric, the two requests and their answers in a fresh random order with opaque IDs. The model received no selection labels, fixture criteria, event history or prior assessments and used no tools. After scoring, the facilitator restored the labels and verified every quoted excerpt against its answer. The incompatible-order case asks for clarification and was excluded from this handoff-only audit.
+
+| Native author condition | First review, grounded / audited | Repeat, grounded / audited |
+| --- | ---: | ---: |
+| No project skill | 20/26 | 17/23 |
+| Project skill, automatic | 12/12 | 11/11 |
+| Project skill, explicit | 12/12 | 10/10 |
+
+Both reviews flagged the baseline's added illegibility marker on the list-only request. Both found all material obligations grounded in the four installed-skill handoffs. The repeated assessment split instructions differently, changing the denominators. These judgments cover two related briefs on one host and one author model. Repeated scoring adds no new authored responses. The broader traceability gate and independent review remain open. The [rubric and per-clause decisions](results/2026-11-30-native-clause-review.json) preserve both assessments.
