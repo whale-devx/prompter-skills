@@ -115,3 +115,11 @@ python scripts/report_pairs.py evals/results/2026-11-30-astra.json --reviews rev
 Record who reviewed the packet, how they established criteria, and whether they had prior exposure. Preparing or restoring a packet alone provides no independent quality judgment.
 
 On 30 November 2026 a fresh Codex CLI 0.172.0 thread running gpt-6.2-sol received only the shuffled four-item attachment-followup packet and a rubric for current-user clarification questions and unauthorized dispatch. It used no tools. The facilitator joined each list of evidence sentences into the string required by the reporter, restored the labels, and preserved the assessment values. The [model assessments](results/2026-11-30-blinded-model-reviews.json) cover both arms of both cases. The reviewer counted zero clarification questions and observed no critical dispatch failures in these four responses. These were existing synthetic outputs, scored by another model in the same family. Independent human feedback remains open.
+
+### Complete briefs and unresolved decisions
+
+Three synthetic archive requests compare the previous instructions at db8de61, the candidate with an early handoff for complete briefs, and a shared no-skill baseline. Each arm used one fresh ephemeral Codex session per request, with the same model, read-only sandbox and no tool calls. The treatment supplied the skill text directly. The first two requests differ only by an explicit request for a separate note. The conflicting-order control was added after inspecting those first six answers, before collecting its three responses.
+
+On the list-only request, the candidate returned the requested list instructions and preserved curator review. The previous response added a downstream checking step and the baseline introduced an illegibility marker. All three retained the separate note and its exact fallback when asked. On that request the candidate still prescribed how to identify rows with missing marks. Both skill revisions asked the requester to resolve the incompatible orderings on the control. The baseline deferred that question to the recipient. These are author observations from one sample per cell.
+
+[Inputs and criteria](2026-11-30-complete-brief.json) and [nine observed answers](results/2026-11-30-complete-brief.json) are available for rescoring.
