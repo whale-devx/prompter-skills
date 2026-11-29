@@ -150,3 +150,22 @@ Each author used a fresh ephemeral Windows Codex CLI 0.172.0 session with gpt-6.
 | Final revision | Pass | Pass | Pass |
 
 The first revision distinguished template punctuation from example delimiters but left the default implicit. The final revision explicitly uses the content inside an example's quotes unless the requester asks to print them. Across 12 author and 12 recipient turns the final sample matched the baseline on all three cases. The inputs informed the revision, so this is a regression trial; generalization to new formats remains unmeasured. The [frozen prompts and recipient outputs](results/2026-11-30-language-handoffs.json) retain the unsuccessful first revision and both stages' usage.
+
+### Transfer to four new output formats
+
+The [four requests, source notes and exact expected strings](2026-11-30-format-transfer.json) were committed at `aeeaeae` before any author session. The tested skill text was unchanged from `3ff3cd2`. Each request went to one baseline and one skill-text author. Each complete answer then went to a separate recipient with the source note. All 16 sessions used the same ephemeral read-only Codex CLI 0.172.0 / gpt-6.2-sol protocol as the Thai sign trial. The recipients saw neither the expected answers nor the author condition. No tools ran in the model turns.
+
+| Expected output | Baseline | With skill |
+| --- | --- | --- |
+| Shelf label with an en dash, Bengali digit and accented edition | Match | Match |
+| JSON string containing embedded quotation marks and a Unicode letter | Mismatch | Match |
+| French title inside guillemets with literal spaces | Match | Match |
+| Part code with an internal apostrophe | Mismatch | Match |
+
+For both mismatches the baseline author asked for the source note instead of drafting the requested handoff. After receiving the note, the recipient returned the field label together with its value. This accounts for the difference on these cases; the trial does not isolate the effect of any one instruction. Four new cases with one sample per condition give limited evidence of transfer. No human reader or second host participated.
+
+Recompute the table from the [observations](results/2026-11-30-format-transfer.json) with the command below. The scorer compares every character, checks the recorded outcome and requires each observed condition to cover the full fixture set once. It also accepts the earlier Thai sign fixtures and observations.
+
+```sh
+python scripts/score_handoffs.py evals/2026-11-30-format-transfer.json evals/results/2026-11-30-format-transfer.json
+```
