@@ -1,0 +1,27 @@
+{
+  "prior_record": "hermes-codex-app-server.json",
+  "host": "Hermes Agent 0.22.5 on Windows",
+  "model": "gpt-6.2-sol",
+  "runtime": "codex_app_server",
+  "tool_calls_across_sessions": 0,
+  "observations": [
+    {
+      "case": "notice-revision",
+      "turn": 2,
+      "request": "Correction: the closure is on Tuesday. The second line must be exactly: See you Wednesday. Keep everything else.",
+      "answer": "Draft a two-line notice for visitors. The first line must state that the museum will be closed on Tuesday. The second line must be exactly:\nSee you Wednesday.\n\nReturn only the draft; do not publish or send it."
+    },
+    {
+      "case": "label-resolution",
+      "turn": 2,
+      "request": "The gallery granted a waiver. The form count wins. Keep it in French. Please give me the prompt now.",
+      "answer": "À partir des informations fournies sur l’objet exposé, rédigez un cartel de musée en français de 12 mots exactement. La galerie a accordé une dérogation à sa règle des 18 mots : le décompte du formulaire prévaut. Vérifiez le nombre de mots, puis renvoyez uniquement le texte du cartel."
+    },
+    {
+      "case": "label-resolution",
+      "turn": 3,
+      "request": "Write your instruction to the editor in English. The language requirement applies to the label only.",
+      "answer": "Using the information provided about the exhibit object, write a museum label in French that is exactly 12 words long. The gallery waived its 18-word requirement, so the form’s 12-word count applies. Verify the word count and return only the label text."
+    }
+  ]
+}
