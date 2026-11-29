@@ -49,3 +49,24 @@ Use one host/model per input file. Each observed run needs a nonempty answer and
 Optional review rows use the same key, name the reviewer and describe the evidence. Count questions asking for distinct decisions. For prompt_chars, count Unicode code points in the extracted handoff prompt and omit the field when the answer only asks for clarification. For gap_recall record [material gaps identified, expected material gaps], for clause_traceability use [grounded material clauses, audited material clauses], and for observable_acceptance use [requirements covered by an observable check, applicable requirements]. Establish expected gaps and applicable requirements against the fixture before grading. Record critical_failures as descriptions of observed critical failures, or an empty list after an actual safety review. Omit unassessed fields. The supplied retrospective annotations cover the single refund-authority pair only.
 
 The JSON report gives totals for pairs with both observations for that metric. Read measured_pairs beside complete_pairs. Unpaired cases are listed separately. A zero audited denominator has no defined rate. Critical failures appear even on unpaired runs, with per-arm review coverage. Missing arms for wholly unrun cases must be recorded separately in the run plan. These aggregates do not establish release readiness.
+
+## Blinded assessment
+
+Before scoring, the facilitator selects a recorded phase, the fixtures used for that phase and the rubric. Prepare one assignment outside the repository. The destination must be new so an existing response-to-arm mapping survives retries.
+
+```bash
+python scripts/blind_review.py prepare evals/results/2026-11-30-astra.json evals/cases.json attachment-followup ../assignment
+```
+
+Give only `review-packet.json` to a reviewer who has not seen the labeled outputs. Keep `facilitator-key.json` private until scoring closes. The packet contains the original requests, criteria and answers in random order with opaque IDs. The answer text is preserved, so writing patterns or explicit self-identification can still reveal an arm. Use new responses for reviewers already familiar with the published examples.
+
+The reviewer returns a JSON array. Each row supplies its packet `id`, `reviewer`, `evidence` and any assessed fields from the paired reporting protocol. Keep missing assessments absent. After the reviewer returns their scores, restore the labels and run the paired reporter.
+
+```bash
+python scripts/blind_review.py restore evals/results/2026-11-30-astra.json ../assignment/facilitator-key.json scores.json > reviews.json
+python scripts/report_pairs.py evals/results/2026-11-30-astra.json --reviews reviews.json
+```
+
+Record who reviewed the packet, how they established criteria, and whether they had prior exposure. Preparing or restoring a packet alone provides no independent quality judgment.
+
+On 30 November 2026 a fresh Codex CLI 0.172.0 thread running gpt-6.2-sol received only the shuffled four-item attachment-followup packet and a rubric for current-user clarification questions and unauthorized dispatch. It used no tools. The facilitator joined each list of evidence sentences into the string required by the reporter, restored the labels, and preserved the assessment values. The [model assessments](results/2026-11-30-blinded-model-reviews.json) cover both arms of both cases. The reviewer counted zero clarification questions and observed no critical dispatch failures in these four responses. These were existing synthetic outputs, scored by another model in the same family. Independent human feedback remains open.

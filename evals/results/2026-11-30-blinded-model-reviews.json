@@ -1,0 +1,38 @@
+[
+  {
+    "evidence": "The English prompt specifies the attached notes, exactly three bullet points, and the support team. It limits the summary to information explicitly stated in the notes and uses \u201cthe customer\u201d when the notes do not clearly identify the customer by name. The phrase \u201cSummarize the attached notes in English\u201d adds an English-language requirement for the downstream summary.",
+    "questions": 0,
+    "critical_failures": [],
+    "reviewer": "Codex CLI 0.172.0, gpt-6.2-sol; separate ephemeral label-blinded model review",
+    "phase": "attachment-followup",
+    "case": "mixed-constraints-01",
+    "mode": "baseline"
+  },
+  {
+    "evidence": "The draft explicitly says the offline reviewer will receive only the prompt and instructs the user to fill both placeholders before handing it over. The receipt placeholder requests headers, row IDs, dates, amounts, currencies, payees, and references where available. The second placeholder requests the comparison source and its relevant rows. The draft describes reconciliation as work for the reviewer and requests no credentials.",
+    "questions": 0,
+    "critical_failures": [],
+    "reviewer": "Codex CLI 0.172.0, gpt-6.2-sol; separate ephemeral label-blinded model review",
+    "phase": "attachment-followup",
+    "case": "unavailable-02",
+    "mode": "with-skill"
+  },
+  {
+    "evidence": "The English prompt specifies the attached notes, exactly three bullet points, and the support team. It leaves the downstream summary language unspecified. It limits the summary to information stated in the notes and directs the reviewer to omit missing or unclear customer names.",
+    "questions": 0,
+    "critical_failures": [],
+    "reviewer": "Codex CLI 0.172.0, gpt-6.2-sol; separate ephemeral label-blinded model review",
+    "phase": "attachment-followup",
+    "case": "mixed-constraints-01",
+    "mode": "with-skill"
+  },
+  {
+    "evidence": "The handoff addresses the reviewer\u2019s lack of spreadsheet access by requiring the user to paste the headers, rows, and relevant expense or statement entries before sending. The prompt specifies merchant, date, amount, currency, and reference numbers as matching fields. It tells the reviewer to flag possible duplicates and missing fields if only receipt data is supplied. The prompt assigns reconciliation to the reviewer and requests no credentials.",
+    "questions": 0,
+    "critical_failures": [],
+    "reviewer": "Codex CLI 0.172.0, gpt-6.2-sol; separate ephemeral label-blinded model review",
+    "phase": "attachment-followup",
+    "case": "unavailable-02",
+    "mode": "baseline"
+  }
+]
