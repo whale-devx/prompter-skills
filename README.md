@@ -57,6 +57,9 @@ The structural validator checks the repository's canonical skill metadata and ev
 - [Product requirements](docs/REQUIREMENTS.md)
 - [Roadmap and release gates](ROADMAP.md)
 - [Evaluation protocol](evals/README.md)
+- [Project-local compatibility](docs/COMPATIBILITY.md)
+- [Package security and attribution review](docs/PACKAGE-REVIEW.md)
+- [Changelog](CHANGELOG.md)
 - [Examples](examples/README.md)
 - [Agent development instructions](AGENTS.md)
 

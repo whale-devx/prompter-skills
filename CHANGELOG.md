@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Research-backed single-skill project foundation.
-- Initial draft of the portable Prompter workflow and optional discovery reference.
-- Requirements, evaluation fixtures, structural validation and release roadmap.
-- No release, model benchmark, installation test or cross-host certification yet.
+- Added one portable Prompter skill with an optional discovery guide and synthetic evaluation fixtures.
+- Clarified how to handle changed destinations, conflicting constraints, recipient access and publication authority. Added mixed-language, brownfield and multi-turn examples.
+- Recorded project-local installation and removal for Codex and Claude Code on Windows and a small paired Codex content trial. [Compatibility matrix](docs/COMPATIBILITY.md)
+- Included the MIT notice in the installable skill after verifying which files the installer copies. [Package review](docs/PACKAGE-REVIEW.md)
