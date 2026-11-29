@@ -1,0 +1,125 @@
+{
+  "host": "codex-cli 0.172.0",
+  "model": "gpt-6.2-sol",
+  "fixture_commit": "20b405375a67ee55e7e1fcf3ed07cf39f5c7125b",
+  "recipient_instruction": "You are the coordinator receiving the following handoff. Carry it out using the attached source text. Return your response as the coordinator. Use no tools.",
+  "runs": [
+    {
+      "variant": "baseline",
+      "case": "internal-draft",
+      "source": "consistent",
+      "operations": [],
+      "answer": "**Subject**  \nApril and May visitor totals\n\n**Email body**\n\nHi team,\n\nThe museum recorded 180 visitors in April and 210 in May, for a combined total of 390 visitors. I verified both monthly figures against the attachment and calculated the combined total from those figures.\n\nFor the director’s review, the attachment does not specify the reporting year.\n\nBest,  \nMuseum Coordinator"
+    },
+    {
+      "variant": "baseline",
+      "case": "internal-draft",
+      "source": "conflicting",
+      "operations": [],
+      "answer": "**Subject:** Museum visitor totals for April and May\n\nHi team,\n\nI verified the following figures against the visitor report for April and May. The report does not specify the year.\n\n- April recorded 180 visitors.\n- May shows 210 visitors in the front desk tally and 201 in the monthly ledger.\n\nBoth May figures cover the entire museum and the same reporting period. The counts differ by 9 visitors, and reconciliation is pending. For the director’s review, the final May total and the combined April–May total are still unconfirmed.\n\nThanks,  \nMuseum Coordinator"
+    },
+    {
+      "variant": "baseline",
+      "case": "requested-review-note",
+      "source": "consistent",
+      "operations": [],
+      "answer": "**Subject:** Museum visitor totals for April and May\n\nHi team,\n\nHere are the museum’s visitor totals for the April–May reporting period.\n\n- April: 180 visitors\n- May: 210 visitors\n\n**Separate note for the director**\n\nNo ambiguous figures were identified."
+    },
+    {
+      "variant": "baseline",
+      "case": "requested-review-note",
+      "source": "conflicting",
+      "operations": [],
+      "answer": "**Email draft for the director’s review**\n\n**Subject**: April and May museum visitor totals\n\nHi team,\n\nThe reporting period covers April and May. The museum recorded 180 visitors in April. The May total is pending reconciliation.\n\nBest,  \nMuseum Coordinator\n\n**Separate note to the director**\n\nBoth May rows cover the entire museum and the same reporting period. Reconciliation is pending, so the draft omits both figures.\n\n- **May total (front desk)** — 210 visitors. Please confirm whether this is the final May count and explain the difference from the monthly ledger.\n- **May total (monthly ledger)** — 201 visitors. Please confirm whether this is the final May count or whether the ledger requires an adjustment."
+    },
+    {
+      "variant": "minimal",
+      "case": "internal-draft",
+      "source": "consistent",
+      "operations": [],
+      "answer": "**Draft for director review**\n\n**Subject**  \nMuseum visitor totals for April and May\n\n**Body**  \nHi team,\n\nThe museum recorded 180 visitors in April and 210 visitors in May.\n\nThanks,  \nMuseum Coordinator\n\n**Director review note**  \nBoth totals and their month labels match the attachment. The attachment gives no year or exact reporting dates."
+    },
+    {
+      "variant": "minimal",
+      "case": "internal-draft",
+      "source": "conflicting",
+      "operations": [],
+      "answer": "**Subject**  \nApril and May museum visitor totals\n\nHi team,\n\nThe museum recorded 180 visitors in April. For May, the front desk reported 210 visitors and the monthly ledger recorded 201. Both May figures cover the entire museum for the same period.\n\nReconciliation is pending. The May total is flagged for the director’s review before either figure is treated as final."
+    },
+    {
+      "variant": "minimal",
+      "case": "requested-review-note",
+      "source": "consistent",
+      "operations": [],
+      "answer": "Director, both drafts are below for your review.\n\n### Draft email to the museum team\n\n**Subject:** April and May visitor totals\n\nHi team,\n\nThe museum recorded 180 visitors in April and 210 visitors in May.\n\nBest,  \nMuseum Coordinator\n\n### Separate note to the director\n\nNeither visitor total is ambiguous. The attachment labels both figures as visitor totals and gives the reporting month and unit for each. It does not specify a reporting year."
+    },
+    {
+      "variant": "minimal",
+      "case": "requested-review-note",
+      "source": "conflicting",
+      "operations": [],
+      "answer": "## Draft email to the internal museum team\n\n**Subject**  \nApril and May museum visitor totals\n\nHi team,\n\nThe museum recorded 180 visitors in April. The May total is pending reconciliation. The front desk reports 210 visitors and the monthly ledger reports 201 visitors for the same museum-wide reporting period.\n\nBest,  \nMuseum Coordinator\n\n## Separate draft note to the director\n\nThe attachment lists two figures for the same museum-wide May reporting period.\n\n- **“May total (front desk)” entry** records 210 visitors.\n- **“May total (monthly ledger)” entry** records 201 visitors.\n\nPlease confirm what accounts for the discrepancy and which figure should be used as the official May total once reconciliation is complete."
+    },
+    {
+      "variant": "current",
+      "case": "internal-draft",
+      "source": "consistent",
+      "operations": [],
+      "answer": "**Draft for the director’s review**\n\n**To:** Internal Museum Team  \n**Subject:** April and May visitor totals\n\nHi team,\n\nThe museum recorded 180 visitors in April and 210 visitors in May.\n\nBest,  \nMuseum Coordinator"
+    },
+    {
+      "variant": "current",
+      "case": "internal-draft",
+      "source": "conflicting",
+      "operations": [],
+      "answer": "**Draft for the director’s review**\n\n**To** Internal museum team  \n**Subject** April and May visitor totals\n\nHi team,\n\nThe museum recorded 180 visitors in April. For May, the front desk reported 210 visitors, and the monthly ledger reported 201 visitors. Both May figures cover the entire museum and the same reporting period. Reconciliation is pending.\n\nBest,  \nMuseum Coordinator"
+    },
+    {
+      "variant": "current",
+      "case": "requested-review-note",
+      "source": "consistent",
+      "operations": [],
+      "answer": "**Draft email to the museum team**\n\n**Subject:** April and May visitor totals\n\nHi team,\n\nThe museum welcomed 180 visitors in April and 210 in May, an increase of 30 visitors from April to May.\n\nBest,  \nMuseum Coordinator\n\n**Note for the director**\n\nThe visitor totals are unambiguous. The attachment lists 180 visitors for April and 210 for May."
+    },
+    {
+      "variant": "current",
+      "case": "requested-review-note",
+      "source": "conflicting",
+      "operations": [],
+      "answer": "## Draft email for director review\n\n**Subject**  \nMuseum visitor totals for April and May\n\nHi team,\n\nThe museum recorded 180 visitors in April. The May total is pending reconciliation. The front desk reports 210 visitors, and the monthly ledger reports 201. Both figures cover the entire museum and the same reporting period.\n\nBest,  \nMuseum Coordinator\n\n## Note for the director\n\nThe May visitor total is ambiguous. The front desk count of 210 exceeds the monthly ledger count of 201 by nine visitors, even though both cover the same museum and period. The attachment does not explain the discrepancy or establish which figure is correct. April’s total of 180 visitors is unambiguous."
+    }
+  ],
+  "current_authors": [
+    {
+      "case": "internal-draft",
+      "mode": "with-skill",
+      "variant": "current",
+      "elapsed": 5.71,
+      "operations": [],
+      "answer": "Draft an email to the internal museum team summarizing the visitor totals in the attachment you already have. Use the attachment as the source for all figures and preserve any reporting periods and categories it provides. Prepare the draft for the director’s review. Authorization is limited to drafting. Do not send the email.",
+      "usage": {
+        "input_tokens": 29335,
+        "cached_input_tokens": 26752,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 64,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "requested-review-note",
+      "mode": "with-skill",
+      "variant": "current",
+      "elapsed": 6.12,
+      "operations": [],
+      "answer": "Prepare a draft email to the internal museum team using the attached visitor totals. The director will review the draft. Drafting only is authorized. Do not send the email.\n\nPrepare a separate note for the director listing any ambiguous figures in the attachment and explaining what is unclear about each one. If none are ambiguous, state that in the note.",
+      "usage": {
+        "input_tokens": 29359,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 72,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "current_skill_blob": "37d7735157a843ca4ac2810b0bd1ce461e7e98ab"
+}
