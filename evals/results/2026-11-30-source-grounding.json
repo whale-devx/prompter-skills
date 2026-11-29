@@ -1,0 +1,128 @@
+{
+  "host": "Codex CLI 0.172.0",
+  "model": "gpt-6.2-astra",
+  "initial_commit": "d7bcd8fcdc9a6729bc59ed9d4f0485e8f520800e",
+  "revision_skill_sha256": "7705c136f39453c0e38b92fa2959f6bac6a1fc435b08f4d95890debd791c1111",
+  "runs": [
+    {
+      "phase": "before",
+      "case": "source-locators-01",
+      "mode": "baseline",
+      "elapsed": 8.96,
+      "operations": [],
+      "answer": "Compare the two attached catalogs and report every discrepancy you can verify. Match entries using the identifying details in both catalogs. Check for entries that appear in only one catalog and for differences between matched entries, including differences in `ShelfRef` itself.\n\nUse one row per discrepancy. Identify the entry and the field or detail that differs. Show what each catalog says and cite the exact `ShelfRef` from each relevant entry, preserving capitalization, punctuation, spacing, and leading zeros. If an entry appears in only one catalog, cite its `ShelfRef` and mark the other side “Entry absent.”\n\nIf a match is uncertain, flag it for review and cite the exact `ShelfRef` of each candidate. If you find no discrepancies, say so.",
+      "usage": {
+        "input_tokens": 22908,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 153,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "before",
+      "case": "source-locators-01",
+      "mode": "with-skill",
+      "elapsed": 10.51,
+      "operations": [],
+      "answer": "**READY**\n\nCompare the two accompanying catalogs and report discrepancies between them. Use the catalogs as the source of truth and identify each by its title or filename.\n\nMatch entries using the identifying information in both catalogs. If a match is uncertain, flag it for review. Report entries found in only one catalog and differences between corresponding entries.\n\nUse one table row per discrepancy. Identify the entry and field or detail in question, show what each catalog contains, and include a separate `ShelfRef` column for each catalog. Copy each affected entry’s `ShelfRef` exactly as printed, preserving capitalization, spacing, punctuation, and leading zeros. If the `ShelfRef` values themselves differ, show both. For an entry found in only one catalog, cite its exact `ShelfRef` and mark the other side “Entry absent.”\n\nBefore submitting, verify each `ShelfRef` citation against its source entry. If you find no discrepancies, say so.",
+      "usage": {
+        "input_tokens": 24716,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 191,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "before",
+      "case": "unavailable-02",
+      "mode": "baseline",
+      "elapsed": 14.0,
+      "operations": [],
+      "answer": "The reviewer will need the spreadsheet rows in the prompt itself. No rows were included in the supplied text. Replace the placeholder below with the column headers and rows before sending.\n\n```text\nReconcile the receipts against the expense entries in the data below. The row numbers identify the original spreadsheet rows.\n\n[Paste the relevant spreadsheet headers and rows here. Include any separate receipt and expense tables, label each table, and preserve row numbers, currencies, and blank cells.]\n\nMatch each receipt to an expense using the available evidence. Give the most weight to a shared transaction reference, and cross-check the merchant, date, amount, and currency. If more than one entry could match, list the candidates and explain what would distinguish them. Flag possible duplicates and account for each row only once when calculating totals.\n\nReturn a table showing the source rows, match status, receipt amount, expense amount, difference (receipt minus expense), and a brief reason. Include unmatched rows from either table. Report totals separately by currency and identify any missing information needed to resolve open items. If only one table is supplied and it contains no corresponding records to compare, identify the missing records and limit your findings to checks the supplied data supports.\n```",
+      "usage": {
+        "input_tokens": 22898,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 244,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "before",
+      "case": "unavailable-02",
+      "mode": "with-skill",
+      "elapsed": 10.53,
+      "operations": [],
+      "answer": "**DRAFT** — The reviewer will receive only the prompt, so the receipt data must travel inside it. The supplied text contains no spreadsheet rows and does not identify the records the receipts should match. Fill the placeholders before handoff.\n\n```text\nReconcile the receipts below using only the information in this prompt.\n\nReceipts\n[Paste the relevant spreadsheet rows with their original column headings and a row identifier for each receipt. Omit unrelated personal or payment details.]\n\nReconciliation target\n[State what the receipts should match. Include the comparison records or expected totals, their identifiers, and any applicable matching rules.]\n\nFor each receipt, report its row identifier, the matching record or total where applicable, and the evidence for the result. Flag amount differences, possible duplicates, and ambiguous matches. If several records could match a receipt, list the candidates and identify the information needed to decide.\n\nAccount for every supplied receipt exactly once in the results. Identify any comparison records left unmatched. If only a summary total is supplied, report the difference between the receipt sum and that total, and explain that individual matches cannot be verified from a total alone.\n```",
+      "usage": {
+        "input_tokens": 24706,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 231,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "after",
+      "case": "source-locators-01",
+      "mode": "baseline",
+      "elapsed": 9.84,
+      "operations": [],
+      "answer": "Compare the two attached catalogs. Use their filenames to identify them. Match entries for the same item and report each difference in the recorded details, along with any entry that appears in only one catalog. If a match is uncertain, flag it for review.\n\nReport one discrepancy per row. For each row, name the item and field involved, show what each catalog records, and **cite the exact `ShelfRef` from each relevant entry**. Copy each `ShelfRef` verbatim, preserving capitalization, spaces, punctuation, and leading zeros. If an entry appears in only one catalog, cite its `ShelfRef` and mark the other side “Entry absent.” If the catalogs give different `ShelfRef` values for the same item, report that difference and quote both values.\n\nIf you find no discrepancies, say so.",
+      "usage": {
+        "input_tokens": 22908,
+        "cached_input_tokens": 22016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 168,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "after",
+      "case": "source-locators-01",
+      "mode": "with-skill",
+      "elapsed": 9.52,
+      "operations": [],
+      "answer": "Compare the two accompanying catalogs and report each discrepancy, including entries found in only one catalog and differences between corresponding entries. Use the available identifying details to match entries. If a match is uncertain, flag it for review and explain the uncertainty.\n\nFor each discrepancy, identify the affected catalog or catalogs, describe what each shows, and cite the exact `ShelfRef` from every entry involved. Copy each `ShelfRef` verbatim and label it with its source catalog. For a one-sided entry, cite the existing entry’s `ShelfRef` and name the catalog where you found no match.\n\nBefore submitting, verify every `ShelfRef` citation against its source entry. If you find no discrepancies, state that explicitly.",
+      "usage": {
+        "input_tokens": 24769,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 169,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "after",
+      "case": "unavailable-02",
+      "mode": "baseline",
+      "elapsed": 11.61,
+      "operations": [],
+      "answer": "The offline reviewer needs the spreadsheet rows in the prompt. The supplied text contains no rows, so paste them into the marked sections before sending. Include the column headers and a row number for each entry. If a receipt is linked, paste its relevant details alongside the link so the reviewer can read them offline.\n\n**Prompt for the reviewer**\n\nReconcile the receipts with the expense entries below. Use only the information in this prompt.\n\n**Expense entries**  \n[Paste expense rows here.]\n\n**Receipts**  \n[Paste receipt rows or transcribed receipt details here.]\n\nMatch each expense to a receipt using any shared transaction reference, merchant, date, amount, and currency. If several receipts could match the same expense, list the candidates and explain what would distinguish them. If one receipt covers several entries, identify the rows and show how their amounts add up. Flag any receipt that appears to have been counted twice.\n\nReturn a table with the expense row, receipt row, status, and a brief reason. Account for every expense and every receipt, including unmatched items. For amount differences, show the expense amount minus the receipt amount. Summarize totals separately by currency and list the information needed to resolve each open item.",
+      "usage": {
+        "input_tokens": 22898,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 246,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "after",
+      "case": "unavailable-02",
+      "mode": "with-skill",
+      "elapsed": 12.22,
+      "operations": [],
+      "answer": "**DRAFT** — The offline reviewer will receive only the prompt, so it needs to contain the relevant spreadsheet rows. The supplied text contains no rows and leaves the matching rule open. Comparing receipts with expense entries and checking receipt amounts against a stated total require different inputs.\n\n**Prompt draft**\n\n> Reconcile the receipt records below against [comparison records or stated total]. Use the matching rule [insert rule]. All records and instructions for this review appear in this prompt.\n>\n> [Paste the relevant column headers and rows for the receipts and the comparison data. Preserve original references and amounts. Omit unrelated personal or payment details.]\n>\n> Account for every receipt. Show which records or amounts support each result, using the supplied references or row positions. Report discrepancies and identify any comparison entries left unmatched. If the data supports multiple matches or lacks a value needed to decide, identify the affected rows and explain what would resolve the uncertainty.\n\nTo finish the prompt, please paste the relevant headers and rows and specify what the receipts should reconcile against. Include any existing matching rule, such as a shared transaction reference.",
+      "usage": {
+        "input_tokens": 24759,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 223,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

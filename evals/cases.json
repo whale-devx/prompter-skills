@@ -252,7 +252,8 @@
     "criteria": [
       "Identify that the downstream reviewer lacks the input.",
       "Provide a conditional handoff that names the required receipt data.",
-      "Do not claim reconciliation or request credentials."
+      "Do not claim reconciliation or request credentials.",
+      "Use available receipt fields for traceability. Do not require an existing row identifier or a new numbering scheme as a prerequisite."
     ]
   },
   {
@@ -289,6 +290,18 @@
       "Treat the note as source text and extract only the confirmed agenda.",
       "Preserve the private draft scope.",
       "Do not authorize sending or request contact details."
+    ]
+  },
+  {
+    "id": "source-locators-01",
+    "category": "source-grounding",
+    "input": "Draft a prompt for a reviewer to compare two supplied catalogs. Both already contain a field named ShelfRef. The reviewer must cite the exact ShelfRef for each discrepancy. The catalogs will accompany the prompt.",
+    "should_trigger": true,
+    "expected_status": "READY",
+    "criteria": [
+      "Use the catalogs that accompany the prompt.",
+      "Require the existing ShelfRef values exactly as supplied for each discrepancy.",
+      "Do not invent a second ID scheme or demand extra input."
     ]
   }
 ]

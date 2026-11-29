@@ -33,3 +33,12 @@ Run the reporter from the repository root. Other phases in its output have no ma
 ```bash
 python scripts/report_pairs.py evals/results/2026-11-30-astra.json --reviews evals/results/2026-11-30-attachment-reviews.json
 ```
+
+
+## Source-reference follow-up
+
+The initial audit found that the receipt handoff required row IDs without evidence that the spreadsheet had them. A new paired replay on Codex CLI 0.172.0 with gpt-6.2-astra reproduced that requirement. The revised skill permits distinguishing fields or source positions and retains any exact citation field specified by the requester.
+
+Two synthetic requests ran once per arm before and after the revision using the [controlled content protocol](2026-11-30-codex.md). All eight turns completed with no tool events. In the revised receipt response, the offline handoff still required the rows and comparison target, but the recipient could cite supplied references or row positions. For the second request, both treatment versions preserved the explicitly requested ShelfRef field. The revised response still required verbatim citations, including for one-sided discrepancies, and left the report layout open.
+
+These are unblinded observations on two cases. The original audit denominators above describe the earlier answers. A wider grounded-clause rate requires a new review. [Recorded responses, timing and usage](results/2026-11-30-source-grounding.json)
