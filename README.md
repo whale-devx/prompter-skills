@@ -37,6 +37,8 @@ From your project directory, install the skill for Codex and Claude Code with th
 npx skills@1.9.0 add whale-devx/prompter-skills --skill prompter -a codex -a claude-code --copy -y
 ```
 
+For GitHub Copilot CLI, see the [project installation and rollback trial](docs/COMPATIBILITY.md#github-copilot-cli-project-discovery).
+
 To remove this skill from the project, run `npx skills@1.9.0 remove prompter -y` in the same directory.
 
 For development, inspect [the skill](skills/prompter/SKILL.md) and follow the target host's documented local skill installation procedure. Do not install unreviewed instructions into a sensitive environment.

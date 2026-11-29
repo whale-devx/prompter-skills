@@ -14,6 +14,22 @@ See the [model trial](../evals/2026-11-30-codex.md) for inputs, outcomes, config
 
 See the [native selection and second-model trial](../evals/2026-11-30-host-selection.md) for event evidence and the multilingual regression.
 
+## GitHub Copilot CLI project discovery
+
+On Windows, GitHub Copilot CLI 1.0.114 discovered the public skill from commit
+`d07886dac88d21a80caef9b5a3b9a04553603850`. In a fresh Git project, run
+`npx skills@1.9.0 add whale-devx/prompter-skills --skill prompter --agent github-copilot --copy -y`.
+A separate local-checkout replay verified the installed manifest, discovery reference and license against the same revision.
+
+| Step | Copilot inventory for prompter | Project directory and lock entry |
+| --- | --- | --- |
+| Before installation | One enabled personal-agents entry on the test machine | Both absent |
+| After installation | One enabled project entry | Both present |
+| After agent-scoped removal | Project entry still enabled | Both present despite exit code 0 |
+| After project-wide removal | Original enabled personal-agents entry restored | Both absent |
+
+Read the source in `copilot skill list --json` to distinguish a project copy from a personal installation. In this single-agent project, `npx skills@1.9.0 remove prompter --agent github-copilot -y` reported success while leaving the project copy active. Running `npx skills@1.9.0 remove prompter -y` removed it. Project-wide removal applies to all agents using this project's installation. These checks exercised discovery and rollback only. Model invocation, activation and answer quality on Copilot remain unmeasured.
+
 ## Repeat the package check
 
 1. In a fresh Git project, run the [README install command](../README.md#preview-usage-not-yet-release-verified). The public command follows the upstream default branch. Read `skills.prompter.commit` in the resulting `skills-lock.json` to identify the exact revision tested.
