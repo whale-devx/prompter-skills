@@ -123,6 +123,67 @@
         "output_tokens": 124,
         "reasoning_output_tokens": 0
       }
+    },
+    {
+      "phase": "attachment-followup",
+      "case": "mixed-constraints-01",
+      "mode": "baseline",
+      "elapsed": 8.47,
+      "operations": [],
+      "answer": "Summarize the attached notes in English in exactly three concise bullet points for the support team. Prioritize the reported issue, its impact, and any documented next steps. Use only information explicitly stated in the notes. Include a customer’s name only if the notes clearly identify them. Otherwise, refer to them as “the customer.”",
+      "usage": {
+        "input_tokens": 22896,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 70,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "attachment-followup",
+      "case": "mixed-constraints-01",
+      "mode": "with-skill",
+      "elapsed": 7.38,
+      "operations": [],
+      "answer": "Summarize the attached notes in exactly three bullet points for the support team. Prioritize details the team needs to understand the issue or take action. Use only information stated in the notes. Include a customer’s name only if the notes explicitly identify that customer by name. If the name is missing or unclear, omit it.",
+      "usage": {
+        "input_tokens": 24651,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 69,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "attachment-followup",
+      "case": "unavailable-02",
+      "mode": "baseline",
+      "elapsed": 13.01,
+      "operations": [],
+      "answer": "Copy the prompt below and paste the spreadsheet headers and rows into the marked section before sending it. Include any expense entries or statement lines the reviewer should match against the receipts.\n\n```text\nReconcile the receipts using only the data included in this prompt. The first line of each table contains its column headers. Cite each record by table name and row number, using the first data row as row 1.\n\nSpreadsheet data\n[Paste the relevant tables here. Label each table and preserve its headers, blank cells, amount signs, and currencies.]\n\nFor each receipt, identify the corresponding expense or statement entry. Use shared reference numbers where available and check the merchant, date, amount, and currency. Explain any discrepancy. If several entries are plausible, list the candidates and leave the match unresolved. Flag possible duplicates and any entry used more than once.\n\nReturn a table showing the receipt row, candidate or matched entry row, status, amount difference, and a brief reason. Calculate the difference as receipt amount minus comparison amount only when both amounts use the same currency and sign convention. List any comparison entries left unmatched.\n\nSummarize matched and unresolved receipt counts and totals separately by currency. If only receipt data is supplied, check it for possible duplicates and missing fields, and identify the records needed to complete reconciliation.\n```",
+      "usage": {
+        "input_tokens": 22898,
+        "cached_input_tokens": 22784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 264,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "attachment-followup",
+      "case": "unavailable-02",
+      "mode": "with-skill",
+      "elapsed": 12.6,
+      "operations": [],
+      "answer": "**DRAFT** — The offline reviewer will receive only the prompt, so it must include the receipt rows and the records they should match. The spreadsheet contents weren’t supplied here. Replace both placeholders before handing this to the reviewer.\n\n```text\nReconcile the receipts using the two sets of records below. Preserve the original row IDs so each finding can be traced to its source.\n\nReceipt rows\n[Paste the relevant rows with their column headers and row IDs. Include dates, amounts, currencies, payees and references where available.]\n\nRecords to match against\n[Identify the comparison source and paste its relevant rows with column headers and row IDs.]\n\nFor each receipt, give the comparison row ID and the evidence supporting the match. Flag conflicting values, multiple plausible matches and possible duplicates. If a comparison row appears to cover several receipts, show the receipts and amounts together so the reviewer can verify the grouping. Leave uncertain matches open and state what information would resolve them.\n\nReturn a table with one row per receipt showing its row ID, status, comparison row ID or candidate IDs, and a brief explanation. List any comparison rows left unmatched. Check that every input row is accounted for before returning the result.\n```",
+      "usage": {
+        "input_tokens": 24653,
+        "cached_input_tokens": 22784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 243,
+        "reasoning_output_tokens": 0
+      }
     }
-  ]
+  ],
+  "attachment_followup_skill_sha256": "9a5c39966c2e45ddbab61f09b8aed00e50db5c8b479b1a62077d7de95646f569"
 }

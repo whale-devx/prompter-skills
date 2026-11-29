@@ -8,7 +8,7 @@ These observations apply to Windows project-local copy installs. The package shi
 | Project removal | PASS · directory and lock entry cleared | PASS · directory and lock entry cleared |
 | Host discovery | PASS · enabled repo entry in `skills/list` | PASS · project-only inventory lists the installed command |
 | Native selection and automatic activation | 2 explicit skill selections accepted. Automatic file reads attempted in 2/2 positive cases and 0/2 negative controls. Successful reads unverified | NOT RUN · host logged out |
-| Behavior with the instruction text supplied directly | 7 paired comparisons on `gpt-6.2-sol`, including one rerun after a revision, plus 4 pairs on `gpt-6.2-astra` | NOT RUN · host logged out |
+| Behavior with the instruction text supplied directly | 7 paired comparisons on `gpt-6.2-sol`, including one rerun after a revision, plus 6 pairs on `gpt-6.2-astra` | NOT RUN · host logged out |
 
 See the [model trial](../evals/2026-11-30-codex.md) for inputs, outcomes, configuration and limitations.
 

@@ -52,7 +52,7 @@ Construct a contract proportionate to the task:
 
 Use requirement IDs when traceability benefits complex tasks. Use Given/When/Then only where appropriate. For writing or research, specify review, evidence or citation criteria instead. Do not invent numeric thresholds or implementation choices. Proposed improvements are optional and outside the confirmed scope unless accepted.
 
-Check the intended recipient's capabilities, inputs, permissions and verification separately from what the prompt author can access. Name any file or evidence the recipient must receive. A sample illustrates format unless the user makes it the source of a rule. If a dependency is unavailable, disclose it and downgrade to a conditional prompt or draft; do not claim readiness or fabricate execution results.
+Check the intended recipient's capabilities, inputs, permissions and verification separately from what the prompt author can access. When drafting reusable instructions for a named attachment, use the user's reference to that attachment. The author can write a ready prompt without inspecting it. Use DRAFT if the request establishes that the recipient lacks required data. A sample illustrates format unless the user makes it the source of a rule. If a dependency is unavailable, disclose it and downgrade to a conditional prompt or draft; do not claim readiness or fabricate execution results.
 
 ## 5. Generate the prompt
 

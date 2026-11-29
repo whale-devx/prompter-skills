@@ -19,10 +19,10 @@ Claude Code 2.1.161 accepted the stream-JSON control request with subtype `initi
 
 ## Second model configuration
 
-Repeated the [paired content protocol](2026-11-30-codex.md) on the same host with `gpt-6.2-astra`. Three fixtures ran once per arm. A targeted revision added one further pair. The experiment ran in an empty project with the user-level Prompter disabled. Only the treatment received the skill text alongside the fixture. All eight turns returned an answer without tool calls. [Responses, timing and token usage](results/2026-11-30-astra.json)
+Repeated the [paired content protocol](2026-11-30-codex.md) on the same host with `gpt-6.2-astra`. Three fixtures ran once per arm. A language revision added one further pair. A second revision repeated the attachment case and its unavailable-input control. The experiment ran in an empty project with the user-level Prompter disabled. Only the treatment received the skill text alongside the fixture. All twelve turns returned an answer without tool calls. [Responses, timing and token usage](results/2026-11-30-astra.json)
 
 - Both publication answers preserved the exact sentence, destination and approval boundary.
 - Both board-brief answers identified the length conflict. The treatment asked which constraint could change. The baseline offered a conditional draft.
-- The Thai request asked for an English prompt. The first treatment also required an English downstream summary. The revision binds a language constraint to the artifact the requester names. The repeated treatment kept the prompt in English and left the summary language open. It also returned DRAFT over attachment availability, missing the fixture's expected READY handoff. This status discrepancy remains a regression to investigate.
+- The Thai request asked for an English prompt. The first treatment also required an English downstream summary. The revision binds a language constraint to the artifact the requester names. The repeated treatment kept the prompt in English and left the summary language open. It also returned DRAFT over attachment availability, missing the fixture's expected READY handoff. After clarifying that the prompt author can reference the named attachment, the next treatment produced a copy-ready English prompt without requiring an extra input. The offline receipt control still returned DRAFT and named the data missing for the recipient.
 
 The second model adds a configuration within Codex. Independent-host behavior remains unmeasured. Observations are unblinded, single-trial results per case and arm.
