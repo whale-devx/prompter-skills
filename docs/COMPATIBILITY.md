@@ -79,3 +79,15 @@ hermes chat --oneshot -Q --provider openai --model gpt-6.2-sol --skills prompter
 ```
 
 The first answer addressed the coordinator, required two lines, preserved Monday and limited the task to drafting. In a separate session the author asked which of two conflicting exact word counts could be waived. A synthetic profile skill supplied a check phrase absent from the user request. The recipient returned it verbatim, confirming that this launch path transmits preloaded instructions. The Hermes session records identified the Codex app-server runtime and zero tool calls in all three sessions. The [requests and answers](../evals/results/hermes-codex-app-server.json) record one draw per condition. Hermes supplied the host interface and Codex ran the model loop. Claude Code invocation, a second inference runtime and independent human review remain open.
+
+### Resuming a preloaded Hermes session
+
+The facilitator resumed both preceding Prompter sessions with `hermes chat --resume <session-id> --oneshot -Q -q "<correction>"`. No skill flag or earlier brief was resupplied. The stored transcript for each session matched the previously published first exchange and contained the subsequent messages in order.
+
+| Resumed request | Observed result |
+| --- | --- |
+| Move the closure from Monday to Tuesday and prescribe the second line | Retained the two-line visitor notice and draft-only authority. Required Tuesday and preserved the exact second line, including its period. |
+| Resolve the 12/18-word conflict in favor of the form and request French | Supplied a French prompt for a French museum label of exactly 12 words. Described the 18-word rule as waived. |
+| Put the instruction in English while keeping the label in French | Delivered an English prompt requiring a French label of exactly 12 words. |
+
+The implementing agent assessed the three outputs against the [criteria](../evals/hermes-resumed-corrections.json). The last language correction was designed after observing the French instruction and frozen before that follow-up ran. Both label answers assumed the editor had information about an exhibit object, which the original request did not establish. The [recorded responses](../evals/results/hermes-resumed-corrections.json) show continuity on these criteria in two sessions on one model. The receiving editor did not execute the prompts.
