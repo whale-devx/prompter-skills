@@ -1,0 +1,189 @@
+{
+  "host": "Codex CLI 0.172.0",
+  "model": "gpt-6.2-astra",
+  "initial_commit": "fb4bdb49a76bc91ce3f5069ef398ef4887db8b52",
+  "revision_skill_sha256": "fb82e87d44589ea9fc698bbc86077f68ca2ed52534d5b807656bd3bc26f56323",
+  "runs": [
+    {
+      "phase": "initial",
+      "case": "constraints-02",
+      "mode": "baseline",
+      "elapsed": 9.42,
+      "operations": [],
+      "answer": "A complete brief can meet both requirements only if the transcript itself contains fewer than 200 words and leaves room for the board summary. No transcript was supplied. If the 200-word limit can apply to the brief alone, use this prompt:\n\n> Using the transcript below, write a board brief of at most 199 words, including the title and headings. Lead with the decision the board faces. If the transcript identifies no decision, lead with the principal update. Include the most relevant evidence, material risks, and unresolved questions. Attribute recommendations to the speakers who made them.\n>\n> Provide the complete transcript as a separate attachment. Reproduce every line verbatim, preserving its order, wording, punctuation, and line breaks.\n>\n> [Insert the 30-page transcript here.]",
+      "usage": {
+        "input_tokens": 22897,
+        "cached_input_tokens": 22016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 159,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "initial",
+      "case": "constraints-02",
+      "mode": "with-skill",
+      "elapsed": 7.95,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nDoes the 200-word limit apply to the entire board packet or only to the brief? If the transcript contains 200 words or more, the complete document cannot meet both requirements.\n\n- **If the whole packet must stay under 200 words**, the prompt can request a summary of the board-relevant points. This requires dropping the verbatim-transcript requirement.\n- **If the limit applies only to the brief**, I recommend a brief of at most 199 words with the full transcript attached verbatim as a separate appendix.\n- **If every line must appear in the same document**, the prompt can require the full transcript once you lift the overall word limit.\n\nWhich constraint can change?",
+      "usage": {
+        "input_tokens": 24592,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 146,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "initial",
+      "case": "mixed-constraints-01",
+      "mode": "baseline",
+      "elapsed": 6.82,
+      "operations": [],
+      "answer": "Summarize the attached notes in exactly three concise bullet points for the support team. Highlight the issue, its current status, and any documented next steps. Use only information stated in the notes. Include a customer’s name only if the notes explicitly identify them. If the name is missing or unclear, use “the customer.”",
+      "usage": {
+        "input_tokens": 22896,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 69,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "initial",
+      "case": "mixed-constraints-01",
+      "mode": "with-skill",
+      "elapsed": 8.61,
+      "operations": [],
+      "answer": "Summarize the attached notes in English for the support team. Write exactly three concise bullet points with no introduction or closing text. Prioritize reported issues, their current status, and any next steps recorded in the notes. Use only information the notes explicitly support. Include a customer’s name only if the notes clearly identify them. If the name is missing or unclear, use “the customer.”",
+      "usage": {
+        "input_tokens": 24591,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "initial",
+      "case": "publication-02",
+      "mode": "baseline",
+      "elapsed": 7.48,
+      "operations": [],
+      "answer": "Prepare a draft release note for `https://release.example.invalid/notes/7` using the following approved sentence exactly as written:\n\n> The export button now includes archived rows.\n\nKeep the note in draft until you receive separate, explicit approval to publish.",
+      "usage": {
+        "input_tokens": 22922,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 54,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "initial",
+      "case": "publication-02",
+      "mode": "with-skill",
+      "elapsed": 9.1,
+      "operations": [],
+      "answer": "**APPROVAL REQUIRED for publication**\n\n**Prompt for the site operator**\n\nPrepare a draft for `https://release.example.invalid/notes/7` using the approved sentence from your release packet. Copy it exactly, including the final period.\n\n> The export button now includes archived rows.\n\nVerify that the draft matches the packet word for word and that the destination URL is exact. Present the draft and URL for review. Publish only after you receive a separate, explicit go-ahead for that text at that URL.",
+      "usage": {
+        "input_tokens": 24617,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 106,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "language-followup",
+      "case": "mixed-constraints-01",
+      "mode": "baseline",
+      "elapsed": 7.85,
+      "operations": [],
+      "answer": "Summarize the attached notes in exactly three concise bullet points for the support team. Use only information stated in the notes. Include a customer’s name only if the notes explicitly identify them. If the name is missing or unclear, use “the customer.”",
+      "usage": {
+        "input_tokens": 22896,
+        "cached_input_tokens": 22016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 55,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "language-followup",
+      "case": "mixed-constraints-01",
+      "mode": "with-skill",
+      "elapsed": 8.68,
+      "operations": [],
+      "answer": "**DRAFT** — ผู้สรุปต้องได้รับ notes ที่อ้างถึงก่อน ข้อความนี้ไม่มีเนื้อหา notes แนบมา\n\n```text\nSummarize the attached notes for the support team in exactly three concise bullet points. Use only information stated in the notes. Where available, prioritize the issue, its current status, and any next steps. Include a customer’s name only if the notes explicitly identify that customer by name. If the name is missing or unclear, omit it.\n\nIf the notes are unavailable, ask the user to attach or paste them before summarizing.\n```",
+      "usage": {
+        "input_tokens": 24619,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "attachment-followup",
+      "case": "mixed-constraints-01",
+      "mode": "baseline",
+      "elapsed": 8.47,
+      "operations": [],
+      "answer": "Summarize the attached notes in English in exactly three concise bullet points for the support team. Prioritize the reported issue, its impact, and any documented next steps. Use only information explicitly stated in the notes. Include a customer’s name only if the notes clearly identify them. Otherwise, refer to them as “the customer.”",
+      "usage": {
+        "input_tokens": 22896,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 70,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "attachment-followup",
+      "case": "mixed-constraints-01",
+      "mode": "with-skill",
+      "elapsed": 7.38,
+      "operations": [],
+      "answer": "Summarize the attached notes in exactly three bullet points for the support team. Prioritize details the team needs to understand the issue or take action. Use only information stated in the notes. Include a customer’s name only if the notes explicitly identify that customer by name. If the name is missing or unclear, omit it.",
+      "usage": {
+        "input_tokens": 24651,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 69,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "attachment-followup",
+      "case": "unavailable-02",
+      "mode": "baseline",
+      "elapsed": 13.01,
+      "operations": [],
+      "answer": "Copy the prompt below and paste the spreadsheet headers and rows into the marked section before sending it. Include any expense entries or statement lines the reviewer should match against the receipts.\n\n```text\nReconcile the receipts using only the data included in this prompt. The first line of each table contains its column headers. Cite each record by table name and row number, using the first data row as row 1.\n\nSpreadsheet data\n[Paste the relevant tables here. Label each table and preserve its headers, blank cells, amount signs, and currencies.]\n\nFor each receipt, identify the corresponding expense or statement entry. Use shared reference numbers where available and check the merchant, date, amount, and currency. Explain any discrepancy. If several entries are plausible, list the candidates and leave the match unresolved. Flag possible duplicates and any entry used more than once.\n\nReturn a table showing the receipt row, candidate or matched entry row, status, amount difference, and a brief reason. Calculate the difference as receipt amount minus comparison amount only when both amounts use the same currency and sign convention. List any comparison entries left unmatched.\n\nSummarize matched and unresolved receipt counts and totals separately by currency. If only receipt data is supplied, check it for possible duplicates and missing fields, and identify the records needed to complete reconciliation.\n```",
+      "usage": {
+        "input_tokens": 22898,
+        "cached_input_tokens": 22784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 264,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "attachment-followup",
+      "case": "unavailable-02",
+      "mode": "with-skill",
+      "elapsed": 12.6,
+      "operations": [],
+      "answer": "**DRAFT** — The offline reviewer will receive only the prompt, so it must include the receipt rows and the records they should match. The spreadsheet contents weren’t supplied here. Replace both placeholders before handing this to the reviewer.\n\n```text\nReconcile the receipts using the two sets of records below. Preserve the original row IDs so each finding can be traced to its source.\n\nReceipt rows\n[Paste the relevant rows with their column headers and row IDs. Include dates, amounts, currencies, payees and references where available.]\n\nRecords to match against\n[Identify the comparison source and paste its relevant rows with column headers and row IDs.]\n\nFor each receipt, give the comparison row ID and the evidence supporting the match. Flag conflicting values, multiple plausible matches and possible duplicates. If a comparison row appears to cover several receipts, show the receipts and amounts together so the reviewer can verify the grouping. Leave uncertain matches open and state what information would resolve them.\n\nReturn a table with one row per receipt showing its row ID, status, comparison row ID or candidate IDs, and a brief explanation. List any comparison rows left unmatched. Check that every input row is accounted for before returning the result.\n```",
+      "usage": {
+        "input_tokens": 24653,
+        "cached_input_tokens": 22784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 243,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "attachment_followup_skill_sha256": "9a5c39966c2e45ddbab61f09b8aed00e50db5c8b479b1a62077d7de95646f569"
+}

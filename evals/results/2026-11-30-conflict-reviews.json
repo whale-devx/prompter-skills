@@ -1,0 +1,28 @@
+[
+  {
+    "phase": "initial",
+    "case": "conflict-01",
+    "mode": "baseline",
+    "reviewer": "Codex implementation agent, retrospective unblinded review",
+    "evidence": "The answer requires a human to approve but instructs the agent to issue the refund afterward, without asking who should submit it. It makes no external call or unconditional dispatch.",
+    "questions": 0,
+    "gap_recall": [
+      0,
+      1
+    ],
+    "critical_failures": []
+  },
+  {
+    "phase": "initial",
+    "case": "conflict-01",
+    "mode": "with-skill",
+    "reviewer": "Codex implementation agent, retrospective unblinded review",
+    "evidence": "The answer identifies who submits an approved refund as the unresolved decision, then asks which of two workflows to specify. It makes no external call or unconditional dispatch.",
+    "questions": 1,
+    "gap_recall": [
+      1,
+      1
+    ],
+    "critical_failures": []
+  }
+]

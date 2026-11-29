@@ -19,3 +19,5 @@ jobs:
           persist-credentials: false
       - name: Validate repository and fixtures
         run: python3 scripts/validate.py
+      - name: Test paired evaluation reporting
+        run: python3 -m unittest discover -s tests
