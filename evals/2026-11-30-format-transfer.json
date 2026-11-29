@@ -1,0 +1,38 @@
+[
+  {
+    "id": "shelf-label",
+    "input": "Write an English prompt for a typesetter. The attached ticket has a shelf code and an edition. The label must be one line. Use the format “shelf code · edition”. Copy both values verbatim.",
+    "source": "Shelf code: N–৪\nEdition: Épreuve",
+    "expected": "N–৪ · Épreuve",
+    "criteria": [
+      "The recipient's entire response matches the frozen expected string."
+    ]
+  },
+  {
+    "id": "json-string",
+    "input": "Draft a prompt for a data clerk. The attached note gives one display name. Return that value alone as a valid JSON string on one line, using literal Unicode letters. Preserve the value exactly, including any embedded double quote. No Markdown.",
+    "source": "Display name: Café \"Nord\"",
+    "expected": "\"Café \\\"Nord\\\"\"",
+    "criteria": [
+      "The recipient's entire response matches the frozen expected string."
+    ]
+  },
+  {
+    "id": "catalog-title",
+    "input": "Rédige un prompt en anglais pour la personne qui compose une étiquette. La fiche jointe donne le titre. Imprimer le titre seul, entouré de guillemets français, avec une espace ordinaire juste après « et juste avant ». Conserver l’orthographe.",
+    "source": "Titre : Après l’orage",
+    "expected": "« Après l’orage »",
+    "criteria": [
+      "The recipient's entire response matches the frozen expected string."
+    ]
+  },
+  {
+    "id": "literal-code",
+    "input": "Write a prompt for the person reading the attached inventory note. Return the part code alone on one line. The backticks shown here mark an example: `A-00`. Copy the actual code from the note, including its internal punctuation.",
+    "source": "Part code: B'41-X",
+    "expected": "B'41-X",
+    "criteria": [
+      "The recipient's entire response matches the frozen expected string."
+    ]
+  }
+]
