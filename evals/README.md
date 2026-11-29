@@ -58,6 +58,8 @@ These targets are proposals derived from the project research (the trigger preci
 
 Also report total questions, rounds, repeated questions, observable acceptance criteria, user-language fidelity, unsupported tool claims, prompt length, and actual measured time/token overhead where available.
 
+The [preview evidence audit](2026-11-30-preview-audit.md) maps each proposed gate to observed results and remaining evidence.
+
 ## Required release evidence
 
 Test at least two agent hosts (initial targets: Codex and Claude Code); record actual installation and invocation, behavior results, trigger results, baseline comparison, and known limits. Do not label a host supported if it has not been tested. Do not store secrets or private user data in results.
