@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 
-def score(fixtures, observations):
+def score(fixtures, observations, expected_variants=()):
     expected = {}
     for case in fixtures:
         name, answer = case["id"], case["expected"]
@@ -25,6 +25,8 @@ def score(fixtures, observations):
             raise ValueError(f"Recorded outcome disagrees with recomputed result: {variant}/{case}")
     if not variants:
         raise ValueError("No recipient observations")
+    if expected_variants and set(variants) != set(expected_variants):
+        raise ValueError(f"Expected variants {sorted(set(expected_variants))}, observed {sorted(variants)}")
     for variant, outcomes in variants.items():
         if set(outcomes) != set(expected):
             raise ValueError(f"Incomplete case coverage in {variant}")
@@ -37,9 +39,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("observations", type=Path)
+    parser.add_argument("--expect-variant", action="append", default=[], metavar="NAME",
+                        help="Require exactly the named conditions (repeat for each condition)")
     args = parser.parse_args()
     try:
         print(json.dumps(score(json.loads(args.fixtures.read_bytes()),
-                               json.loads(args.observations.read_bytes())), indent=2))
+                               json.loads(args.observations.read_bytes()), args.expect_variant), indent=2))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(2, f"error: {exc}\n")

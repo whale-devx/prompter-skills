@@ -21,3 +21,7 @@ jobs:
         run: python3 scripts/validate.py
       - name: Test paired evaluation reporting
         run: python3 -m unittest discover -s tests
+      - name: Verify recorded downstream comparisons
+        run: |
+          python3 scripts/score_handoffs.py evals/2026-11-30-format-transfer.json evals/results/2026-11-30-format-transfer.json --expect-variant baseline --expect-variant current
+          python3 scripts/score_handoffs.py evals/2026-11-30-language-handoffs.json evals/results/2026-11-30-language-handoffs.json --expect-variant baseline --expect-variant previous --expect-variant revised --expect-variant final

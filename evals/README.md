@@ -164,8 +164,8 @@ The [four requests, source notes and exact expected strings](2026-11-30-format-t
 
 For both mismatches the baseline author asked for the source note instead of drafting the requested handoff. After receiving the note, the recipient returned the field label together with its value. This accounts for the difference on these cases; the trial does not isolate the effect of any one instruction. Four new cases with one sample per condition give limited evidence of transfer. No human reader or second host participated.
 
-Recompute the table from the [observations](results/2026-11-30-format-transfer.json) with the command below. The scorer compares every character, checks the recorded outcome and requires each observed condition to cover the full fixture set once. It also accepts the earlier Thai sign fixtures and observations.
+Recompute the table from the [observations](results/2026-11-30-format-transfer.json) with the command below. The scorer compares every character, checks the recorded outcome and requires each observed condition to cover the full fixture set once. The command names both conditions so a missing or renamed arm fails verification. The scorer also accepts the earlier Thai sign fixtures and observations.
 
 ```sh
-python scripts/score_handoffs.py evals/2026-11-30-format-transfer.json evals/results/2026-11-30-format-transfer.json
+python scripts/score_handoffs.py evals/2026-11-30-format-transfer.json evals/results/2026-11-30-format-transfer.json --expect-variant baseline --expect-variant current
 ```
