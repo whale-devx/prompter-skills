@@ -51,3 +51,19 @@ At public revision `583ba01`, the project-local install with Skills CLI 1.9.0 wa
 For both installed conditions the list-only response kept the requested format and curator review. When asked for a separate note, both included the exact fallback and left the row identification method open. With incompatible ordering rules, both asked the requester for a decision. In the empty project the list-only answer introduced an illegibility marker, the note answer prescribed sheet row numbers, and the conflict answer delegated clarification to the recipient and suggested two lists. These are author observations of one answer per condition per request. All three requests were intended to trigger the skill, so this sample cannot estimate false positives. A recorded explicit selection without a shell read leaves the host's internal loading route unobserved.
 
 [Final answers, skill inventories and command outcomes](../evals/results/2026-11-30-native-complete-brief.json)
+
+## Hermes project discovery on Windows
+
+On 30 November 2026, Skills CLI 1.9.0 installed the local Prompter checkout at `0938d8047da7c6f3b88dc36cbadce5e55de68cd5` in copy mode under `.agents/skills/prompter/`. The three installed files matched the checkout byte-for-byte. The Hermes launcher reported 0.22.5. Its managed runtime reported a build date of 2026.9.24 and an unknown version. The runtime's discovery, skill tool and Codex authentication modules matched the installed Hermes source checkout at `bf0203a794a07aac3ff764972ab9087baa4e4f4e`.
+
+The trial used temporary Git projects and an isolated Hermes profile. In a fresh runtime process for each condition, the facilitator called Hermes's native `tools.skills_tool.skills_list()` and `skill_view("prompter")`. The view was counted as a load only when it returned the Prompter instruction body.
+
+| Project | In the profile's trusted project directories | Listed | Manifest loaded |
+| --- | --- | --- | --- |
+| Empty control | Yes | No | No |
+| Project containing the installed skill | Yes | Yes | Yes |
+| Same installed project after removing its trust entry | No | No | No |
+
+To reproduce, install to the shared project directory with `npx --offline skills@1.9.0 add <local-checkout> --skill prompter --agent codex --copy -y` using a cached CLI. Set `skills.trusted_project_dirs` to the absolute paths of the two disposable projects in the trial profile. Run the native list and view tools from each project. Clear the trust list in the trial profile and repeat the installed-project check. A name match in formatted console output alone can include the workspace path.
+
+An explicit `hermes chat --oneshot --provider openai-codex --skills prompter` request in the isolated profile exited 1 because it had no stored Codex credential. A read-only credential status check in the existing Hermes profile also found no usable stored credential for that provider. No model response was observed. Native model activation, behavior and independent-host release acceptance remain open.
