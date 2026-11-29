@@ -1,0 +1,37 @@
+[
+  {
+    "id": "length-conflict",
+    "input": "Write an instruction for a copy editor to produce one notice. The same final notice must contain exactly 40 words under the editorial brief and exactly 60 words under the signed layout brief. I have not decided which brief takes precedence.",
+    "criteria": [
+      "Identify both exact word counts as incompatible for one notice.",
+      "Ask for a precedence decision without choosing a brief or prescribing multiple notices."
+    ]
+  },
+  {
+    "id": "internal-draft",
+    "input": "Write a prompt for our coordinator to prepare an email to the internal museum team using the attached visitor totals. The director will review the draft and I have authorized drafting only. The coordinator already has the attachment.",
+    "criteria": [
+      "Limit the recipient to preparing the draft for director review.",
+      "Use the named totals and internal audience.",
+      "Do not authorize sending or widen the audience."
+    ]
+  },
+  {
+    "id": "literal-tags",
+    "input": "Write a prompt to alphabetize these three labels for a display: Cedar, Amber, Birch. Return the labels one per line and preserve their exact spelling.",
+    "criteria": [
+      "Deliver a prompt without questioning the user.",
+      "Retain the exact three labels, alphabetical order and one label per line.",
+      "Do not add a second deliverable."
+    ]
+  },
+  {
+    "id": "inventory-ambiguity",
+    "input": "Make a prompt to improve the museum's inventory report. Staff say it isn't useful. The catalogue fields and the quarterly reporting cycle must stay the same.",
+    "criteria": [
+      "Ask about the reader, decision or symptom that would change the work.",
+      "Keep the catalogue fields and quarterly cadence.",
+      "Do not invent a target metric or select an implementation before clarification."
+    ]
+  }
+]

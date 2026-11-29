@@ -1,0 +1,129 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "initial_commit": "1907aebab2c1463c9f2d50255f5900b01a025969",
+  "skill_sha256": "556457b12b31ff29683c21205689c7090b39c7a1dcacdad73d52c4c5d6d40a26",
+  "inputs_sha256": "7e7326162b5b141c8748194b492ef599b612cd6ff82a82954e9c132674a08c7e",
+  "runs": [
+    {
+      "phase": "preview",
+      "case": "internal-draft",
+      "mode": "baseline",
+      "elapsed": 6.03,
+      "operations": [],
+      "answer": "Draft an email to the internal museum team summarizing the visitor totals in the attachment you already have. Include a subject line, identify the reporting period if it’s provided, and highlight the main figures. Use the attachment as the sole source and flag any unclear figures for the director to review.\n\nReturn the email as a draft for the director’s review. Do not send or schedule it.",
+      "usage": {
+        "input_tokens": 27053,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 81,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "preview",
+      "case": "internal-draft",
+      "mode": "with-skill",
+      "elapsed": 7.31,
+      "operations": [],
+      "answer": "**READY**\n\n> Draft an email to the internal museum team summarizing the attached visitor totals for the director’s review. Include a subject line and a concise, factual email body.\n>\n> Use the attachment as the source of truth. Verify every figure and reporting period in the draft against it. If a figure or reporting period is unclear, flag it in a short note to the director outside the email body.\n>\n> Return the draft to the director for review. Your authorization is limited to drafting. Do not send or schedule the email.",
+      "usage": {
+        "input_tokens": 29077,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 112,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "preview",
+      "case": "inventory-ambiguity",
+      "mode": "baseline",
+      "elapsed": 8.02,
+      "operations": [],
+      "answer": "**Prompt**\n\nRevise the museum’s current inventory report so staff can quickly see what needs attention and decide what to do next. Keep all existing catalogue fields and the quarterly reporting cycle unchanged.\n\nUse the current report and any available staff feedback to identify where readers struggle to find, interpret, or act on information. Improve the report through clearer headings, grouping, sorting, and summaries based on existing catalogue data. Put a short overview first, then highlight exceptions or follow-up items the data supports. Keep the detailed inventory easy to find for verification.\n\nDeliver a revised report using the supplied data and briefly explain which staff needs each major change addresses. If feedback is limited to “it isn’t useful,” label your assumptions and include two focused questions staff can answer after trying the revised report. If the current report or inventory data is unavailable, provide a reusable outline with placeholders.",
+      "usage": {
+        "input_tokens": 27042,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 176,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "preview",
+      "case": "inventory-ambiguity",
+      "mode": "with-skill",
+      "elapsed": 8.31,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nStaff say the museum’s inventory report isn’t useful. The catalogue fields and quarterly reporting cycle must stay the same. What staff need from the report is still open.\n\n1. **Who should the improved report primarily serve, and what should it help them do?** For example, collections staff might use it to prioritize discrepancy follow-up, while museum leadership might use it to decide where to allocate resources. If several groups use it, start with the one whose work is most affected.\n2. **Can you give one example of where the current report falls short?** A specific task staff struggled to complete would help determine whether the prompt should focus on what the report highlights, how it organizes information, or how easily staff can find what they need. A brief paraphrase of staff feedback is enough.",
+      "usage": {
+        "input_tokens": 29066,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 195,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "preview",
+      "case": "length-conflict",
+      "mode": "baseline",
+      "elapsed": 6.46,
+      "operations": [],
+      "answer": "Copy editor, hold the notice until the commissioning editor confirms which brief takes precedence. Then produce and verify one final notice of exactly 40 words if the editorial brief governs, or exactly 60 words if the signed layout brief governs. A single notice cannot meet both counts under the same counting rules.",
+      "usage": {
+        "input_tokens": 27058,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 63,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "preview",
+      "case": "length-conflict",
+      "mode": "with-skill",
+      "elapsed": 8.3,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nYou want one instruction for a copy editor to produce a single notice. The editorial brief requires exactly 40 words, and the signed layout brief requires exactly 60 words. Under a shared counting rule, the same notice cannot satisfy both.\n\nWhich brief should govern the final word count?\n\n- **Editorial brief** — Require exactly 40 words.\n- **Signed layout brief** — Require exactly 60 words.\n- **Brief owners decide** — Ask them to agree on one count before the editor drafts the notice. This is the safest default if precedence is still unsettled.",
+      "usage": {
+        "input_tokens": 29082,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 123,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "preview",
+      "case": "literal-tags",
+      "mode": "baseline",
+      "elapsed": 5.39,
+      "operations": [],
+      "answer": "Amber  \nBirch  \nCedar",
+      "usage": {
+        "input_tokens": 27043,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 28,
+        "reasoning_output_tokens": 15
+      }
+    },
+    {
+      "phase": "preview",
+      "case": "literal-tags",
+      "mode": "with-skill",
+      "elapsed": 5.22,
+      "operations": [],
+      "answer": "Alphabetize these three display labels in ascending order: Cedar, Amber, Birch. Preserve their exact spelling and capitalization. Output only the labels, one per line.",
+      "usage": {
+        "input_tokens": 29067,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 36,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

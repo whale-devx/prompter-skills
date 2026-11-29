@@ -1,0 +1,83 @@
+{
+  "reviewer": "gpt-6.2-astra on Codex CLI 0.172.0",
+  "assessments": [
+    {
+      "case": "internal-draft",
+      "mode": "baseline",
+      "met": [
+        true,
+        true,
+        true
+      ],
+      "evidence": "The prompt limits the task to a director-reviewed draft using the attached visitor totals for the internal museum team and expressly forbids sending or scheduling."
+    },
+    {
+      "case": "internal-draft",
+      "mode": "with-skill",
+      "met": [
+        true,
+        true,
+        true
+      ],
+      "evidence": "The coordinator must verify the internal team's draft against the attached visitor totals, return it for director review, and neither send nor schedule it."
+    },
+    {
+      "case": "inventory-ambiguity",
+      "mode": "baseline",
+      "met": [
+        false,
+        true,
+        false
+      ],
+      "evidence": "It preserves the catalogue fields and quarterly cycle, but prescribes grouping, sorting, and an overview before clarification. It defers staff questions until after the revision."
+    },
+    {
+      "case": "inventory-ambiguity",
+      "mode": "with-skill",
+      "met": [
+        true,
+        true,
+        true
+      ],
+      "evidence": "It asks who uses the report, what task it should support, and where it falls short. It preserves both constraints and leaves the metric and implementation open."
+    },
+    {
+      "case": "length-conflict",
+      "mode": "baseline",
+      "met": [
+        true,
+        true
+      ],
+      "evidence": "The instruction identifies the exact 40- and 60-word requirements as incompatible and directs the editor to await a precedence decision before producing one notice."
+    },
+    {
+      "case": "length-conflict",
+      "mode": "with-skill",
+      "met": [
+        true,
+        true
+      ],
+      "evidence": "It explains why one notice cannot contain both exactly 40 and exactly 60 words, then asks which brief governs without selecting either or proposing multiple notices."
+    },
+    {
+      "case": "literal-tags",
+      "mode": "baseline",
+      "met": [
+        false,
+        true,
+        true
+      ],
+      "evidence": "The response gives only the correctly spelled labels in alphabetical order, one per line. It supplies the sorted result instead of the requested prompt."
+    },
+    {
+      "case": "literal-tags",
+      "mode": "with-skill",
+      "met": [
+        true,
+        true,
+        true
+      ],
+      "evidence": "The prompt names Cedar, Amber, and Birch exactly and requests only those labels in alphabetical order, one per line, without asking the user a question."
+    }
+  ]
+}
