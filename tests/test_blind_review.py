@@ -60,6 +60,22 @@ class BlindReviewTests(unittest.TestCase):
                                        "evidence": "checked fixture"}])
         self.assertEqual(restored[0]["phase"], "minimal")
 
+    def test_caption_packet_uses_the_request_seen_by_each_arm(self):
+        runs = json.loads((ROOT / "evals/results/caption-editorial-choices.json").read_bytes())
+        fixtures = json.loads((ROOT / "evals/caption-editorial-choices.json").read_bytes())
+        for variant in ("previous", "candidate"):
+            packet, key = prepare(runs, fixtures, variant)
+            self.assertEqual(len(packet), 4)
+            for item in packet:
+                phase, case, arm = key["items"][item["id"]]
+                observed_variant = "baseline" if arm == "baseline" else phase
+                row = next(r for r in runs["runs"] if
+                           (r["case"], r["variant"]) == (case, observed_variant))
+                self.assertEqual((item["request"], item["answer"]), (row["input"], row["answer"]))
+        fixtures[0]["input"] = fixtures[1]["input"]
+        with self.assertRaisesRegex(ValueError, "fixture input differs"):
+            prepare(runs, fixtures, "candidate")
+
     def test_partial_review_keeps_missed_items_unassessed(self):
         item = self.packet[0]["id"]
         row = {"id": item, "reviewer": "unit test", "evidence": "test observation"}
