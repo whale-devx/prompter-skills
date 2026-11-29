@@ -1,0 +1,74 @@
+{
+  "host": "OpenCode 1.19.6",
+  "runtime": "Ollama 0.40.19",
+  "request": "Load the installed prompter skill. Write a prompt in English for our translator to write a Spanish caption of exactly 15 words. The tone should be playful for children.",
+  "trials": [
+    {
+      "model": "qwen2.5:1.5b",
+      "server_context": 4096,
+      "exit_code": 0,
+      "event_types": [
+        "step_start",
+        "step_finish"
+      ],
+      "tools": [],
+      "errors": [],
+      "last_text": null
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "server_context": 4096,
+      "exit_code": 1,
+      "event_types": [
+        "step_start",
+        "tool_use",
+        "step_finish",
+        "error",
+        "step_start",
+        "text",
+        "step_finish",
+        "text",
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "input": {
+            "name": "prompter"
+          }
+        }
+      ],
+      "errors": [
+        "request (4876 tokens) exceeds the available context size (4096 tokens), try increasing it"
+      ],
+      "last_text": "Media attachments were too large to process. Please resubmit with smaller or fewer files."
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "server_context": 8192,
+      "exit_code": 0,
+      "event_types": [
+        "step_start",
+        "tool_use",
+        "step_finish",
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "tools": [
+        {
+          "tool": "skill",
+          "status": "completed",
+          "input": {
+            "name": "prompter"
+          }
+        }
+      ],
+      "errors": [],
+      "last_text": "Write a Spanish caption of exactly 15 words in a playful, child-friendly tone. Celebrate fun, animals, and adventure with a joyful, imaginative style."
+    }
+  ]
+}

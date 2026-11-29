@@ -23,7 +23,7 @@ Status: proposed development sequence. Checked items must be backed by actual re
 - [x] Capture question counts, gap recall, traceability, acceptance quality, prompt length, token/time overhead and unauthorized-action failures.
 - [x] Iterate based on failed cases; record exact model/version, host, commit, sample size, configuration and limitations.
 - [x] Verify the public skills CLI installation command against an actual committed revision.
-- [ ] Add other hosts only when compatibility is individually demonstrated.
+- [x] Demonstrate an additional host individually. [OpenCode 1.19.6](docs/COMPATIBILITY.md#opencode-project-discovery-on-windows) found the project copy and explicitly loaded it with local Qwen3 inference.
 
 ## P3 — Public preview
 

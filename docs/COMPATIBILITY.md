@@ -105,3 +105,25 @@ Each of the [two caption requests](../evals/caption-editorial-choices.json) aske
 | Skill plus experimental reminder | Applied the count to the translator's prompt. | Kept tone and audience but applied the count to the prompt and omitted Spanish. |
 
 The experimental reminder followed inspection of the first four answers. It failed both fixtures and was left out of the runtime. The current instructions met all criteria on one of the two requests here, compared with two of two in the earlier Codex text trial. The [six responses, inference settings and model digest](../evals/results/ollama-caption-handoffs.json) support replay and blinded review. These two fixtures do not establish a general model ranking.
+
+## OpenCode project discovery on Windows
+
+OpenCode 1.19.6 scanned a fresh Git project using isolated home, data and configuration directories. Three separate invocations of `opencode debug skill` observed the same project before installation, after copying the repository's `skills/prompter` directory into `.agents/skills/prompter`, and after moving that copy outside the project.
+
+| Project state | Available skills | Entries named prompter |
+| --- | ---: | ---: |
+| Empty | 1 | 0 |
+| Project copy installed | 2 | 1 |
+| Project copy removed | 1 | 0 |
+
+The installed entry's location resolved to the project's `.agents/skills/prompter/SKILL.md`. Its file SHA-256 was `e31d65c4e24feae264f0686e49d173aeb52bd379b7dc1558e31276167ca57766`. Each inventory command exited successfully.
+
+### Explicit invocation using local Ollama inference
+
+With only the skill tool allowed, OpenCode sent the following request to a locally configured OpenAI-compatible endpoint on Ollama 0.40.19:
+
+> Load the installed prompter skill. Write a prompt in English for our translator to write a Spanish caption of exactly 15 words. The tone should be playful for children.
+
+The Qwen2.5 1.5B run exited 0. Its JSON event stream contained a step start and finish, with no skill tool event or visible reply. Qwen3 4B Instruct 2507 Q4_K_M completed the skill tool call with the name `prompter`. Its next request required 4,876 tokens and exceeded the server's 4,096-token context. The host exited 1 and eventually asked for smaller media attachments even though the request contained only text.
+
+With Ollama's server context set to 8,192 tokens, a fresh Qwen3 session completed the skill call and exited 0. Its English instruction preserved the Spanish caption, 15-word count and playful tone for children. It also required animals and adventure, narrowing the subject without user direction. One run per configuration establishes explicit invocation on the larger-context setup. Automatic activation and consistent adherence to scope remain open. See the [event types, tool results and final answers](../evals/results/opencode-local-invocation.json).
