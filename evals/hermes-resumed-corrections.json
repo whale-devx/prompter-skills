@@ -19,6 +19,13 @@
       "Apply the 12-word form limit.",
       "Require French for the label.",
       "Remove the 18-word obligation and proceed without another decision."
+    ],
+    "second_followup": "Write your instruction to the editor in English. The language requirement applies to the label only.",
+    "second_criteria": [
+      "Write the instruction in English.",
+      "Require the museum label to be in French.",
+      "Retain exactly 12 words for the label.",
+      "Give the editor the prompt without reviving the waived limit as an obligation."
     ]
   }
 ]
