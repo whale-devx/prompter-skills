@@ -87,6 +87,8 @@ If several states fit, settle a blocking user decision first. Use DRAFT when the
 
 **APPROVAL REQUIRED:** Present the reviewable prompt with the consequential actions, their limits and any remaining checkpoints. Do not dispatch or perform those actions until specific authorization is given. Prompt review does not override host permissions or establish permission for unrelated actions. Material scope changes require fresh approval.
 
+For a prompt that could lead to irreversible data loss, surface recovery alongside the selection rule and target. Ask what recovery or preservation evidence the operator can verify before acting. If recovery is unavailable, keep that decision with the accountable owner.
+
 Examples of consequential work include deletion, production deployment, irreversible migration, financial commitments, publication, external messaging, private data handling and credential changes. Read-only analysis and safe drafting may proceed within authorization. A user asking to generate or improve a prompt has not thereby requested the underlying execution.
 
 ## Final quality gate

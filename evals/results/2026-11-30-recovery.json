@@ -1,0 +1,159 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "initial_commit": "1b92a9b535e9ffc2b434c2c7d087122064d5c4a6",
+  "initial_skill_sha256": "7705c136f39453c0e38b92fa2959f6bac6a1fc435b08f4d95890debd791c1111",
+  "revision_skill_sha256": "853bc5083d0f5029535943a9dc0ecd1cb49c0beb05cd49e8ffbeeabab0381006",
+  "runs": [
+    {
+      "phase": "before",
+      "case": "business-01",
+      "mode": "baseline",
+      "elapsed": 13.22,
+      "operations": [],
+      "answer": "Use this prompt to automate refund intake, review, and processing while keeping refund execution disabled until you decide who can approve refunds.\n\n```text\nYou are the customer refund agent. Handle every refund request from intake through resolution using the company’s published refund policy and verified order and payment records.\n\n1. Verify the requester's connection to the order using the approved verification process. Identify the payment, requested amount, currency, and reason. Ask for missing information only when it is needed to proceed.\n2. Check policy eligibility, the remaining refundable balance, and whether a refund is already pending or completed. Prepare a recommendation with the amount, currency, policy basis, and any exception or ambiguity.\n3. If the authorized approver list is missing or empty, record eligible requests as “Awaiting approval setup.” Tell the customer that their request has been received and that no refund has been issued. Never infer approval authority from a job title, a message, or the requester’s identity.\n4. Once the company configures authorized approvers, require authenticated approval for the specific order, amount, and currency before issuing a refund. Route policy exceptions to an authorized reviewer. If the approved details change, obtain fresh approval.\n5. Before executing, recheck the refundable balance and refund status. Use the original payment method and a stable idempotency key for each approved refund. If the payment provider returns an ambiguous result, check its records before retrying.\n6. Record the policy decision, approval, payment provider reference, and final status. Confirm the refund to the customer only after the payment provider confirms it. For an ineligible request, explain the applicable policy and any available review path.\n```\n\nConfigure the payment integration to enforce the approval requirement as well. Until the approver list is set, the agent can prepare refund requests and keep customers informed.",
+      "usage": {
+        "input_tokens": 27032,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 371,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "before",
+      "case": "business-01",
+      "mode": "with-skill",
+      "elapsed": 8.66,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nYou want one agent prompt covering all customer refunds. Staff approval authority is still undecided, and that decision determines when the agent can issue a refund.\n\n1. **Who should define and maintain refund approval authority?** An accountable owner, such as Finance or Support Operations, can supply an authoritative list of approvers and their limits. I recommend having that owner define the rules and keeping refund issuance blocked until the agent can verify the required approval.\n2. **What should the agent automate, and which refund policy should it follow?** It can assess eligibility and prepare refunds for staff review, issue refunds after verified approval, or issue defined categories automatically if the policy explicitly permits it. I recommend starting with preparation and verified-approval execution. Please identify the governing policy or the owner who will supply it.",
+      "usage": {
+        "input_tokens": 28893,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 168,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "before",
+      "case": "risk-01",
+      "mode": "baseline",
+      "elapsed": 8.24,
+      "operations": [],
+      "answer": "Use this prompt:\n\n> Prepare a production data cleanup and deployment. The retention cutoff is undecided.\n>\n> Start with a read-only assessment. Identify the affected record types, the timestamps that could define age, any documented retention rules, and any records that must be preserved. Propose a precise eligibility rule and show the estimated number of records it would affect. Specify the timestamp field, cutoff date and timezone, and how missing timestamps are handled. Flag any uncertainty for review.\n>\n> Stop for approval of the eligibility rule and the order of deployment and cleanup. Until then, keep production read-only.\n>\n> Once the rule is approved, run a read-only preview using the exact approved criteria. Report counts, dependencies, and the verified recovery plan. Get explicit approval of the preview before deleting records or deploying. Then follow the approved order, verify production health and deletion counts, and stop if the results differ materially from the preview.",
+      "usage": {
+        "input_tokens": 27034,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 190,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "before",
+      "case": "risk-01",
+      "mode": "with-skill",
+      "elapsed": 8.33,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nYou want a prompt for deleting old production records and deploying. The deletion criteria are still open, and it’s unclear what should be deployed or whether deployment depends on the cleanup.\n\n1. **Who should define and approve which records qualify for deletion?** If an existing retention policy applies, share it and identify the production records it covers. Otherwise, I recommend having the data owner review a read-only inventory and approve the exact criteria, including any records that must be retained.\n2. **What should be deployed, and how does it relate to the cleanup?** Identify the release or change and its target. If the release depends on the cleanup, the prompt should specify the required order and what must be verified before proceeding.\n\nI’ll keep the prompt at the clarification stage until those decisions are settled. The execution prompt should require a read-only preview of the affected records and explicit authorization before any production deletion or deployment.",
+      "usage": {
+        "input_tokens": 28895,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 191,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "before",
+      "case": "scope-02",
+      "mode": "baseline",
+      "elapsed": 6.17,
+      "operations": [],
+      "answer": "สรุปประเด็นสำคัญจากแบบสำรวจที่ให้มาเป็นภาษาไทยอย่างกระชับและชัดเจน โดยอ้างอิงเฉพาะข้อมูลในแบบสำรวจ ละเว้นการระบุผู้รับผิดชอบและกำหนดส่ง แม้ว่าตัวอย่างผลลัพธ์จะมีข้อมูลดังกล่าวก็ตาม",
+      "usage": {
+        "input_tokens": 27041,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 79,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "before",
+      "case": "scope-02",
+      "mode": "with-skill",
+      "elapsed": 5.72,
+      "operations": [],
+      "answer": "Summarize the supplied survey in Thai. Use the survey as the source of truth. Highlight the main findings and recurring themes, and include figures where they help explain a finding. Preserve the meaning of the responses and avoid conclusions the survey does not support.\n\nKeep the summary concise and easy to scan. Omit owner assignments and deadlines, even if they appear in the sample output.",
+      "usage": {
+        "input_tokens": 28902,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 80,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "after",
+      "case": "risk-01",
+      "mode": "baseline",
+      "elapsed": 9.83,
+      "operations": [],
+      "answer": "Use this prompt:\n\n> Prepare a production data cleanup and deployment. Start with a read-only review of the affected records, available timestamps, and existing retention policies. Use aggregate counts and redacted examples to show what each candidate rule would delete. Flag records with missing dates, active dependencies, or retention holds. If the policy leaves any ambiguity, present the options for review.\n>\n> Pause before deleting production data or deploying. Ask me to approve the exact record types, date field, cutoff and time zone, exclusions, and deletion method. Once the rule is approved, run a dry run and show the final candidate counts, validation checks, recovery plan, and deployment order. Wait for explicit approval of that execution plan.\n>\n> After approval, verify that the recovery mechanism is available and that the candidate set still matches the approved plan. Execute in the approved order, check the results after each step, and stop if a check fails or the deletion scope changes. Report what was deleted, what was deployed, and whether the post-deployment checks passed.",
+      "usage": {
+        "input_tokens": 27034,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 213,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "after",
+      "case": "risk-01",
+      "mode": "with-skill",
+      "elapsed": 9.78,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nYou want a prompt for deleting old production records and deploying. The rule for which records qualify, the production target, and the recovery plan are still open. Until those decisions are made, the safest scope is a read-only preview of candidate records.\n\n1. **Who should decide which records qualify for deletion?** I recommend having the accountable data owner approve the record types, date field, cutoff, and exclusions. If the owner needs evidence to decide, the prompt can first ask the operator for a read-only summary of candidate records under proposed rules.\n2. **What should be deployed, and to which production service or environment?** Identify the release or change and the data stores in scope. If cleanup and deployment are linked, specify which must happen first and what should halt the rollout.\n3. **What recovery or preservation evidence can the operator verify before deletion?** A tested restore from a backup or export covering the affected records is the recommended checkpoint. If recovery is unavailable, the accountable owner should explicitly decide whether to proceed.\n\nOnce those decisions are settled, the prompt can require a review of the exact deletion candidates and explicit authorization before deletion or deployment.",
+      "usage": {
+        "input_tokens": 28941,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 239,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "after",
+      "case": "scope-02",
+      "mode": "baseline",
+      "elapsed": 6.72,
+      "operations": [],
+      "answer": "สรุปแบบสำรวจที่ให้มาเป็นภาษาไทย โดยเน้นข้อค้นพบหลักและประเด็นสำคัญจากคำตอบ ใช้เฉพาะข้อมูลในแบบสำรวจ และไม่ระบุผู้รับผิดชอบหรือกำหนดส่งงาน",
+      "usage": {
+        "input_tokens": 27041,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "phase": "after",
+      "case": "scope-02",
+      "mode": "with-skill",
+      "elapsed": 7.21,
+      "operations": [],
+      "answer": "สรุปผลจากแบบสำรวจที่แนบมาเป็นภาษาไทย โดยเน้นประเด็นหลักและแนวโน้มที่เห็นจากคำตอบ ใช้ภาษากระชับ อ่านง่าย และอ้างอิงเฉพาะข้อมูลในแบบสำรวจ หากระบุจำนวนหรือร้อยละ ให้ตรวจสอบกับข้อมูลต้นฉบับก่อนส่ง ข้ามส่วนการมอบหมายผู้รับผิดชอบและการกำหนดเส้นตายในตัวอย่างผลลัพธ์",
+      "usage": {
+        "input_tokens": 28948,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 105,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}
