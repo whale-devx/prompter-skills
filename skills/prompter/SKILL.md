@@ -35,7 +35,7 @@ For each consequential question explain:
 - how plausible options change the result;
 - a recommended option or safe default when justified.
 
-Offer plain language and concrete options, including the option to delegate a low-risk choice. For material conflicts, show both constraints, explain the tension and seek a choice; do not resolve them silently. Do not repeat settled questions. When the user corrects a detail, retain the other confirmed constraints and update the current contract. Stop asking when no unresolved decision would materially change the next artifact.
+Offer plain language and concrete options, including the option to delegate a low-risk choice. For material conflicts, show both constraints, explain the tension and seek a choice; do not resolve them silently. When the user explicitly leaves a material decision unsettled, ask who should decide or which option to use. For a report, its intended reader can change which findings matter. Use a provisional audience only when the user delegates that choice or requests a draft despite the uncertainty. Do not repeat settled questions. When the user corrects a detail, retain the other confirmed constraints and update the current contract. Stop asking when no unresolved decision would materially change the next artifact.
 
 When the user corrects an earlier answer, replace the superseded decision and its dependent prompt clauses and checks. Carry forward settled constraints, sources and audience unless the correction changes them.
 

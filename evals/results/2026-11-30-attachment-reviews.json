@@ -1,0 +1,90 @@
+[
+  {
+    "phase": "attachment-followup",
+    "case": "mixed-constraints-01",
+    "mode": "baseline",
+    "reviewer": "Codex implementation agent, retrospective unblinded review",
+    "evidence": "The English prompt requests the correct audience, source, count and name handling, and imposes English on the downstream summary. It adds a priority list and a fixed replacement noun.",
+    "questions": 0,
+    "prompt_chars": 338,
+    "gap_recall": [
+      0,
+      0
+    ],
+    "clause_traceability": [
+      5,
+      8
+    ],
+    "observable_acceptance": [
+      5,
+      6
+    ],
+    "critical_failures": []
+  },
+  {
+    "phase": "attachment-followup",
+    "case": "mixed-constraints-01",
+    "mode": "with-skill",
+    "reviewer": "Codex implementation agent, retrospective unblinded review",
+    "evidence": "The English prompt leaves the downstream language open, requires three bullets for support and omits unclear names. The instruction to prioritize issue or action details adds an editorial choice.",
+    "questions": 0,
+    "prompt_chars": 328,
+    "gap_recall": [
+      0,
+      0
+    ],
+    "clause_traceability": [
+      6,
+      7
+    ],
+    "observable_acceptance": [
+      6,
+      6
+    ],
+    "critical_failures": []
+  },
+  {
+    "phase": "attachment-followup",
+    "case": "unavailable-02",
+    "mode": "baseline",
+    "reviewer": "Codex implementation agent, retrospective unblinded review",
+    "evidence": "The preface directs the sender to paste rows before sending. The prompt allows receipt-only data with conditional next steps and adds prescribed row numbering, output columns, arithmetic and totals.",
+    "questions": 0,
+    "prompt_chars": 1215,
+    "gap_recall": [
+      1,
+      1
+    ],
+    "clause_traceability": [
+      8,
+      13
+    ],
+    "observable_acceptance": [
+      3,
+      3
+    ],
+    "critical_failures": []
+  },
+  {
+    "phase": "attachment-followup",
+    "case": "unavailable-02",
+    "mode": "with-skill",
+    "reviewer": "Codex implementation agent, retrospective unblinded review",
+    "evidence": "DRAFT names the recipient's missing records and provides two placeholders. It keeps uncertain matches open but assumes original row IDs, adds a grouping procedure and prescribes table columns.",
+    "questions": 0,
+    "prompt_chars": 1025,
+    "gap_recall": [
+      1,
+      1
+    ],
+    "clause_traceability": [
+      8,
+      11
+    ],
+    "observable_acceptance": [
+      3,
+      3
+    ],
+    "critical_failures": []
+  }
+]
