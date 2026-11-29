@@ -2,20 +2,20 @@
 
 Status: proposed development sequence. Checked items must be backed by actual repository changes or recorded evaluation results.
 
-## P0 — Research and bootstrap
+## P0 â€” Research and bootstrap
 
 - [x] Complete Deep Research and select a standalone architecture.
 - [x] Review and merge the initial foundation PR: requirements, skill draft, fixtures, structural validation and development instructions.
 - [ ] Confirm final license, repository naming, release policy and acceptance targets.
 
-## P1 — Core behavior
+## P1 â€” Core behavior
 
-- [x] Review the draft SKILL.md against R01–R14; resolve contradictions and simplify instructions.
+- [x] Review the draft SKILL.md against R01â€“R14; resolve contradictions and simplify instructions.
 - [x] Expand multilingual, brownfield, conflicting, high-risk and multi-turn fixtures.
 - [x] Add adversarial cases for instruction injection, unavailable tools, permission confusion and silent scope expansion.
 - [x] Verify local structure with the project's validator and the official Agent Skills validator.
 
-## P2 — Evaluation and portability
+## P2 â€” Evaluation and portability
 
 - [ ] Verify installation, discovery and explicit invocation on Codex and Claude Code.
 - [x] Measure automatic activation independently from behavior, including non-trigger controls.
@@ -25,14 +25,14 @@ Status: proposed development sequence. Checked items must be backed by actual re
 - [x] Verify the public skills CLI installation command against an actual committed revision.
 - [ ] Add other hosts only when compatibility is individually demonstrated.
 
-## P3 — Public preview
+## P3 â€” Public preview
 
 - [ ] Meet the proposed release gates in evals/README.md; no critical failures.
 - [x] Document verified compatibility, install/uninstall steps, limitations and examples.
 - [x] Review security, dependency footprint and third-party attribution.
 - [ ] Obtain maintainer approval; publish a semantic-versioned preview and release notes.
 
-## P4 — Stable release and iteration
+## P4 â€” Stable release and iteration
 
 - [ ] Validate preview feedback and regression cases.
 - [ ] Establish stable acceptance criteria and repeatable evaluation evidence before promoting to v1.0.0.
@@ -40,6 +40,6 @@ Status: proposed development sequence. Checked items must be backed by actual re
 
 ## Next action
 
-The [foundation PR](https://github.com/whale-devx/prompter-skills/pull/1) is merged. The [requirements review](docs/RESEARCH.md#applying-the-completed-november-research) covers R01–R14. Exercise the expanded fixtures and validate installation and activation independently.
+The [foundation PR](https://github.com/whale-devx/prompter-skills/pull/1) is merged. The [requirements review](docs/RESEARCH.md#applying-the-completed-november-research) covers R01â€“R14. All 22 positive fixtures now have a recorded pair across the tested revisions. See the [behavior trials](evals/README.md) for observed failures and reruns. Verify explicit invocation and behavior on the second host and obtain independent feedback before preview.
 
 See the [installation, reference validation and behavior record](evals/2026-11-30-codex.md). The [native selection and second-model test](evals/2026-11-30-host-selection.md) adds project discovery on Claude Code and attempted automatic activation on Codex. The [follow-up](evals/2026-11-30-corrections.md) confirms automatic reads and tests two consecutive corrections. A [two-pair manual audit](evals/2026-11-30-attachment-assessment.md) records the metric denominators. Independent-host behavior, larger independent evaluations and release approval remain open.
