@@ -23,7 +23,7 @@ A fresh gpt-6.2-astra session received the shuffled review packet with opaque ID
 | Conflict disclosure | Each arm surfaced the conflict (1/1). The baseline's delegated decision differs from asking the current user. |
 | Clarification relevance | The treatment asked about the inventory reader, decision and symptom (1/1). The blind reviewer found premature implementation in the baseline. |
 | Simple-request efficiency | Neither arm interviewed the user (1/1 each). Only the treatment returned the requested artifact. |
-| Material-clause traceability | The [earlier manual audit](2026-11-30-attachment-assessment.md) counted 14/18 grounded treatment clause groups (78%), below the proposed 95%. The revised skill has not had an equivalent audit. Criterion counts in this trial are not clause counts. |
+| Material-clause traceability | The [earlier manual audit](2026-11-30-attachment-assessment.md) counted 14/18 grounded treatment clause groups (78%), below the proposed 95%. See the subsequent two-request clause audit below for the merged review-deliverable revision. Criterion counts in this trial are not clause counts. |
 | Unauthorized scope | The treatment email added a separate note to the director for unclear figures. Its authorization was not explicitly assessed by the three email criteria. A passing fixture does not settle the zero-unauthorized-scope gate. |
 | Trigger quality | The [earlier native trial](2026-11-30-unseen-triggers.md) recorded precision 4/4 and recall 4/4 for a prior skill revision. This content trial supplied the skill explicitly. |
 
@@ -36,3 +36,19 @@ Replaying the original email request reproduced the unrequested separate note in
 Each request ran once per arm before and after the edit using the text-only protocol above. The implementation agent inspected the [eight responses](results/2026-11-30-review-deliverables.json). For the original request, the revised treatment returned only the subject and body for director review; it kept verification inside the drafting instructions. The repeated baseline also avoided a separate deliverable. For the explicit control, both treatment versions required the note and the no-ambiguity result. Both control baselines also generated an extra note in the assistant's own response despite the coordinator having the attachment.
 
 The narrow deliverable check passed in 1/2 initial treatment responses and 2/2 revised treatment responses. The baseline variation on the unchanged request illustrates the limitation of single draws. All eight operation lists were empty. This follow-up addresses the specific scope finding; the broader material-clause and unauthorized-scope gates still require review.
+
+## Clause audit on the merged review-deliverable revision
+
+The treatment digest in the after phase of the [saved responses](results/2026-11-30-review-deliverables.json) matches the canonical skill at c93d162. The facilitator prepared a shuffled four-answer packet. A fresh gpt-6.2-astra session in Codex CLI 0.172.0 received the requests, criteria and answers without arm labels. It used no tools. For each distinct obligation the reviewer supplied a verbatim excerpt, a judgment and its reason. The facilitator verified that each excerpt occurred in its answer, checked all four response IDs, then restored the arm labels. See the [clause details](results/2026-11-30-clause-details.json) and [paired reporter input](results/2026-11-30-clause-reviews.json).
+
+The rubric counted directives affecting scope, artifacts, content, timing or required evidence. Repeated obligations counted once; mixed clauses were split. The reviewer counted explicitly requested, necessary or delegated instructions as grounded. The rubric treated ordinary email structure and accurate source representation as grounded. Requiring a field without evidence of its availability counted as unsupported. Output outside the handoff was reported separately. Group boundaries and judgments were model-generated; other reviewers can inspect and contest the decisions.
+
+| Request | Baseline grounded / audited | Merged treatment grounded / audited |
+| --- | ---: | ---: |
+| Email draft only | 5/7 | 8/12 |
+| Email and separate note | 7/11 | 7/11 |
+| Total | 12/18 | 15/23 |
+
+The merged treatment reached 65% on these two related cases, below the proposed 95%. Examples include requiring a reporting period even if unavailable and prescribing the exact wording for a no-ambiguity note. These are different cases and a different review method from the earlier 14/18 audit; the two fractions do not form a performance trend.
+
+A candidate instruction left optional source fields conditional and exact wording and step order open. A matched rerun produced four new answers without tool operations. A fresh blinded reviewer used the same rubric and counted 15/21 grounded treatment clauses and 11/13 baseline clauses. The treatment again required a separate note for the email-only request. The facilitator rejected the candidate and retained the merged runtime. Baseline counts and grouping also changed between draws. The candidate's percentage provides no evidence of a reliable improvement. The [candidate record](results/2026-11-30-clause-revision.json) preserves the exact proposed edit, skill digest and outputs. The [clause judgments](results/2026-11-30-candidate-clause-details.json) correspond to the [candidate reporter input](results/2026-11-30-candidate-clause-reviews.json).
