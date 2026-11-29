@@ -6,11 +6,13 @@ These observations apply to Windows project-local copy installs. The package shi
 | --- | --- | --- |
 | Skills CLI 1.9.0 project installation | PASS · `.agents/skills/prompter/` | PASS · `.claude/skills/prompter/` |
 | Project removal | PASS · directory and lock entry cleared | PASS · directory and lock entry cleared |
-| Host discovery | PASS · enabled repo entry in `skills/list` | NOT RUN |
-| Native invocation and automatic activation | Unverified in this trial | NOT RUN · host logged out |
-| Behavior with the instruction text supplied directly | 7 paired comparisons on `gpt-6.2-sol`, including one rerun after a revision | NOT RUN · host logged out |
+| Host discovery | PASS · enabled repo entry in `skills/list` | PASS · project-only inventory lists the installed command |
+| Native selection and automatic activation | 2 explicit skill selections accepted. Automatic file reads attempted in 2/2 positive cases and 0/2 negative controls. Successful reads unverified | NOT RUN · host logged out |
+| Behavior with the instruction text supplied directly | 7 paired comparisons on `gpt-6.2-sol`, including one rerun after a revision, plus 4 pairs on `gpt-6.2-astra` | NOT RUN · host logged out |
 
 See the [model trial](../evals/2026-11-30-codex.md) for inputs, outcomes, configuration and limitations.
+
+See the [native selection and second-model trial](../evals/2026-11-30-host-selection.md) for event evidence and the multilingual regression.
 
 ## Repeat the package check
 

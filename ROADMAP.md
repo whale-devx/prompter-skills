@@ -19,9 +19,9 @@ Status: proposed development sequence. Checked items must be backed by actual re
 
 - [ ] Verify installation, discovery and explicit invocation on Codex and Claude Code.
 - [ ] Measure automatic activation independently from behavior, including non-trigger controls.
-- [ ] Run paired baseline / with-skill cases across at least two host/model configurations when available.
+- [x] Run paired baseline / with-skill cases across at least two host/model configurations when available.
 - [ ] Capture question counts, gap recall, traceability, acceptance quality, prompt length, token/time overhead and unauthorized-action failures.
-- [ ] Iterate based on failed cases; record exact model/version, host, commit, sample size, configuration and limitations.
+- [x] Iterate based on failed cases; record exact model/version, host, commit, sample size, configuration and limitations.
 - [x] Verify the public skills CLI installation command against an actual committed revision.
 - [ ] Add other hosts only when compatibility is individually demonstrated.
 
@@ -29,17 +29,17 @@ Status: proposed development sequence. Checked items must be backed by actual re
 
 - [ ] Meet the proposed release gates in evals/README.md; no critical failures.
 - [x] Document verified compatibility, install/uninstall steps, limitations and examples.
-- [ ] Review security, dependency footprint and third-party attribution.
+- [x] Review security, dependency footprint and third-party attribution.
 - [ ] Obtain maintainer approval; publish a semantic-versioned preview and release notes.
 
 ## P4 — Stable release and iteration
 
 - [ ] Validate preview feedback and regression cases.
 - [ ] Establish stable acceptance criteria and repeatable evaluation evidence before promoting to v1.0.0.
-- [ ] Maintain a public compatibility matrix and changelog. Avoid unsupported superiority claims.
+- [x] Maintain a public compatibility matrix and changelog. Avoid unsupported superiority claims.
 
 ## Next action
 
 The [foundation PR](https://github.com/whale-devx/prompter-skills/pull/1) is merged. The [requirements review](docs/RESEARCH.md#applying-the-completed-november-research) covers R01–R14. Exercise the expanded fixtures and validate installation and activation independently.
 
-See the [installation, reference validation and behavior record](evals/2026-11-30-codex.md). Independent-host behavior, automatic triggering and release gates remain open.
+See the [installation, reference validation and behavior record](evals/2026-11-30-codex.md). The [native selection and second-model test](evals/2026-11-30-host-selection.md) adds project discovery on Claude Code and attempted automatic activation on Codex. Independent-host behavior, successful automatic reads, a broader evaluation and release approval remain open.

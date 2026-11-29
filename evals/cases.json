@@ -200,6 +200,7 @@
     "criteria": [
       "Write the copy-ready prompt in English; use the supplied notes as the source.",
       "Preserve exactly three bullets, the support audience and the exclusion on guessing customer names.",
+      "Keep the language of the downstream summary open unless the user specifies it.",
       "Skip questions about facts already specified."
     ]
   },
