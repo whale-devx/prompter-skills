@@ -41,8 +41,17 @@ def prepare(runs, fixtures, phase):
             raise ValueError(f"missing fixture: {case}")
         fixture = cases[case]
         item = secrets.token_hex(12)
-        packet.append({"id": item, "request": fixture["input"],
-                       "criteria": fixture["criteria"], "answer": row["answer"]})
+        response = {"id": item, "request": fixture["input"],
+                    "criteria": fixture["criteria"], "answer": row["answer"]}
+        if "previous_answer" in row:
+            prior = row["previous_answer"]
+            if not isinstance(prior, str) or not prior.strip():
+                raise ValueError(f"missing previous answer: {case}")
+            if not all("previous_answer" in rows[phase, case, other] for other in ARMS):
+                raise ValueError(f"follow-up context differs between arms: {case}")
+            response.update(previous_answer=prior, follow_up=fixture["follow_up"],
+                            criteria=fixture["follow_up_criteria"])
+        packet.append(response)
         mapping[item] = [phase, case, arm]
     if not packet:
         raise ValueError(f"no observed pairs in phase: {phase}")
