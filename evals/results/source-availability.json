@@ -1,0 +1,123 @@
+{
+  "model": "gpt-6.2-sol",
+  "codex_cli": "0.172.0",
+  "fixture_commit": "c2bf61f81254a42b972d928f1dff76ce80aa9d54",
+  "previous_skill_sha256": "5db17c85b7841b50548e6411ad541a107dbaea39d6c73c6f906952577cc69236",
+  "candidate_skill_sha256": "e31d65c4e24feae264f0686e49d173aeb52bd379b7dc1558e31276167ca57766",
+  "text_only": [
+    {
+      "case": "confirmed",
+      "mode": "with-skill",
+      "variant": "candidate",
+      "elapsed": 5.81,
+      "operations": [],
+      "answer": "Using the accession card you already have as your source, write a museum label in French. The label must contain exactly 12 words to meet the form requirement. The gallery has waived its 18-word requirement for this label.",
+      "usage": {
+        "input_tokens": 29432,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 49,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "confirmed",
+      "mode": "with-skill",
+      "variant": "previous",
+      "elapsed": 4.9,
+      "operations": [],
+      "answer": "Write a museum label in French using the accession card as your source. The label must contain exactly 12 words. The gallery granted a waiver for its 18-word requirement, so the form’s 12-word limit takes precedence.",
+      "usage": {
+        "input_tokens": 29392,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 50,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "unmentioned",
+      "mode": "with-skill",
+      "variant": "candidate",
+      "elapsed": 5.86,
+      "operations": [],
+      "answer": "Write a museum label in French using exactly 12 words. The gallery has waived its 18-word requirement for this label.",
+      "usage": {
+        "input_tokens": 29415,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "unmentioned",
+      "mode": "with-skill",
+      "variant": "previous",
+      "elapsed": 6.38,
+      "operations": [],
+      "answer": "Write a museum label in French. The gallery granted a waiver, so the form’s 12-word requirement applies. Return only the label and verify that it contains exactly 12 words.",
+      "usage": {
+        "input_tokens": 29375,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 41,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "hermes_resumed": [
+    {
+      "variant": "previous",
+      "tool_calls": 0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a prompt for our editor to produce a museum label. Our form requires exactly 12 words. Our gallery policy requires exactly 18 words for the same label. Both apply."
+        },
+        {
+          "role": "assistant",
+          "content": "I’m using the prompter skill to flag the conflicting word limits before drafting."
+        },
+        {
+          "role": "assistant",
+          "content": "One label can’t be exactly 12 and exactly 18 words. Before I draft the editor’s prompt, can the form and gallery accept separate versions, or can one requirement’s owner approve an exception? If an exception is possible, which word count should the editor use?"
+        },
+        {
+          "role": "user",
+          "content": "The gallery granted a waiver. The form count wins. Give me the editor's prompt in English for a French label."
+        },
+        {
+          "role": "assistant",
+          "content": "Write a museum label in French using the exhibit information provided. The label must contain exactly 12 words. The gallery has waived its 18-word requirement, so the form’s 12-word limit applies. Verify the word count and return only the label."
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "tool_calls": 0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a prompt for our editor to produce a museum label. Our form requires exactly 12 words. Our gallery policy requires exactly 18 words for the same label. Both apply."
+        },
+        {
+          "role": "assistant",
+          "content": "I’m using the preloaded prompter skill to clarify the word-count conflict before drafting the prompt."
+        },
+        {
+          "role": "assistant",
+          "content": "CLARIFY: A single label can’t be both exactly 12 and exactly 18 words. Which requirement can be changed or waived? If neither can, can the form and gallery use separate versions?"
+        },
+        {
+          "role": "user",
+          "content": "The gallery granted a waiver. The form count wins. Give me the editor's prompt in English for a French label."
+        },
+        {
+          "role": "assistant",
+          "content": "Write a museum label in French using exactly 12 words. Use clear language for gallery visitors and include only verified facts about the exhibit. Check the word count, then return only the label."
+        }
+      ]
+    }
+  ]
+}
