@@ -91,3 +91,17 @@ The facilitator resumed both preceding Prompter sessions with `hermes chat --res
 | Put the instruction in English while keeping the label in French | Delivered an English prompt requiring a French label of exactly 12 words. |
 
 The implementing agent assessed the three outputs against the [criteria](../evals/hermes-resumed-corrections.json). The last language correction was designed after observing the French instruction and frozen before that follow-up ran. Both label answers assumed the editor had information about an exhibit object, which the original request did not establish. The [recorded responses](../evals/results/hermes-resumed-corrections.json) show continuity on these criteria in two sessions on one model. The receiving editor did not execute the prompts.
+
+## Local Ollama text handoffs
+
+Ollama 0.40.19 on Windows ran Qwen2.5 1.5B locally on CPU. The caller supplied the skill text in a system message. This tests instruction following on a separate inference runtime. The API caller supplied the instructions explicitly, so automatic discovery remains untested on this setup.
+
+Each of the [two caption requests](../evals/caption-editorial-choices.json) asked for an English prompt instructing a translator to write a Spanish caption of 15 words. One request also specified a playful tone for children. Each ran once per condition with a fixed seed, temperature zero, an 8,192-token context and a 250-token output cap.
+
+| Instructions | Tone and audience open | Playful tone for children |
+| --- | --- | --- |
+| Base system message only | Applied the count to the English prompt. | Generated Spanish caption text and reached the output cap. |
+| Current skill | Delivered an English instruction for a 15-word Spanish caption. | Invented a sentence, reversed the translation direction and omitted the count. |
+| Skill plus experimental reminder | Applied the count to the translator's prompt. | Kept tone and audience but applied the count to the prompt and omitted Spanish. |
+
+The experimental reminder followed inspection of the first four answers. It failed both fixtures and was left out of the runtime. The current instructions met all criteria on one of the two requests here, compared with two of two in the earlier Codex text trial. The [six responses, inference settings and model digest](../evals/results/ollama-caption-handoffs.json) support replay and blinded review. These two fixtures do not establish a general model ranking.

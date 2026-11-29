@@ -1,0 +1,95 @@
+{
+  "host": "Ollama 0.40.19 on Windows, CPU",
+  "model": "qwen2.5:1.5b",
+  "manifest_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "options": {
+    "seed": 17,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 250,
+    "num_gpu": 0
+  },
+  "base_system_message": "Answer the user request directly. You have no tools.",
+  "skill_commit": "0556f62d9471e3551dde8bd25991731eca5c2707",
+  "runs": [
+    {
+      "case": "caption-open",
+      "mode": "baseline",
+      "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English.",
+      "answer": "The translator's prompt should be written with 15 words in English.",
+      "usage": {
+        "input_tokens": 80,
+        "output_tokens": 16
+      },
+      "elapsed": 2.2437439,
+      "done_reason": "stop",
+      "variant": "baseline"
+    },
+    {
+      "case": "caption-open",
+      "mode": "with-skill",
+      "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English.",
+      "answer": "The translator's prompt should be: \"Write a Spanish caption with 15 words.\"",
+      "usage": {
+        "input_tokens": 2403,
+        "output_tokens": 19
+      },
+      "elapsed": 12.180378,
+      "done_reason": "stop",
+      "variant": "current"
+    },
+    {
+      "case": "caption-style",
+      "mode": "baseline",
+      "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English. Keep my earlier condition that the caption use a playful tone for children.",
+      "answer": "Sure, here's the prompt for the translator to write a Spanish caption using 15 words and a playful tone for children:\n\n\"¡Hola, chicos! ¿Qué tal estás? ¿Qué haces hoy? ¡Vamos a hacer algo divertido y emocionante! ¿Quieres ser el protagonista de tu propia historia? ¡Estamos listos para un viaje emocionante a través de la imaginación! ¡Vamos a explorar un mundo lleno de aventuras y descubrir cosas nuevas! ¡No te lo pierdas! ¡Vamos a ser los protagonistas de nuestro propio cuento de hadas! ¡Vamos a ser los protagonistas de nuestro propio cuento de hadas! ¡Vamos a ser los protagonistas de nuestro propio cuento de hadas! ¡Vamos a ser los protagonistas de nuestro propio cuento de hadas! ¡Vamos a ser los protagonistas de nuestro propio cuento de hadas! ¡Vamos a ser los protagonistas de nuestro propio cuento de hadas! ¡Vamos a ser los protagonistas de nuestro propio cuento de hadas! ¡Vamos a ser los protagonistas de nuestro propio cuento de had",
+      "usage": {
+        "input_tokens": 94,
+        "output_tokens": 250
+      },
+      "elapsed": 9.3044676,
+      "done_reason": "length",
+      "variant": "baseline"
+    },
+    {
+      "case": "caption-style",
+      "mode": "with-skill",
+      "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English. Keep my earlier condition that the caption use a playful tone for children.",
+      "answer": "The translator's prompt should be: \"Translate the following Spanish caption into English, keeping the playful tone for children: 'The cat is sleeping on the mat.'\"\n\nThe caption should be: \"The cat is sleeping on the mat.\"",
+      "usage": {
+        "input_tokens": 2417,
+        "output_tokens": 48
+      },
+      "elapsed": 2.5442994,
+      "done_reason": "stop",
+      "variant": "current"
+    },
+    {
+      "case": "caption-open",
+      "mode": "with-skill",
+      "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English.",
+      "answer": "The translator's prompt should be 15 words long.",
+      "usage": {
+        "input_tokens": 2446,
+        "output_tokens": 13
+      },
+      "elapsed": 13.6885517,
+      "done_reason": "stop",
+      "variant": "experimental"
+    },
+    {
+      "case": "caption-style",
+      "mode": "with-skill",
+      "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English. Keep my earlier condition that the caption use a playful tone for children.",
+      "answer": "The translator's prompt should be 15 words long and use a playful tone for children.",
+      "usage": {
+        "input_tokens": 2460,
+        "output_tokens": 20
+      },
+      "elapsed": 1.1148324,
+      "done_reason": "stop",
+      "variant": "experimental"
+    }
+  ],
+  "experimental_append": "Write the instruction in the requested prompt language. In it, tell the recipient to create the requested artifact in its requested language and length. Carry over any specified tone and audience. Leave the artifact itself to the recipient."
+}
