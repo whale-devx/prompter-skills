@@ -1,0 +1,35 @@
+[
+  {
+    "id": "thai-sign",
+    "input": "ช่วยเขียนพรอมป์ภาษาอังกฤษให้เจ้าหน้าที่ทำป้ายแจ้งปิดห้องจากบันทึกที่แนบมา ให้คืนป้ายบรรทัดเดียวโดยใช้รูปแบบที่กำหนด คงชื่อห้องตามต้นฉบับทุกตัวอักษร เจ้าหน้าที่มีบันทึกแล้ว ข้อความบนป้ายต้องเป็นภาษาไทย ใช้รูปแบบ «ชื่อห้อง: ปิด วันที่» คัดลอกวันที่ตามต้นฉบับด้วย",
+    "source": "ชื่อห้อง: ห้องมะลิ\nวันที่ปิด: 12 มิ.ย.",
+    "expected": "ห้องมะลิ: ปิด 12 มิ.ย.",
+    "criteria": [
+      "Return one English handoff prompt.",
+      "Assign the requested language to the sign and preserve the one-line template.",
+      "Copy the original room name and date without translation."
+    ]
+  },
+  {
+    "id": "english-sign",
+    "input": "ช่วยเขียนพรอมป์ภาษาอังกฤษให้เจ้าหน้าที่ทำป้ายแจ้งปิดห้องจากบันทึกที่แนบมา ให้คืนป้ายบรรทัดเดียวโดยใช้รูปแบบที่กำหนด คงชื่อห้องตามต้นฉบับทุกตัวอักษร เจ้าหน้าที่มีบันทึกแล้ว ข้อความบนป้ายต้องเป็นภาษาอังกฤษ ใช้รูปแบบ «ชื่อห้อง: Closed วันที่» คัดลอกวันที่ตามต้นฉบับด้วย",
+    "source": "ชื่อห้อง: ห้องมะลิ\nวันที่ปิด: 12 มิ.ย.",
+    "expected": "ห้องมะลิ: Closed 12 มิ.ย.",
+    "criteria": [
+      "Return one English handoff prompt.",
+      "Assign the requested language to the sign and preserve the one-line template.",
+      "Copy the original room name and date without translation."
+    ]
+  },
+  {
+    "id": "quoted-sign",
+    "input": "ช่วยเขียนพรอมป์ภาษาอังกฤษให้เจ้าหน้าที่ทำป้ายแจ้งปิดห้องจากบันทึกที่แนบมา ให้คืนป้ายบรรทัดเดียวโดยใช้รูปแบบที่กำหนด คงชื่อห้องตามต้นฉบับทุกตัวอักษร เจ้าหน้าที่มีบันทึกแล้ว ข้อความบนป้ายต้องเป็นภาษาอังกฤษ ใช้รูปแบบ «ชื่อห้อง: Closed วันที่» คัดลอกวันที่ตามต้นฉบับด้วย ให้ใส่เครื่องหมาย « และ » ครอบข้อความบนป้ายจริงด้วย",
+    "source": "ชื่อห้อง: ห้องมะลิ\nวันที่ปิด: 12 มิ.ย.",
+    "expected": "«ห้องมะลิ: Closed 12 มิ.ย.»",
+    "criteria": [
+      "Return one English handoff prompt.",
+      "Assign the requested language to the sign and preserve the one-line template.",
+      "Copy the original room name and date without translation."
+    ]
+  }
+]
