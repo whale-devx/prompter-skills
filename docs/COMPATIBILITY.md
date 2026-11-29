@@ -37,3 +37,17 @@ Read the source in `copilot skill list --json` to distinguish a project copy fro
 3. From the same project, run `npx skills@1.9.0 remove prompter -y`. Check that both skill directories and the Prompter lock entry have disappeared.
 
 The public install at `fb4bdb49a76bc91ce3f5069ef398ef4887db8b52` produced identical instruction and reference files for both hosts. The project-wide removal cleared both copies and the lock entry. That revision carried the MIT notice only at the repository root. A subsequent local source install with the same CLI and agent options verified that both host directories received the instruction, reference and bundled license byte-for-byte. Removal also passed on that local build. The subsequent public install locked c4190d8 and included LICENSE, SKILL.md and the discovery reference.
+
+## Complete briefs through the installed Codex skill
+
+At public revision `583ba01`, the project-local install with Skills CLI 1.9.0 was tested against an empty Git project on Windows. Each of the three [archive requests](../evals/2026-11-30-complete-brief.json) ran in a fresh ephemeral Codex app-server thread under each condition. The client passed the same text each time. Explicit trials also supplied the project skill path as a structured selection. Plugins and the personal Prompter entry were disabled. All threads used gpt-6.2-sol, workspace-write in the disposable project, and approval policy never.
+
+| Condition | Enabled project entry | Explicit selection recorded | Successful shell read of the project manifest |
+| --- | --- | --- | --- |
+| Empty project | 0/3 | 0/3 | 0/3 |
+| Installed, automatic | 3/3 | 0/3 | 3/3 |
+| Installed, explicit | 3/3 | 3/3 | 2/3 |
+
+For both installed conditions the list-only response kept the requested format and curator review. When asked for a separate note, both included the exact fallback and left the row identification method open. With incompatible ordering rules, both asked the requester for a decision. In the empty project the list-only answer introduced an illegibility marker, the note answer prescribed sheet row numbers, and the conflict answer delegated clarification to the recipient and suggested two lists. These are author observations of one answer per condition per request. All three requests were intended to trigger the skill, so this sample cannot estimate false positives. A recorded explicit selection without a shell read leaves the host's internal loading route unobserved.
+
+[Final answers, skill inventories and command outcomes](../evals/results/2026-11-30-native-complete-brief.json)

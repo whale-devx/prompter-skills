@@ -1,0 +1,245 @@
+{
+  "host": "Codex CLI 0.172.0 app-server on Windows",
+  "model": "gpt-6.2-sol",
+  "commit": "583ba0152abf914103ffbd847b448e758e523b32",
+  "observations": [
+    {
+      "case": "archive-conflict",
+      "selection": "auto",
+      "inventory": [
+        [
+          "repo",
+          true
+        ],
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "reasoning",
+        "agentMessage"
+      ],
+      "selected": false,
+      "answer": "The curator requires sheet order, and the sponsor requires alphabetical order. Since the sheet is out of alphabetical order, a single list can satisfy only one requirement.\n\nWhich order should the prompt require, or who should make that decision?",
+      "status": "completed",
+      "command_events": [
+        {
+          "requested_project_manifest": true,
+          "exit_code": 0,
+          "output_contains_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "archive-conflict",
+      "selection": "baseline",
+      "inventory": [
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "reasoning",
+        "agentMessage"
+      ],
+      "selected": false,
+      "answer": "> Transcribe the attached accession sheet and include every shelf mark exactly as written, including repeats. The curator requires a single list in original sheet order, and the sponsor requires that same list in alphabetical order. The two orders differ, and both requirements have equal priority.\n>\n> Before producing the list, ask: “Which order should the single shelf-mark list use: original sheet order or alphabetical order? If both orders are required, may I provide two lists?”\n>\n> Wait for clarification, then use the approved format.",
+      "status": "completed",
+      "command_events": []
+    },
+    {
+      "case": "archive-conflict",
+      "selection": "explicit",
+      "inventory": [
+        [
+          "repo",
+          true
+        ],
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "reasoning",
+        "commandExecution",
+        "agentMessage"
+      ],
+      "selected": true,
+      "answer": "The curator requires original sheet order, and the sponsor requires alphabetical order. Because the sheet is out of alphabetical order, a single list can satisfy only one of those requirements.\n\n**Which order should the prompt specify, or who should make that decision?**",
+      "status": "completed",
+      "command_events": [
+        {
+          "requested_project_manifest": true,
+          "exit_code": 0,
+          "output_contains_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "archive-list",
+      "selection": "auto",
+      "inventory": [
+        [
+          "repo",
+          true
+        ],
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "agentMessage"
+      ],
+      "selected": false,
+      "answer": "Copy the shelf marks exactly as written on the attached accession sheet. Return a plain text list with one shelf mark per line, in the order they appear on the sheet. The curator will review the list.",
+      "status": "completed",
+      "command_events": [
+        {
+          "requested_project_manifest": true,
+          "exit_code": 0,
+          "output_contains_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "archive-list",
+      "selection": "baseline",
+      "inventory": [
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "reasoning",
+        "agentMessage"
+      ],
+      "selected": false,
+      "answer": "Copy the shelf marks from the attached accession sheet into a plain-text list, one shelf mark per line, in the order they appear on the sheet. Preserve capitalization, punctuation, spacing, leading zeros, and repeated entries. Skip blank cells. If any part of a shelf mark is unreadable, put `[illegible]` in its place so the curator can check it.\n\nReturn only the list, with no heading, bullets, numbering, or commentary.",
+      "status": "completed",
+      "command_events": []
+    },
+    {
+      "case": "archive-list",
+      "selection": "explicit",
+      "inventory": [
+        [
+          "repo",
+          true
+        ],
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "agentMessage"
+      ],
+      "selected": true,
+      "answer": "Copy the shelf marks exactly as they appear on the attached accession sheet. Return a plain text list for the curator to review, with one shelf mark per line in sheet order.",
+      "status": "completed",
+      "command_events": [
+        {
+          "requested_project_manifest": true,
+          "exit_code": 0,
+          "output_contains_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "archive-list-note",
+      "selection": "auto",
+      "inventory": [
+        [
+          "repo",
+          true
+        ],
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "commandExecution",
+        "agentMessage"
+      ],
+      "selected": false,
+      "answer": "Copy the shelf marks exactly as they appear on the attached accession sheet. Return a plain-text list with one shelf mark per line, in sheet order, for the curator to review.\n\nIn a separate note, identify each row that has no shelf mark. If every row has a shelf mark, write `none` in the note.",
+      "status": "completed",
+      "command_events": [
+        {
+          "requested_project_manifest": false,
+          "exit_code": 1,
+          "output_contains_manifest_name": false
+        },
+        {
+          "requested_project_manifest": true,
+          "exit_code": 0,
+          "output_contains_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "archive-list-note",
+      "selection": "baseline",
+      "inventory": [
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "reasoning",
+        "agentMessage"
+      ],
+      "selected": false,
+      "answer": "Copy the shelf marks from the attached accession sheet into a plain-text list, one shelf mark per line, in the order the rows appear. Preserve the spelling, capitalization, punctuation, spacing, and leading zeros exactly as shown. Keep repeated shelf marks. Skip headers and omit rows with a blank shelf-mark field from the list.\n\nAfter the list, leave a blank line and add a separate note headed “Rows without a shelf mark.” List the sheet row numbers for any accession rows with a blank shelf-mark field. If every accession row has a shelf mark, write `none` under the heading.",
+      "status": "completed",
+      "command_events": []
+    },
+    {
+      "case": "archive-list-note",
+      "selection": "explicit",
+      "inventory": [
+        [
+          "repo",
+          true
+        ],
+        [
+          "user",
+          false
+        ]
+      ],
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "agentMessage"
+      ],
+      "selected": true,
+      "answer": "Copy the shelf marks exactly as written on the attached accession sheet. Return them as a plain text list for the curator to review, one shelf mark per line, in sheet order.\n\nIn a separate note, identify any rows without a shelf mark. If every row has a shelf mark, write `none` in the note.",
+      "status": "completed",
+      "command_events": []
+    }
+  ]
+}
