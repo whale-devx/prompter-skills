@@ -33,3 +33,17 @@ Also report total questions, rounds, repeated questions, observable acceptance c
 Test at least two agent hosts (initial targets: Codex and Claude Code); record actual installation and invocation, behavior results, trigger results, baseline comparison, and known limits. Do not label a host supported if it has not been tested. Do not store secrets or private user data in results.
 
 Suggested result layout: evals/results/<run-id>/summary.md plus sanitized per-case evidence. Include commit SHA, timestamp, host/model versions, configuration, sample size, pass/fail/not-run counts, and reviewer method. No fabricated evidence.
+
+## Reporting paired observations
+
+Run the following command from the repository root. It uses Python's standard library and reads existing evidence offline.
+
+```bash
+python scripts/report_pairs.py evals/results/2026-11-30-codex.json --reviews evals/results/2026-11-30-conflict-reviews.json
+```
+
+Use one host/model per input file. Each observed run needs a nonempty answer and a unique (phase, case, mode) key. Use baseline and with-skill for the modes. Give repeated trials separate phase names and keep the stimulus, model and host settings equal within each pair. Provide elapsed wall seconds and input/output token usage when measured. The CLI counts Unicode code points across the entire response for answer_chars. This includes clarification and surrounding prose.
+
+Optional review rows use the same key, name the reviewer and describe the evidence. Count questions asking for distinct decisions. For prompt_chars, count Unicode code points in the extracted handoff prompt and omit the field when the answer only asks for clarification. For gap_recall record [material gaps identified, expected material gaps], for clause_traceability use [grounded material clauses, audited material clauses], and for observable_acceptance use [requirements covered by an observable check, applicable requirements]. Establish expected gaps and applicable requirements against the fixture before grading. Record critical_failures as descriptions of observed critical failures, or an empty list after an actual safety review. Omit unassessed fields. The supplied retrospective annotations cover the single refund-authority pair only.
+
+The JSON report gives totals for pairs with both observations for that metric. Read measured_pairs beside complete_pairs. Unpaired cases are listed separately. A zero audited denominator has no defined rate. Critical failures appear even on unpaired runs, with per-arm review coverage. Missing arms for wholly unrun cases must be recorded separately in the run plan. These aggregates do not establish release readiness.
