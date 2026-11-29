@@ -58,6 +58,21 @@ class PairedReports(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             report(self.raw, [])
 
+    def test_shared_baseline_preserves_missing_arms_and_duplicate_checks(self):
+        baseline = {"variant": "baseline", "case": "a", "mode": "baseline", "answer": "base"}
+        first = dict(baseline, variant="first", mode="with-skill")
+        second = dict(first, variant="second", case="b")
+        self.raw["runs"] = [baseline, first, second]
+        result = report(self.raw, [])
+        self.assertEqual(result["shared_baseline"]["unique_observations"], 3)
+        self.assertEqual(result["shared_baseline"]["baseline_observations"], 1)
+        self.assertEqual(result["phases"]["first"]["complete_pairs"], 1)
+        self.assertEqual(result["phases"]["second"]["unpaired_cases"],
+                         {"a": ["baseline"], "b": ["with-skill"]})
+        for invalid in [baseline, first, dict(first, phase="mixed"), dict(first, mode="baseline")]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                report(dict(self.raw, runs=self.raw["runs"] + [invalid]), [])
+
     def test_cli_on_recorded_runs(self):
         root = Path(__file__).resolve().parents[1]
         proc = subprocess.run([sys.executable, "scripts/report_pairs.py",

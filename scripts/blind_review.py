@@ -6,9 +6,9 @@ from pathlib import Path
 import secrets
 
 if __package__:
-    from .report_pairs import ARMS, indexed, report
+    from .report_pairs import ARMS, report, run_index
 else:
-    from report_pairs import ARMS, indexed, report
+    from report_pairs import ARMS, report, run_index
 
 
 def load(path):
@@ -22,7 +22,7 @@ def fingerprint(value):
 
 def prepare(runs, fixtures, phase):
     report(runs, [])
-    rows = indexed(runs["runs"])
+    rows = run_index(runs["runs"])
     cases = {}
     for fixture in fixtures:
         case = fixture["id"]
