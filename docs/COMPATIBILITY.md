@@ -66,4 +66,16 @@ The trial used temporary Git projects and an isolated Hermes profile. In a fresh
 
 To reproduce, install to the shared project directory with `npx --offline skills@1.9.0 add <local-checkout> --skill prompter --agent codex --copy -y` using a cached CLI. Set `skills.trusted_project_dirs` to the absolute paths of the two disposable projects in the trial profile. Run the native list and view tools from each project. Clear the trust list in the trial profile and repeat the installed-project check. A name match in formatted console output alone can include the workspace path.
 
-An explicit `hermes chat --oneshot --provider openai-codex --skills prompter` request in the isolated profile exited 1 because it had no stored Codex credential. A read-only credential status check in the existing Hermes profile also found no usable stored credential for that provider. No model response was observed. Native model activation, behavior and independent-host release acceptance remain open.
+An explicit `hermes chat --oneshot --provider openai-codex --skills prompter` request in the isolated profile exited 1 because it had no stored Codex credential. A read-only credential status check in the existing Hermes profile also found no usable stored credential for that provider. That provider configuration produced no model response.
+
+### Explicit profile preload with the Codex app-server
+
+Hermes 0.22.5 on Windows successfully preloaded Prompter from an isolated profile and returned two answers using Codex CLI 0.172.0 and gpt-6.2-sol. The profile set `model.openai_runtime` to `codex_app_server` and `model.codex_bin` to the installed native executable. The subprocess used the existing Codex login. No credential was copied into the trial profile.
+
+With the project trusted and Prompter installed only under its `.agents/skills/`, explicit launch with the `openai` provider exited 1 with `unknown_skill`. Copying the three canonical skill files into the trial profile's `skills/prompter/` enabled the following invocation. The file bytes matched the repository. Using the `openai-codex` provider in the isolated profile stopped at the Hermes credential check.
+
+```sh
+hermes chat --oneshot -Q --provider openai --model gpt-6.2-sol --skills prompter -q "Write a prompt for a coordinator to draft a two-line notice about a museum closing on Monday. Drafting only. Use no tools."
+```
+
+The first answer addressed the coordinator, required two lines, preserved Monday and limited the task to drafting. In a separate session the author asked which of two conflicting exact word counts could be waived. A synthetic profile skill supplied a check phrase absent from the user request. The recipient returned it verbatim, confirming that this launch path transmits preloaded instructions. The Hermes session records identified the Codex app-server runtime and zero tool calls in all three sessions. The [requests and answers](../evals/results/hermes-codex-app-server.json) record one draw per condition. Hermes supplied the host interface and Codex ran the model loop. Claude Code invocation, a second inference runtime and independent human review remain open.
