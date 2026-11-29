@@ -45,6 +45,21 @@ class BlindReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "differs between arms"):
             prepare(runs, fixtures, "database-handoff")
 
+    def test_shared_baseline_packet_uses_only_requested_variant(self):
+        runs = json.loads((ROOT / "evals/results/2026-11-30-direct-handoff.json").read_bytes())
+        fixtures = json.loads((ROOT / "evals/2026-11-30-direct-handoff.json").read_bytes())
+        packet, key = prepare(runs, fixtures, "minimal")
+        self.assertEqual(len(packet), 6)
+        for item in packet:
+            phase, case, mode = key["items"][item["id"]]
+            self.assertEqual(phase, "minimal")
+            variant = "baseline" if mode == "baseline" else phase
+            row = next(r for r in runs["runs"] if (r["case"], r["variant"]) == (case, variant))
+            self.assertEqual(item["answer"], row["answer"])
+        restored = restore(runs, key, [{"id": packet[0]["id"], "reviewer": "test",
+                                       "evidence": "checked fixture"}])
+        self.assertEqual(restored[0]["phase"], "minimal")
+
     def test_partial_review_keeps_missed_items_unassessed(self):
         item = self.packet[0]["id"]
         row = {"id": item, "reviewer": "unit test", "evidence": "test observation"}

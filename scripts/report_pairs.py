@@ -30,6 +30,33 @@ def indexed(records):
     return result
 
 
+def run_index(records):
+    if not isinstance(records, list) or not any(
+            isinstance(row, dict) and "variant" in row and "phase" not in row for row in records):
+        return indexed(records)
+
+    baselines, treatments = [], []
+    for row in records:
+        if not isinstance(row, dict) or "phase" in row:
+            raise ValueError("cannot mix phase-based and shared-baseline records")
+        variant = row.get("variant")
+        if not isinstance(variant, str) or not variant.strip():
+            raise ValueError("shared-baseline records require a named variant")
+        if variant == "baseline":
+            if row.get("mode") != "baseline":
+                raise ValueError("baseline variant requires baseline mode")
+            baselines.append(row)
+        else:
+            if row.get("mode") != "with-skill":
+                raise ValueError("treatment variant requires with-skill mode")
+            treatments.append(dict(row, phase=variant))
+    variants = sorted({row["phase"] for row in treatments})
+    if not variants:
+        raise ValueError("shared-baseline records require at least one treatment variant")
+    pairs = [dict(row, phase=variant) for variant in variants for row in baselines]
+    return indexed(pairs + treatments)
+
+
 def number(value, name, fractional=False):
     if value is None:
         return None
@@ -78,7 +105,7 @@ def report(raw, reviews):
     if not isinstance(raw, dict) or not all(isinstance(raw.get(x), str) and raw[x].strip()
                                             for x in ("host", "model")):
         raise ValueError("one host and model must identify the run file")
-    runs = indexed(raw.get("runs"))
+    runs = run_index(raw.get("runs"))
     if not runs:
         raise ValueError("empty run file")
     annotations = indexed(reviews)
@@ -125,7 +152,14 @@ def report(raw, reviews):
                 metric["with_skill_minus_baseline"] = round(metric[ARMS[1]] - metric[ARMS[0]], 6)
             summary["metrics"][field] = metric
         summaries[phase] = summary
-    return {"host": raw["host"], "model": raw["model"], "phases": summaries}
+    result = {"host": raw["host"], "model": raw["model"], "phases": summaries}
+    if "phase" not in raw["runs"][0]:
+        result["shared_baseline"] = {
+            "unique_observations": len(raw["runs"]),
+            "baseline_observations": sum(row["mode"] == "baseline" for row in raw["runs"]),
+            "note": "Comparisons reuse the same baseline observations across variants.",
+        }
+    return result
 
 
 def main():

@@ -80,6 +80,19 @@ Optional review rows use the same key, name the reviewer and describe the eviden
 
 The JSON report gives totals for pairs with both observations for that metric. Read measured_pairs beside complete_pairs. Unpaired cases are listed separately. A zero audited denominator has no defined rate. Critical failures appear even on unpaired runs, with per-arm review coverage. Missing arms for wholly unrun cases must be recorded separately in the run plan. These aggregates do not establish release readiness.
 
+### Multiple skill versions with one baseline
+
+Use one baseline row per case with `mode` and `variant` both set to `baseline`. Each observed treatment uses `mode: with-skill` and a named `variant`. Omit `phase` throughout this design. The reporter compares each variant with the same baseline rows, includes cases missing either arm and reports the unique observation count. Do not add pair counts across variants to infer independent sample size. Separate per-variant baseline runs belong in the ordinary phase format.
+
+For the [direct-handoff trial](results/2026-11-30-direct-handoff.json), run the following from the repository root:
+
+```bash
+python scripts/report_pairs.py evals/results/2026-11-30-direct-handoff.json
+python scripts/blind_review.py prepare evals/results/2026-11-30-direct-handoff.json evals/2026-11-30-direct-handoff.json minimal ../minimal-assignment
+```
+
+The report contains 12 unique observations, including three shared baselines. The three matched answers total 2,056 characters for the original treatment, 1,628 for the first edit (`revised`) and 1,480 for the selected edit (`minimal`). The example packet contains six answers for one comparison. Scores restored for that packet attach only to the selected comparison.
+
 ## Blinded assessment
 
 Before scoring, the facilitator selects a recorded phase, the fixtures used for that phase and the rubric. Prepare one assignment outside the repository. The destination must be new so an existing response-to-arm mapping survives retries.
