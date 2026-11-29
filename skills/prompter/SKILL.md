@@ -69,6 +69,8 @@ Return exactly one copy-ready prompt when the requirements are sufficiently clea
 
 Use confirmed facts, evidence, confirmed inferences and delegated defaults. For safe reversible draft work, label any remaining nonblocking assumption explicitly rather than stating it as a fact. Unknowns that affect execution must be resolved or treated as blockers, not fabricated requirements.
 
+A reviewer named in the workflow does not by itself add another deliverable. Keep verification within the requested artifact or handoff unless the user asks for a separate review note, checklist or report. Preserve any such requested deliverable and its conditions.
+
 Keep the final prompt free of commentary that does not help execution. Do not expose private reasoning, credentials or sensitive context unnecessarily. Do not rely on a downstream agent having this skill or the original conversation.
 
 ## 6. Audit and handoff
