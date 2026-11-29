@@ -1,6 +1,6 @@
 ---
 name: prompter
-description: Turn rough ideas, ambiguous requests, or existing prompts into clear, validated, execution-ready prompts. Use when the user asks to improve, clarify, structure, or convert their intent into an AI prompt or when a requested prompt has material gaps in goals, pain points, scope, constraints, acceptance criteria, feasibility, or authority. Ask focused questions only when answers change the result. Skip routine direct tasks that do not need prompt engineering.
+description: Use when the requested deliverable is a prompt for another person or AI, including when the brief is complete. Use when the user asks to improve, clarify, structure, or convert their intent into an AI prompt or when a requested prompt has material gaps in goals, pain points, scope, constraints, acceptance criteria, feasibility, or authority. Ask focused questions only when answers change the result. Skip routine direct tasks that do not need prompt engineering.
 license: MIT
 ---
 
