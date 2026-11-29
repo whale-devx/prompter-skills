@@ -77,7 +77,7 @@ Check that every material prompt clause has a legitimate source; each important 
 
 Return a status appropriate to the actual state:
 
-If several states fit, settle a blocking user decision first. Use DRAFT when the goal is settled but a prerequisite is unavailable. Use APPROVAL REQUIRED when the prompt is otherwise ready and the remaining gate is authorization for the specified action. Retain consequential restrictions in every state.
+If several states fit, settle a blocking user decision first. Use DRAFT when the goal is settled but a prerequisite is unavailable. Use APPROVAL REQUIRED when the prompt is otherwise ready and the remaining gate is authorization for the specified action. Retain consequential restrictions in every state. If the user confirms the recipient already has a specific input, preserve that source reference in the prompt. Require the input inline only when the recipient otherwise cannot obtain it. A named operator's role alone grants no permission to publish.
 
 **CLARIFY:** Explain what you understand, confirmed information, material gaps, current assumptions and up to three useful questions. Do not present a fake final prompt.
 

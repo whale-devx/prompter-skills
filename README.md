@@ -4,7 +4,7 @@
 
 Prompter is a research-informed, standalone Agent Skill for intent engineering and prompt optimization. It turns rough, ambiguous, or incomplete requests into validated, execution-ready prompts without silently inventing requirements or expanding scope.
 
-> **Status: development / pre-release.** The initial skill is a draft implementation of the research direction. Cross-agent behavior, automatic activation, and installation have not yet been validated. Do not interpret the planned capabilities as benchmark results.
+> **Status: development / pre-release.** The initial skill is a draft implementation of the research direction. Project-local installation and a small Codex behavior comparison have [dated results](evals/2026-11-30-codex.md). Cross-agent behavior and automatic activation remain open. Do not interpret the planned capabilities as benchmark results.
 
 ## Why Prompter?
 
@@ -31,11 +31,13 @@ Most prompt optimizers improve wording. Prompter starts with the problem, checks
 
 ## Preview usage (not yet release-verified)
 
-The intended installation command after validation:
+From your project directory, install the skill for Codex and Claude Code with the tested CLI version:
 
 ```bash
-npx skills add whale-devx/prompter-skills --skill prompter
+npx skills@1.9.0 add whale-devx/prompter-skills --skill prompter -a codex -a claude-code --copy -y
 ```
+
+To remove this skill from the project, run `npx skills@1.9.0 remove prompter -y` in the same directory.
 
 For development, inspect [the skill](skills/prompter/SKILL.md) and follow the target host's documented local skill installation procedure. Do not install unreviewed instructions into a sensitive environment.
 

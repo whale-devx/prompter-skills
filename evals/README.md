@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-Status: planned; no model evaluation results have been recorded yet.
+The [November Codex trial](2026-11-30-codex.md) records an initial paired evaluation and a targeted follow-up. The release targets below require broader evidence.
 
 The fixture file [cases.json](cases.json) seeds behavior and activation tests. These are proposed expected outcomes, not actual outputs. The Python structural validator only checks fixture shape and skill packaging.
 
