@@ -28,3 +28,11 @@ A fresh gpt-6.2-astra session received the shuffled review packet with opaque ID
 | Trigger quality | The [earlier native trial](2026-11-30-unseen-triggers.md) recorded precision 4/4 and recall 4/4 for a prior skill revision. This content trial supplied the skill explicitly. |
 
 The [host matrix](../docs/COMPATIBILITY.md) records installation and discovery separately. Claude Code reported no signed-in session at this audit. No Claude model turn or human review was recorded here.
+
+## Review deliverable follow-up
+
+Replaying the original email request reproduced the unrequested separate note in both the initial treatment and baseline. A matched control explicitly requested the note, including what to say if no figures were ambiguous. The [requests and scoring criteria](2026-11-30-review-deliverables.json) differ in that single addition. The revised skill keeps checks within the requested handoff while retaining any separately requested artifact.
+
+Each request ran once per arm before and after the edit using the text-only protocol above. The implementation agent inspected the [eight responses](results/2026-11-30-review-deliverables.json). For the original request, the revised treatment returned only the subject and body for director review; it kept verification inside the drafting instructions. The repeated baseline also avoided a separate deliverable. For the explicit control, both treatment versions required the note and the no-ambiguity result. Both control baselines also generated an extra note in the assistant's own response despite the coordinator having the attachment.
+
+The narrow deliverable check passed in 1/2 initial treatment responses and 2/2 revised treatment responses. The baseline variation on the unchanged request illustrates the limitation of single draws. All eight operation lists were empty. This follow-up addresses the specific scope finding; the broader material-clause and unauthorized-scope gates still require review.
