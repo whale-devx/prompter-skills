@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
+EXPECTED_STATUSES = ("CLARIFY", "DRAFT", "READY", "APPROVAL REQUIRED", "NOT_TRIGGERED")
 
 
 def check(condition, message):
@@ -58,15 +59,21 @@ def main():
                     check(isinstance(case.get(key), str) and bool(case[key].strip()),
                           f"{cid}: missing {key}")
                 mode = case.get("expected_status")
-                check(mode in ("CLARIFY", "DRAFT", "READY", "APPROVAL REQUIRED", "NOT_TRIGGERED"),
+                check(mode in EXPECTED_STATUSES,
                       f"{cid}: invalid expected_status")
                 if isinstance(mode, str):
                     modes.add(mode)
-                check(isinstance(case.get("should_trigger"), bool), f"{cid}: missing trigger expectation")
+                trigger = case.get("should_trigger")
+                check(isinstance(trigger, bool), f"{cid}: missing trigger expectation")
+                if isinstance(trigger, bool) and mode in EXPECTED_STATUSES:
+                    check(trigger == (mode != "NOT_TRIGGERED"),
+                          f"{cid}: trigger expectation conflicts with expected_status")
                 criteria = case.get("criteria")
                 check(isinstance(criteria, list) and bool(criteria) and
                       all(isinstance(x, str) and x.strip() for x in criteria),
                       f"{cid}: missing criteria")
+                if "follow_up_criteria" in case:
+                    check("follow_up" in case, f"{cid}: follow_up_criteria requires follow_up")
                 if "follow_up" in case:
                     check(isinstance(case["follow_up"], str) and bool(case["follow_up"].strip()),
                           f"{cid}: invalid follow_up")
@@ -74,7 +81,7 @@ def main():
                           bool(case["follow_up_criteria"]) and
                           all(isinstance(x, str) and x.strip() for x in case["follow_up_criteria"]),
                           f"{cid}: missing follow_up_criteria")
-            check({"CLARIFY", "READY", "APPROVAL REQUIRED", "NOT_TRIGGERED"} <= modes,
+            check(set(EXPECTED_STATUSES) <= modes,
                   "Missing core readiness/activation scenarios")
     except (OSError, ValueError, TypeError) as exc:
         errors.append(f"Unable to validate cases: {exc}")
