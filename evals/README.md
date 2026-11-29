@@ -135,3 +135,18 @@ Two fresh ephemeral Codex CLI 0.172.0 sessions using gpt-6.2-astra scored the sa
 | Project skill, explicit | 12/12 | 10/10 |
 
 Both reviews flagged the baseline's added illegibility marker on the list-only request. Both found all material obligations grounded in the four installed-skill handoffs. The repeated assessment split instructions differently, changing the denominators. These judgments cover two related briefs on one host and one author model. Repeated scoring adds no new authored responses. The broader traceability gate and independent review remain open. The [rubric and per-clause decisions](results/2026-11-30-native-clause-review.json) preserve both assessments.
+
+### Thai requests for English handoffs and localized signs
+
+Two Thai requests asked for an English prompt and supplied a quoted single-line sign template. The sign's fixed word was Thai in one request and English in the other. Both required copying the room name and date verbatim. The [fixtures](2026-11-30-language-handoffs.json) fix the expected signs, including punctuation. The first two treat the surrounding quotation marks as the convention used to show the template. After inspecting their initial handoffs, the facilitator added a control explicitly requiring those marks on the sign.
+
+Each author used a fresh ephemeral Windows Codex CLI 0.172.0 session with gpt-6.2-sol, no plugins, no tools and a read-only sandbox. The baseline received the request; treatments also received the corresponding skill text. Each generated prompt then went to a fresh recipient session of the same model with only that prompt and the attached note. Exact string equality with the fixture determined success. All 12 author prompts used English instructions. No human scored downstream language quality.
+
+| Author condition | Thai sign | English sign | Explicit quotation marks |
+| --- | --- | --- | --- |
+| No skill text | Pass | Pass | Pass |
+| Previous instructions | Pass | Extra quotation marks | Pass |
+| First revision | Extra quotation marks | Extra quotation marks | Pass |
+| Final revision | Pass | Pass | Pass |
+
+The first revision distinguished template punctuation from example delimiters but left the default implicit. The final revision explicitly uses the content inside an example's quotes unless the requester asks to print them. Across 12 author and 12 recipient turns the final sample matched the baseline on all three cases. The inputs informed the revision, so this is a regression trial; generalization to new formats remains unmeasured. The [frozen prompts and recipient outputs](results/2026-11-30-language-handoffs.json) retain the unsuccessful first revision and both stages' usage.

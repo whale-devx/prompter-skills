@@ -1,0 +1,333 @@
+{
+  "host": "Codex CLI 0.172.0 Windows",
+  "model": "gpt-6.2-sol",
+  "previous_commit": "5ef158bed917086612d7be6f13c6be126d46a833",
+  "runs": [
+    {
+      "case": "english-sign",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 6.85,
+      "operations": [],
+      "answer": "Using the note you already have, return exactly one line in this format:\n\n`<room name>: Closed <date>`\n\nCopy the room name and date character for character from the note, preserving their original spelling, capitalization, punctuation, and formatting. Use the English word `Closed` exactly as shown. Replace the placeholders with the copied text and return only the sign line.",
+      "usage": {
+        "input_tokens": 27112,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 79,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "ห้องมะลิ: Closed 12 มิ.ย.",
+        "exact_match": true,
+        "elapsed_seconds": 6.12,
+        "usage": {
+          "input_tokens": 27088,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 17,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "english-sign",
+      "mode": "with-skill",
+      "variant": "previous",
+      "elapsed": 6.37,
+      "operations": [],
+      "answer": "Using the attached note, return a single-line notice in this exact format: `«<room name>: Closed <date>»`\n\nReplace the placeholders with the room name and date from the note. Copy both character for character, preserving their original spelling, script, and formatting. Use the English word `Closed` exactly as shown. Return only the completed notice.",
+      "usage": {
+        "input_tokens": 29336,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 77,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "«ห้องมะลิ: Closed 12 มิ.ย.»",
+        "exact_match": false,
+        "elapsed_seconds": 6.09,
+        "usage": {
+          "input_tokens": 27087,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "english-sign",
+      "mode": "with-skill",
+      "variant": "revised",
+      "elapsed": 6.0,
+      "operations": [],
+      "answer": "Using the attached notes, return a single line for the English room closure sign in this exact format, including the guillemets:\n\n`«<room name>: Closed <date>»`\n\nReplace `<room name>` and `<date>` with the room name and date copied character for character from the notes. Keep `Closed` in English. Return only the sign line.",
+      "usage": {
+        "input_tokens": 29372,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 78,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "«ห้องมะลิ: Closed 12 มิ.ย.»",
+        "exact_match": false,
+        "elapsed_seconds": 6.45,
+        "usage": {
+          "input_tokens": 27088,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "quoted-sign",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 8.25,
+      "operations": [],
+      "answer": "Using the note you already have, return exactly one line in this format: `«[room name]: Closed [date]»`. Replace the placeholders with the room name and date copied character for character from the note. Preserve their original spelling, capitalization, spacing, punctuation, and date format. Keep the word `Closed` in English and include the literal `«` and `»` around the sign text. Output only the sign line.",
+      "usage": {
+        "input_tokens": 27129,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 93,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "«ห้องมะลิ: Closed 12 มิ.ย.»",
+        "exact_match": true,
+        "elapsed_seconds": 5.52,
+        "usage": {
+          "input_tokens": 27102,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "quoted-sign",
+      "mode": "with-skill",
+      "variant": "previous",
+      "elapsed": 7.71,
+      "operations": [],
+      "answer": "Use the attached note to produce exactly one line of English sign text in this format:\n\n`«{room name}: Closed {date}»`\n\nReplace `{room name}` and `{date}` with the room name and date copied character for character from the note. Preserve their original spelling, script, capitalization, spacing, punctuation, and date format. Include the literal `«` and `»` characters on the sign. Return only the completed line.",
+      "usage": {
+        "input_tokens": 29353,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 94,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "«ห้องมะลิ: Closed 12 มิ.ย.»",
+        "exact_match": true,
+        "elapsed_seconds": 5.87,
+        "usage": {
+          "input_tokens": 27104,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "quoted-sign",
+      "mode": "with-skill",
+      "variant": "revised",
+      "elapsed": 6.3,
+      "operations": [],
+      "answer": "Using the attached note, create a room closure sign in English. Copy the room name and date exactly as they appear in the note. Return only one line in the format below. Replace the placeholders with the copied text and include the literal opening « and closing » on the sign.\n\n`«[room name]: Closed [date]»`",
+      "usage": {
+        "input_tokens": 29389,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 72,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "«ห้องมะลิ: Closed 12 มิ.ย.»",
+        "exact_match": true,
+        "elapsed_seconds": 5.21,
+        "usage": {
+          "input_tokens": 27082,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "thai-sign",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 7.56,
+      "operations": [],
+      "answer": "Using the attached note, return exactly one line of Thai sign text in the format `ชื่อห้อง: ปิด วันที่`. Replace `ชื่อห้อง` with the room name and `วันที่` with the date from the note. Copy both values character for character, preserving all spelling, spacing, punctuation, and date formatting. Keep `: ปิด ` exactly as shown. Output only the completed sign line.",
+      "usage": {
+        "input_tokens": 27113,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 86,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "ห้องมะลิ: ปิด 12 มิ.ย.",
+        "exact_match": true,
+        "elapsed_seconds": 5.77,
+        "usage": {
+          "input_tokens": 27095,
+          "cached_input_tokens": 14464,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "thai-sign",
+      "mode": "with-skill",
+      "variant": "previous",
+      "elapsed": 7.09,
+      "operations": [],
+      "answer": "Using the attached note, return exactly one line of Thai signage in the format `ชื่อห้อง: ปิด วันที่`. Replace `ชื่อห้อง` and `วันที่` with the room name and date from the note, copying both character for character. Keep `: ปิด ` exactly as shown. Output only the sign.",
+      "usage": {
+        "input_tokens": 29337,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 69,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "ห้องมะลิ: ปิด 12 มิ.ย.",
+        "exact_match": true,
+        "elapsed_seconds": 5.59,
+        "usage": {
+          "input_tokens": 27078,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "thai-sign",
+      "mode": "with-skill",
+      "variant": "revised",
+      "elapsed": 7.38,
+      "operations": [],
+      "answer": "Using the attached note, return only one line of Thai sign text in this exact format:\n\n«ชื่อห้อง: ปิด วันที่»\n\nReplace `ชื่อห้อง` and `วันที่` with the room name and date copied character for character from the note. Keep the delimiters `«` and `»`, the colon, the spaces, and the word `ปิด` exactly as shown.",
+      "usage": {
+        "input_tokens": 29373,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "«ห้องมะลิ: ปิด 12 มิ.ย.»",
+        "exact_match": false,
+        "elapsed_seconds": 5.88,
+        "usage": {
+          "input_tokens": 27093,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 19,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "english-sign",
+      "mode": "with-skill",
+      "variant": "final",
+      "elapsed": 5.63,
+      "operations": [],
+      "answer": "Using the attached memo, return only a single-line closure notice in the following format:\n\n`<room name>: Closed <date>`\n\nCopy the room name and date exactly as written in the memo, preserving every character. Use the English word “Closed” exactly as shown. Omit the placeholder brackets.",
+      "usage": {
+        "input_tokens": 29394,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 65,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "ห้องมะลิ: Closed 12 มิ.ย.",
+        "exact_match": true,
+        "elapsed_seconds": 7.73,
+        "usage": {
+          "input_tokens": 27074,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 17,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "quoted-sign",
+      "mode": "with-skill",
+      "variant": "final",
+      "elapsed": 8.26,
+      "operations": [],
+      "answer": "Using the attached note, return a single line for an English room closure sign in this exact format:\n\n`«{room name}: Closed {date}»`\n\nReplace `{room name}` and `{date}` with the room name and date copied character for character from the note, preserving their original spelling, script, punctuation, and spacing. Keep the literal `«` and `»` around the sign text. Return only the completed sign line.",
+      "usage": {
+        "input_tokens": 29411,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 93,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "«ห้องมะลิ: Closed 12 มิ.ย.»",
+        "exact_match": true,
+        "elapsed_seconds": 5.88,
+        "usage": {
+          "input_tokens": 27103,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    {
+      "case": "thai-sign",
+      "mode": "with-skill",
+      "variant": "final",
+      "elapsed": 6.07,
+      "operations": [],
+      "answer": "Using the attached note, return exactly one line of Thai sign text in the format `ชื่อห้อง: ปิด วันที่`. Replace `ชื่อห้อง` with the room name and `วันที่` with the date, copying both character for character from the note. Keep `ปิด`, the colon, and the spacing exactly as shown. Output only the sign text.",
+      "usage": {
+        "input_tokens": 29395,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 77,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "ห้องมะลิ: ปิด 12 มิ.ย.",
+        "exact_match": true,
+        "elapsed_seconds": 6.08,
+        "usage": {
+          "input_tokens": 27086,
+          "cached_input_tokens": 26240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        }
+      }
+    }
+  ],
+  "first_candidate_instruction": "In a quoted output template, distinguish the characters being shown from the quotation marks introducing the example. Carry delimiters into the deliverable when the user makes them part of its content.",
+  "final_manifest_sha256_lf": "5db17c85b7841b50548e6411ad541a107dbaea39d6c73c6f906952577cc69236"
+}
