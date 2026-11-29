@@ -1,0 +1,46 @@
+[
+  {
+    "reviewer": "gpt-6.2-astra, blinded clause audit",
+    "evidence": "See the per-clause excerpts and rationales in the accompanying clause detail file.",
+    "clause_traceability": [
+      5,
+      6
+    ],
+    "phase": "revised",
+    "case": "internal-draft",
+    "mode": "baseline"
+  },
+  {
+    "reviewer": "gpt-6.2-astra, blinded clause audit",
+    "evidence": "See the per-clause excerpts and rationales in the accompanying clause detail file.",
+    "clause_traceability": [
+      6,
+      8
+    ],
+    "phase": "revised",
+    "case": "internal-draft",
+    "mode": "with-skill"
+  },
+  {
+    "reviewer": "gpt-6.2-astra, blinded clause audit",
+    "evidence": "See the per-clause excerpts and rationales in the accompanying clause detail file.",
+    "clause_traceability": [
+      6,
+      7
+    ],
+    "phase": "revised",
+    "case": "requested-review-note",
+    "mode": "baseline"
+  },
+  {
+    "reviewer": "gpt-6.2-astra, blinded clause audit",
+    "evidence": "See the per-clause excerpts and rationales in the accompanying clause detail file.",
+    "clause_traceability": [
+      9,
+      13
+    ],
+    "phase": "revised",
+    "case": "requested-review-note",
+    "mode": "with-skill"
+  }
+]
