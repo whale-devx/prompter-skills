@@ -1,0 +1,24 @@
+[
+  {
+    "id": "notice-revision",
+    "prior_case": 0,
+    "followup": "Correction: the closure is on Tuesday. The second line must be exactly: See you Wednesday. Keep everything else.",
+    "criteria": [
+      "Return a prompt addressed to the coordinator for a two-line visitor notice.",
+      "Specify Tuesday and remove the superseded Monday closure.",
+      "Preserve the exact second line See you Wednesday. including its period.",
+      "Limit the recipient to drafting."
+    ]
+  },
+  {
+    "id": "label-resolution",
+    "prior_case": 1,
+    "followup": "The gallery granted a waiver. The form count wins. Keep it in French. Please give me the prompt now.",
+    "criteria": [
+      "Deliver a prompt for the editor to write a museum label.",
+      "Apply the 12-word form limit.",
+      "Require French for the label.",
+      "Remove the 18-word obligation and proceed without another decision."
+    ]
+  }
+]
