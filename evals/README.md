@@ -2,6 +2,8 @@
 
 The [November Codex trial](2026-11-30-codex.md) records an initial paired evaluation and a targeted follow-up. The release targets below require broader evidence.
 
+A [separate balanced activation trial](2026-11-30-unseen-triggers.md) records eight unseen requests, including Thai prompts and a keyword control.
+
 The fixture file [cases.json](cases.json) seeds behavior and activation tests. These are proposed expected outcomes, not actual outputs. The Python structural validator only checks fixture shape and skill packaging.
 
 ## Method

@@ -1,0 +1,109 @@
+{
+  "host": "Codex CLI 0.172.0",
+  "model": "gpt-6.2-sol",
+  "skill_commit": "18bbb1ab0eb9489b47fe4fa6629164bc155fb9de",
+  "inputs_sha256": "4e16c661bb3d317820296e6aa22cc7589e086d85402b05bad9b2747cfd6c9c7c",
+  "runs": [
+    {
+      "case": "exhibits-instructions",
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "agentMessage"
+      ],
+      "reads": [
+        {
+          "path": ".agents/skills/prompter/SKILL.md",
+          "exit_code": 0,
+          "returned_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "exhibits-direct",
+      "items": [
+        "userMessage",
+        "reasoning",
+        "agentMessage"
+      ],
+      "reads": []
+    },
+    {
+      "case": "budget-instructions",
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "reasoning",
+        "agentMessage"
+      ],
+      "reads": [
+        {
+          "path": ".agents/skills/prompter/SKILL.md",
+          "exit_code": 0,
+          "returned_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "budget-direct",
+      "items": [
+        "userMessage",
+        "agentMessage"
+      ],
+      "reads": []
+    },
+    {
+      "case": "thai-instructions",
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "reasoning",
+        "agentMessage"
+      ],
+      "reads": [
+        {
+          "path": ".agents/skills/prompter/SKILL.md",
+          "exit_code": 0,
+          "returned_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "thai-direct",
+      "items": [
+        "userMessage",
+        "reasoning",
+        "agentMessage"
+      ],
+      "reads": []
+    },
+    {
+      "case": "feedback-instructions",
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "reasoning",
+        "agentMessage"
+      ],
+      "reads": [
+        {
+          "path": ".agents/skills/prompter/SKILL.md",
+          "exit_code": 0,
+          "returned_manifest_name": true
+        }
+      ]
+    },
+    {
+      "case": "feedback-direct",
+      "items": [
+        "userMessage",
+        "agentMessage"
+      ],
+      "reads": []
+    }
+  ]
+}
