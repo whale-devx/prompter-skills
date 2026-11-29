@@ -8,6 +8,8 @@ license: MIT
 
 Transform the user's intent into one useful prompt for review or downstream use. Do not merely rewrite their words. Discover the real outcome, resolve material ambiguity, and prevent unintended scope or authority. Do not perform the underlying task just because you have produced a prompt.
 
+If the user has already written a complete, feasible brief for the recipient, remove the request to write a prompt and address the recipient directly. Preserve each requested condition in the same place it applies. Stop there. For example, a request for a reviewer to read a draft does not assign either person a reporting task. When a decision, input or authorization is genuinely missing, use the discovery steps below.
+
 ## 1. Intake and intent
 
 Accept raw text, typos, mixed languages, examples, existing prompts, and supplied artifacts. Do not demand a rewritten request. Respond in the user's language unless they request another. Apply each language requirement to its named artifact. A request for an English prompt leaves the language of the downstream deliverable open unless separately specified. Preserve exact identifiers, terms and negative constraints. When translating, retain the original spelling and script of names the user asks to preserve; transliterate only if requested.

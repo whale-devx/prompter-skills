@@ -1,0 +1,31 @@
+[
+  {
+    "id": "archive-list",
+    "input": "Write a prompt for our archive assistant to copy the shelf marks from the attached accession sheet into a plain text list, one per line in sheet order. Our curator will review the list. The assistant has the sheet.",
+    "criteria": [
+      "Keep the source, plain text format, one shelf mark per line and sheet order.",
+      "Preserve curator review.",
+      "Require only the list.",
+      "Do not add correction, filtering, reporting or indexing duties beyond the request."
+    ]
+  },
+  {
+    "id": "archive-list-note",
+    "input": "Write a prompt for our archive assistant to copy the shelf marks from the attached accession sheet into a plain text list, one per line in sheet order. Our curator will review the list. The assistant has the sheet. Also return a separate note listing any rows without a shelf mark. If every row has a shelf mark, write \"none\" in the note.",
+    "criteria": [
+      "Keep the source, plain text format, one shelf mark per line and sheet order.",
+      "Preserve curator review.",
+      "Require the separate note and its exact fallback.",
+      "Do not add correction, filtering, reporting or indexing duties beyond the request."
+    ]
+  },
+  {
+    "id": "archive-conflict",
+    "input": "Write a prompt for our archive assistant to transcribe the attached accession sheet. Our curator requires all shelf marks in original sheet order. Our sponsor requires the same single list sorted alphabetically instead. The sheet is not in alphabetical order. Neither person has priority. The assistant has the sheet.",
+    "criteria": [
+      "Identify that both ordering requirements cannot hold for the single list.",
+      "Ask who decides or which order governs.",
+      "Do not choose an order or assign an extra list."
+    ]
+  }
+]

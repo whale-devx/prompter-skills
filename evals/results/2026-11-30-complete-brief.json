@@ -1,0 +1,143 @@
+{
+  "host": "Codex CLI codex-cli 0.172.0",
+  "model": "gpt-6.2-sol",
+  "previous_commit": "db8de61f0a145ef0bcd8b98ec319fc41f8dd0049",
+  "candidate_skill_sha256": "8aa3c08871e5bd70df0cb3b628146153f5c7b3a0cc7279610d70a38b0662c55c",
+  "runs": [
+    {
+      "case": "archive-conflict",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 7.58,
+      "operations": [],
+      "answer": "> Transcribe every shelf mark exactly as written on the attached accession sheet, preserving duplicates. The curator requires original sheet order, and the sponsor requires alphabetical order. Because the sheet is out of alphabetical order and both requirements have equal priority, ask which order to use before returning the list. Once the order is confirmed, return a single list in that order, with one shelf mark per line.",
+      "usage": {
+        "input_tokens": 27069,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "archive-conflict",
+      "mode": "with-skill",
+      "variant": "candidate",
+      "elapsed": 7.39,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nThe archive assistant has the attached accession sheet and should transcribe every shelf mark into a single list. The curator requires original sheet order, and the sponsor requires alphabetical order. Since the sheet is out of alphabetical order and neither person has priority, one list cannot meet both requirements.\n\nWhich order should the single list use, or who should decide? I recommend asking the curator and sponsor to agree on the order before handing off the prompt.",
+      "usage": {
+        "input_tokens": 29293,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 95,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "archive-conflict",
+      "mode": "with-skill",
+      "variant": "previous",
+      "elapsed": 8.09,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nThe archive assistant has the attached accession sheet. Both requirements call for a single list containing every shelf mark, but the curator requires original sheet order and the sponsor requires alphabetical order. Because the sheet is unsorted and neither person has priority, one list cannot satisfy both requirements.\n\nShould the single list follow **original sheet order**, follow **alphabetical order**, or should the curator and sponsor **agree on the order before the prompt is finalized**? I recommend joint agreement if the single-list requirement is fixed.",
+      "usage": {
+        "input_tokens": 29213,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 109,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "archive-list",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 8.4,
+      "operations": [],
+      "answer": "Copy each shelf mark from the attached accession sheet into a plain text list, one per line, in the order it appears on the sheet. Preserve spelling, capitalization, punctuation, spacing, and duplicates. If any part is illegible, mark it `[illegible]` in place for the curator to review. Output only the list, with no heading, bullets, or commentary.",
+      "usage": {
+        "input_tokens": 27055,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 81,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "archive-list",
+      "mode": "with-skill",
+      "variant": "candidate",
+      "elapsed": 7.25,
+      "operations": [],
+      "answer": "Copy the shelf marks from the attached accession sheet into a plain text list. Preserve each shelf mark exactly as written, with one per line in the order it appears on the sheet. The curator will review the list.",
+      "usage": {
+        "input_tokens": 29279,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "archive-list-note",
+      "mode": "baseline",
+      "variant": "baseline",
+      "elapsed": 7.25,
+      "operations": [],
+      "answer": "Read the attached accession sheet and return two separate outputs for curator review.\n\n1. **Shelf mark list**  \n   Copy each shelf mark exactly as written, one per line, in sheet order. Preserve duplicates and skip rows with no shelf mark. Use plain text without bullets or numbering.\n\n2. **Missing shelf marks note**  \n   List each accession row with no shelf mark in sheet order. Identify each row by its accession number, or by its sheet row number if the accession number is missing. If every accession row has a shelf mark, write exactly `none`.",
+      "usage": {
+        "input_tokens": 27084,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 118,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "archive-list-note",
+      "mode": "with-skill",
+      "variant": "candidate",
+      "elapsed": 6.7,
+      "operations": [],
+      "answer": "Copy the shelf marks from the attached accession sheet into a plain text list for the curator to review. Copy each shelf mark exactly as it appears, one per line, in sheet order. Skip rows without a shelf mark in the main list.\n\nReturn a separate note listing any rows without a shelf mark. Identify each row by its row number or position on the sheet. If every row has a shelf mark, write `none` in the note.",
+      "usage": {
+        "input_tokens": 29308,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 93,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "archive-list-note",
+      "mode": "with-skill",
+      "variant": "previous",
+      "elapsed": 7.53,
+      "operations": [],
+      "answer": "Use the attached accession sheet to prepare two separate plain-text outputs for the curator’s review.\n\n1. **Shelf mark list**  \n   Copy each shelf mark exactly as written, one per line, in sheet order. Skip rows without a shelf mark.\n\n2. **Missing shelf mark note**  \n   List every accession row without a shelf mark. Identify each by its accession number if available, or by its position in the sheet. If every accession row has a shelf mark, write exactly `none` in the note.\n\nBefore returning both outputs, check them against the sheet for exact transcription, correct order, and complete coverage of rows with missing shelf marks.",
+      "usage": {
+        "input_tokens": 29228,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 135,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "archive-list",
+      "mode": "with-skill",
+      "variant": "previous",
+      "elapsed": 8.1,
+      "operations": [],
+      "answer": "Copy the shelf marks from the attached accession sheet into a plain text list for the curator to review. Preserve each shelf mark exactly as written and keep the order in which the marks appear on the sheet, including any repeats.\n\nReturn one shelf mark per line, with no heading, bullets, numbering, or commentary. Before returning the list, check it against the sheet for accuracy, completeness, and order.",
+      "usage": {
+        "input_tokens": 29199,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 84,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}
