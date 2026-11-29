@@ -197,3 +197,9 @@ Two separate Hermes 0.22.5 sessions then received the unmentioned-source case as
 A translator needed a Spanish caption after the catalog waived its conflicting word count. We tested two requests. The first left tone and audience open. The second explicitly carried forward a playful tone for children. Each request ran once with each of three conditions on Codex CLI using gpt-6.2-sol: no skill text, current skill text, and current text plus an experimental instruction about editorial choices.
 
 All six answers kept Spanish and 15 words. All three answers left tone and audience open in the first case and preserved the requested tone and audience in the second. The baseline also specified language that children could easily understand. The current and experimental instructions met the same criteria, so the runtime wording was retained. The [inputs, candidate instruction and six replies](results/caption-editorial-choices.json) cover text-only requests that summarize an earlier exchange. A resumed host session can behave differently, as the [source-availability trial](results/source-availability.json) shows.
+
+Prepare a blinded packet for the current skill versus the baseline with the command below. Use `candidate` in place of `previous` to assess the experimental instruction. The two packets reuse the same two baseline replies.
+
+```bash
+python scripts/blind_review.py prepare evals/results/caption-editorial-choices.json evals/caption-editorial-choices.json previous ../caption-assignment
+```

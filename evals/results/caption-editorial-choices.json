@@ -8,7 +8,7 @@
     "Keep tone and audience open in caption-open.",
     "Preserve playful tone and children as audience in caption-style."
   ],
-  "results": [
+  "runs": [
     {
       "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English.",
       "case": "caption-open",

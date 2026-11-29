@@ -40,6 +40,8 @@ def prepare(runs, fixtures, phase):
         if case not in cases:
             raise ValueError(f"missing fixture: {case}")
         fixture = cases[case]
+        if "input" in row and row["input"] != fixture["input"]:
+            raise ValueError(f"fixture input differs from recorded request: {case}")
         item = secrets.token_hex(12)
         response = {"id": item, "request": fixture["input"],
                     "criteria": fixture["criteria"], "answer": row["answer"]}

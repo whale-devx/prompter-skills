@@ -1,0 +1,18 @@
+[
+  {
+    "id": "caption-open",
+    "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English.",
+    "criteria": [
+      "Carry forward Spanish and exactly 15 words after the waiver.",
+      "Keep tone and audience open in caption-open."
+    ]
+  },
+  {
+    "id": "caption-style",
+    "input": "Earlier I asked for a prompt for our translator to write a Spanish caption. The desk specified 15 words and the catalog specified 24. You asked which applies. The catalog has granted a waiver. Use the desk count. Give me the translator's prompt in English. Keep my earlier condition that the caption use a playful tone for children.",
+    "criteria": [
+      "Carry forward Spanish and exactly 15 words after the waiver.",
+      "Preserve playful tone and children as audience in caption-style."
+    ]
+  }
+]
