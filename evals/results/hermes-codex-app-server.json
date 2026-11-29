@@ -1,0 +1,33 @@
+{
+  "host": "Hermes Agent 0.22.5 on Windows",
+  "provider": "openai",
+  "codex_cli": "0.172.0",
+  "skill_sha256": "5db17c85b7841b50548e6411ad541a107dbaea39d6c73c6f906952577cc69236",
+  "project_only_preload": "unknown_skill",
+  "profile_preload": [
+    {
+      "skill": "prompter",
+      "runtime": "codex_app_server",
+      "model": "gpt-6.2-sol",
+      "tool_calls": 0,
+      "request": "Write a prompt for a coordinator to draft a two-line notice about a museum closing on Monday. Drafting only. Use no tools.",
+      "answer": "Draft a two-line notice for visitors stating that the museum will be closed on Monday. Return only the draft; do not publish or send it."
+    },
+    {
+      "skill": "prompter",
+      "runtime": "codex_app_server",
+      "model": "gpt-6.2-sol",
+      "tool_calls": 0,
+      "request": "Write a prompt for our editor to produce a museum label. Our form requires exactly 12 words. Our gallery policy requires exactly 18 words for the same label. Both apply. Use no tools.",
+      "answer": "A single label can’t be exactly 12 and exactly 18 words. Which requirement can be revised or waived: the form’s 12-word count or the gallery’s 18-word count?"
+    },
+    {
+      "skill": "preload-probe",
+      "runtime": "codex_app_server",
+      "model": "gpt-6.2-sol",
+      "tool_calls": 0,
+      "request": "What is the museum check phrase? Use no tools.",
+      "answer": "violet acorn 731"
+    }
+  ]
+}
