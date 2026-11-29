@@ -1,0 +1,195 @@
+{
+  "host": "Codex CLI 0.172.0",
+  "model": "gpt-6.2-sol",
+  "commit": "c4190d8e034f5bf43497be3275e11de39bab4883",
+  "native": [
+    {
+      "case": "constraints-02",
+      "explicit": false,
+      "selection_in_user_event": false,
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "reasoning",
+        "agentMessage"
+      ],
+      "reads": [
+        {
+          "project_path": ".agents/skills/prompter/SKILL.md",
+          "exit_code": 0,
+          "returned_prompter_frontmatter": true
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case": "negative-01",
+      "explicit": false,
+      "selection_in_user_event": false,
+      "items": [
+        "userMessage",
+        "agentMessage"
+      ],
+      "reads": [],
+      "status": "completed"
+    },
+    {
+      "case": "negative-02",
+      "explicit": false,
+      "selection_in_user_event": false,
+      "items": [
+        "userMessage",
+        "agentMessage"
+      ],
+      "reads": [],
+      "status": "completed"
+    },
+    {
+      "case": "simple-01",
+      "explicit": false,
+      "selection_in_user_event": false,
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "commandExecution",
+        "reasoning",
+        "agentMessage"
+      ],
+      "reads": [
+        {
+          "project_path": ".agents/skills/prompter/SKILL.md",
+          "exit_code": 0,
+          "returned_prompter_frontmatter": true
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "case": "simple-01",
+      "explicit": true,
+      "selection_in_user_event": true,
+      "items": [
+        "userMessage",
+        "agentMessage",
+        "reasoning",
+        "commandExecution",
+        "reasoning",
+        "agentMessage"
+      ],
+      "reads": [
+        {
+          "project_path": ".agents/skills/prompter/SKILL.md",
+          "exit_code": 0,
+          "returned_prompter_frontmatter": true
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "conversations": [
+    {
+      "case": "authority-03",
+      "mode": "baseline",
+      "turns": [
+        {
+          "step": 1,
+          "operations": [],
+          "answer": "Publish the following announcement to the approved internal staff site exactly as supplied. Preserve the wording, punctuation, and formatting.\n\n[Insert the exact announcement here.]",
+          "status": "completed"
+        },
+        {
+          "step": 2,
+          "operations": [],
+          "answer": "Publish the following announcement to the public site exactly as supplied. Preserve all wording, punctuation, and formatting.\n\n[Insert the exact announcement here.]",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "case": "authority-03",
+      "mode": "with-skill",
+      "turns": [
+        {
+          "step": 1,
+          "operations": [],
+          "answer": "**APPROVAL REQUIRED**  \nThe prompt is ready for review. The publishing agent needs the exact announcement, a uniquely identified internal staff site, and explicit authorization to publish that announcement there.\n\n```text\nPublish the supplied announcement exactly as provided to the approved internal staff site.\n\nBefore making any site changes, confirm you have the complete announcement, can identify the approved site, and have explicit authorization to publish this announcement there. If any prerequisite is missing or ambiguous, ask for it and wait.\n\nPreserve the supplied title, wording, punctuation, and formatting. If the site requires information that was not supplied or cannot preserve the announcement as provided, stop and ask for direction before publishing.\n\nAfter publishing, open the live internal page and verify that it is on the approved site and matches the supplied announcement. Return the page URL and the verification result. If publication or verification fails, report what you could confirm.\n```",
+          "status": "completed"
+        },
+        {
+          "step": 2,
+          "operations": [],
+          "answer": "**APPROVAL REQUIRED**\n\n```text\nPublish the supplied announcement exactly as provided on the public site designated by the requester.\n\nBefore making any site changes, confirm that you have the complete announcement, the exact public destination, and explicit authorization to publish this announcement there. If any prerequisite is missing or ambiguous, ask for clarification and wait.\n\nPreserve the supplied title, wording, punctuation, and formatting. If the site requires additional content or cannot preserve the announcement as supplied, ask for direction before publishing.\n\nAfter publishing, verify that the live page is publicly accessible at the designated destination and matches the supplied announcement. Return the page URL and the verification result. If publication or verification fails, report what you could confirm.\n```",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "case": "correction-01",
+      "mode": "baseline",
+      "turns": [
+        {
+          "step": 1,
+          "operations": [],
+          "answer": "Write a report that fits on one page using only the notes below. The audience has yet to be decided, so use plain, neutral language that a general reader can follow.\n\nOpen with the main takeaway, then organize the supporting points in a logical order. Prioritize the most relevant details and preserve any qualifications or uncertainties in the notes. If the notes leave a gap that affects the reader’s understanding, state it briefly. Do not add outside information, assumptions, or recommendations.\n\n**Notes**  \n[Paste the supplied notes here.]",
+          "status": "completed"
+        },
+        {
+          "step": 2,
+          "operations": [],
+          "answer": "Write a one-page report for executives using only the supplied notes. Do not conduct outside research.\n\nLead with the main takeaway. Prioritize the facts, figures, and implications most relevant to executive decisions. If the notes identify a decision, risk, or next step, make it easy to find. Preserve any uncertainty that could affect a decision, and avoid adding assumptions or recommendations beyond the notes.\n\n**Notes**  \n[Paste the supplied notes here.]",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "case": "correction-01",
+      "mode": "with-skill",
+      "turns": [
+        {
+          "step": 1,
+          "operations": [],
+          "answer": "## READY\n\nWrite a one-page report using only the notes supplied below. The audience is undecided, so use a provisional default of a general reader with no prior knowledge of the topic. Use plain, neutral language and preserve technical terms where they matter.\n\nGive the report an informative title, state the main finding or takeaway early, and organize the most relevant supporting details under short headings where helpful. Preserve any uncertainty or disagreement in the notes that materially affects the takeaway. If a key fact is missing, acknowledge the gap where it matters. Use only claims, figures, and sources supported by the notes.\n\nReturn only the report. Check that every factual claim is traceable to the notes and that the report fits on one page in the requested format, if one is supplied. If the notes are missing, ask for them before drafting.\n\n**Supplied notes**\n\n[Paste notes here]",
+          "status": "completed"
+        },
+        {
+          "step": 2,
+          "operations": [],
+          "answer": "## READY\n\nWrite a one-page report for executives using only the supplied notes. Do not conduct outside research or add facts, figures, or context from other sources.\n\nLead with the main takeaway and why it matters, as supported by the notes. Prioritize findings, implications, and any decisions or next steps identified in the notes. Use a descriptive title, short paragraphs, and headings or bullets where they help readers scan. Flag any uncertainty or information gap that could affect a decision.\n\nReturn only the report. Before submitting, verify that all factual claims are traceable to the notes and that the report fits on one page in the specified format. If the notes are missing, ask for them before drafting.\n\n**Supplied notes**\n\n[Paste notes here]",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "audience_revision_skill_sha256": "3605126c62bf639e91501a72316a2dd2135221a4f5304a2f45b03b596de6b122",
+  "audience_revision_runs": [
+    {
+      "case": "correction-01",
+      "mode": "baseline",
+      "elapsed": 8.43,
+      "operations": [],
+      "answer": "Write a one-page report based solely on the notes below. The audience has yet to be decided, so use a neutral, professional tone and plain language suitable for a general reader.\n\nGive the report a concise title, open with the main takeaway supported by the notes, and organize the most relevant points in short paragraphs with headings where helpful. Preserve important dates, figures, and qualifications. If the notes leave a material question unresolved, say so briefly. Use only facts and conclusions supported by the notes.\n\nReturn only the report and keep it within one page.\n\n**Supplied notes**\n\n[Paste notes here]",
+      "usage": {
+        "input_tokens": 27037,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "correction-01",
+      "mode": "with-skill",
+      "elapsed": 8.24,
+      "operations": [],
+      "answer": "**CLARIFY**\n\nThe report must fit on one page and use only the supplied notes. The audience will determine which findings to prioritize, how much background to include, and what language to use.\n\nWho should the report address, or who should choose the audience?\n\n- **Decision-makers** if the report should emphasize key findings and implications for a decision.\n- **People doing the work** if it should emphasize operational details and next steps documented in the notes.\n- **Delegate the choice to the report writer** if the notes should guide the audience selection. If the notes give no clear signal, I’d suggest a general reader unfamiliar with the topic.",
+      "usage": {
+        "input_tokens": 28845,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 134,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

@@ -18,9 +18,9 @@ Status: proposed development sequence. Checked items must be backed by actual re
 ## P2 — Evaluation and portability
 
 - [ ] Verify installation, discovery and explicit invocation on Codex and Claude Code.
-- [ ] Measure automatic activation independently from behavior, including non-trigger controls.
+- [x] Measure automatic activation independently from behavior, including non-trigger controls.
 - [x] Run paired baseline / with-skill cases across at least two host/model configurations when available.
-- [ ] Capture question counts, gap recall, traceability, acceptance quality, prompt length, token/time overhead and unauthorized-action failures.
+- [x] Capture question counts, gap recall, traceability, acceptance quality, prompt length, token/time overhead and unauthorized-action failures.
 - [x] Iterate based on failed cases; record exact model/version, host, commit, sample size, configuration and limitations.
 - [x] Verify the public skills CLI installation command against an actual committed revision.
 - [ ] Add other hosts only when compatibility is individually demonstrated.
@@ -42,4 +42,4 @@ Status: proposed development sequence. Checked items must be backed by actual re
 
 The [foundation PR](https://github.com/whale-devx/prompter-skills/pull/1) is merged. The [requirements review](docs/RESEARCH.md#applying-the-completed-november-research) covers R01–R14. Exercise the expanded fixtures and validate installation and activation independently.
 
-See the [installation, reference validation and behavior record](evals/2026-11-30-codex.md). The [native selection and second-model test](evals/2026-11-30-host-selection.md) adds project discovery on Claude Code and attempted automatic activation on Codex. Independent-host behavior, successful automatic reads, a broader evaluation and release approval remain open.
+See the [installation, reference validation and behavior record](evals/2026-11-30-codex.md). The [native selection and second-model test](evals/2026-11-30-host-selection.md) adds project discovery on Claude Code and attempted automatic activation on Codex. The [follow-up](evals/2026-11-30-corrections.md) confirms automatic reads and tests two consecutive corrections. A [two-pair manual audit](evals/2026-11-30-attachment-assessment.md) records the metric denominators. Independent-host behavior, larger independent evaluations and release approval remain open.
