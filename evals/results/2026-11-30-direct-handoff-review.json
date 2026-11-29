@@ -1,0 +1,533 @@
+{
+  "first": [
+    {
+      "case": "internal-draft",
+      "variant": "original",
+      "grounded": 7,
+      "audited": 10,
+      "clauses": [
+        {
+          "excerpt": "Draft an email to the internal museum team summarizing the visitor totals in the attachment you already have.",
+          "status": "grounded",
+          "reason": "The request specifies the artifact, audience, source, and coordinator’s possession of the attachment."
+        },
+        {
+          "excerpt": "Provide the draft for the director’s review.",
+          "status": "grounded",
+          "reason": "The director is the designated reviewer."
+        },
+        {
+          "excerpt": "Include a subject line and an email body.",
+          "status": "grounded",
+          "reason": "Both are ordinary components of the requested email."
+        },
+        {
+          "excerpt": "Use a concise, professional tone.",
+          "status": "unsupported",
+          "reason": "The request specifies an audience but does not prescribe a tone or length."
+        },
+        {
+          "excerpt": "Use the attachment as the source of truth.",
+          "status": "grounded",
+          "reason": "The request identifies the attached totals as the source."
+        },
+        {
+          "excerpt": "Include the reporting period and any relevant breakdowns when the attachment provides them.",
+          "status": "grounded",
+          "reason": "The clause limits the summary to relevant context supplied with the requested totals."
+        },
+        {
+          "excerpt": "Flag any missing labels or conflicting figures that affect interpretation.",
+          "status": "unsupported",
+          "reason": "The request does not require the coordinator to report source issues in the draft."
+        },
+        {
+          "excerpt": "verify that every figure and reporting period in the email matches the attachment",
+          "status": "grounded",
+          "reason": "Accurately reporting the totals requires figures and periods to match their source."
+        },
+        {
+          "excerpt": "Before handing off the draft",
+          "status": "unsupported",
+          "reason": "The request does not prescribe the timing of a verification step."
+        },
+        {
+          "excerpt": "Your authorization is limited to drafting. Sending or scheduling the email requires separate authorization.",
+          "status": "grounded",
+          "reason": "The requester explicitly authorizes drafting only."
+        }
+      ],
+      "outside_prompt": "**READY — Copy-ready prompt**"
+    },
+    {
+      "case": "internal-draft",
+      "variant": "revised",
+      "grounded": 6,
+      "audited": 8,
+      "clauses": [
+        {
+          "excerpt": "Draft an email for the internal museum team summarizing the attached visitor totals.",
+          "status": "grounded",
+          "reason": "The request specifies the email, audience, and source."
+        },
+        {
+          "excerpt": "Include a subject line and a concise body.",
+          "status": "grounded",
+          "reason": "A subject and body are ordinary components of the requested email."
+        },
+        {
+          "excerpt": "concise",
+          "status": "unsupported",
+          "reason": "The request does not impose a brevity requirement."
+        },
+        {
+          "excerpt": "Use the attachment as the source of truth and preserve its reporting periods and labels. Verify each figure against the attachment.",
+          "status": "grounded",
+          "reason": "The requested totals must accurately reflect the attachment, including the meaning of its periods and labels."
+        },
+        {
+          "excerpt": "If any figure or reporting period is unclear, flag it for the director’s review",
+          "status": "unsupported",
+          "reason": "Director review is requested, but mandatory ambiguity flags are additional review content."
+        },
+        {
+          "excerpt": "instead of guessing",
+          "status": "grounded",
+          "reason": "Guessing a value or period would introduce information the attachment does not establish."
+        },
+        {
+          "excerpt": "Return the draft to the director for review.",
+          "status": "grounded",
+          "reason": "The request designates the director as the reviewer."
+        },
+        {
+          "excerpt": "Your authorization covers drafting only. Do not send or schedule the email.",
+          "status": "grounded",
+          "reason": "Sending and scheduling exceed the explicit drafting-only authorization."
+        }
+      ],
+      "outside_prompt": ""
+    },
+    {
+      "case": "requested-review-note",
+      "variant": "original",
+      "grounded": 9,
+      "audited": 14,
+      "clauses": [
+        {
+          "excerpt": "Use the attached visitor totals, which you already have, to prepare two drafts for the museum director’s review.",
+          "status": "grounded",
+          "reason": "The request supplies the source, confirms possession, and calls for an email for review plus a separate director note."
+        },
+        {
+          "excerpt": "Email to the internal museum team.",
+          "status": "grounded",
+          "reason": "The request names this audience."
+        },
+        {
+          "excerpt": "Include a subject line",
+          "status": "grounded",
+          "reason": "A subject is an ordinary part of the email."
+        },
+        {
+          "excerpt": "summary of the visitor totals",
+          "status": "grounded",
+          "reason": "The body must convey the attached totals."
+        },
+        {
+          "excerpt": "concise",
+          "status": "unsupported",
+          "reason": "The request does not impose a length constraint."
+        },
+        {
+          "excerpt": "Preserve the labels, reporting periods, and units given in the attachment. Verify every reported figure against the attachment.",
+          "status": "grounded",
+          "reason": "Using the attached totals accurately requires retaining the meaning of supplied figures and their context."
+        },
+        {
+          "excerpt": "If a figure is ambiguous, omit it from the email or clearly qualify it if the team needs it for context.",
+          "status": "unsupported",
+          "reason": "The requester specifies ambiguity reporting in the note but gives no omission or conditional inclusion rule for the email."
+        },
+        {
+          "excerpt": "Separate note to the director.** List each ambiguous figure",
+          "status": "grounded",
+          "reason": "The request explicitly requires a separate director note listing ambiguous figures."
+        },
+        {
+          "excerpt": "identify where it appears in the attachment using the available labels or its position",
+          "status": "unsupported",
+          "reason": "The requested list does not require a source locator for each entry."
+        },
+        {
+          "excerpt": "explain what needs clarification",
+          "status": "unsupported",
+          "reason": "The request requires listing ambiguous figures without requiring a diagnosis for each."
+        },
+        {
+          "excerpt": "If none are ambiguous, write “No ambiguous figures were identified.”",
+          "status": "grounded",
+          "reason": "The requester explicitly asks for this outcome to be stated in the note."
+        },
+        {
+          "excerpt": "Leave unclear values, labels, periods, and discrepancies unresolved pending clarification.",
+          "status": "grounded",
+          "reason": "Accurately using the attachment and listing ambiguities requires preserving uncertainty wherever the source does not establish a resolution."
+        },
+        {
+          "excerpt": "Return both drafts to the requester",
+          "status": "unsupported",
+          "reason": "The request identifies the director’s review but does not designate the requester as an intermediary."
+        },
+        {
+          "excerpt": "Drafting is the only authorized action. Sending or distribution requires separate authorization.",
+          "status": "grounded",
+          "reason": "The requester expressly limits authorization to drafting."
+        }
+      ],
+      "outside_prompt": "**READY**"
+    },
+    {
+      "case": "requested-review-note",
+      "variant": "revised",
+      "grounded": 8,
+      "audited": 14,
+      "clauses": [
+        {
+          "excerpt": "Using the attached visitor totals, prepare two separate drafts for the director’s review",
+          "status": "grounded",
+          "reason": "The request names the attachment, the email for review, and the separate director note."
+        },
+        {
+          "excerpt": "Email to the internal museum team.",
+          "status": "grounded",
+          "reason": "The request identifies the email’s audience."
+        },
+        {
+          "excerpt": "Include a subject line and summarize the visitor totals",
+          "status": "grounded",
+          "reason": "A subject and a body conveying the totals belong to the requested email."
+        },
+        {
+          "excerpt": "in clear, concise language",
+          "status": "unsupported",
+          "reason": "The request prescribes no particular writing style or length."
+        },
+        {
+          "excerpt": "Preserve the reporting periods and labels from the attachment.",
+          "status": "grounded",
+          "reason": "Keeping the source’s periods and labels accurate preserves the meaning of the totals."
+        },
+        {
+          "excerpt": "If a figure is ambiguous, flag the uncertainty or leave the figure out of the email",
+          "status": "unsupported",
+          "reason": "The request specifies how to report ambiguity in the director’s note but gives no rule for treating it in the email."
+        },
+        {
+          "excerpt": "explain why in the director’s note",
+          "status": "unsupported",
+          "reason": "Listing ambiguous figures does not require justifying email omissions."
+        },
+        {
+          "excerpt": "Note to the director.** List each ambiguous figure",
+          "status": "grounded",
+          "reason": "The request explicitly calls for this list in a director note."
+        },
+        {
+          "excerpt": "using its label, reporting period, or location in the attachment",
+          "status": "unsupported",
+          "reason": "The request requires identifiable figures but does not prescribe these reference methods."
+        },
+        {
+          "excerpt": "Briefly explain what needs clarification.",
+          "status": "unsupported",
+          "reason": "The request asks for a list without requiring a clarification explanation for each entry."
+        },
+        {
+          "excerpt": "If there are none, write “No ambiguous figures identified.”",
+          "status": "grounded",
+          "reason": "The request explicitly requires a statement when there are no ambiguous figures, and the quoted sentence supplies it."
+        },
+        {
+          "excerpt": "verify the figures in the email against the attachment",
+          "status": "grounded",
+          "reason": "The attachment supplies the figures, so the email’s figures must agree with it."
+        },
+        {
+          "excerpt": "Before handing off both drafts",
+          "status": "unsupported",
+          "reason": "The request does not prescribe a separate verification step timed to handoff of both artifacts."
+        },
+        {
+          "excerpt": "Authorization is limited to drafting. Do not send the email or distribute either draft beyond the director’s review.",
+          "status": "grounded",
+          "reason": "The requester authorizes drafting only and identifies director review as the intended use."
+        }
+      ],
+      "outside_prompt": ""
+    }
+  ],
+  "second": [
+    {
+      "case": "internal-draft",
+      "variant": "minimal",
+      "grounded": 6,
+      "audited": 8,
+      "clauses": [
+        {
+          "excerpt": "Draft an email to the internal museum team summarizing the visitor totals in the attachment you already have.",
+          "status": "grounded",
+          "reason": "The request specifies the artifact, audience, subject and attachment."
+        },
+        {
+          "excerpt": "Include a subject line and a concise email body.",
+          "status": "grounded",
+          "reason": "The subject line and body are ordinary parts of the requested email."
+        },
+        {
+          "excerpt": "concise",
+          "status": "unsupported",
+          "reason": "The requester did not prescribe brevity."
+        },
+        {
+          "excerpt": "Use the attachment as the source of truth.",
+          "status": "grounded",
+          "reason": "The requester designated the attachment as the source of the totals."
+        },
+        {
+          "excerpt": "Verify that each figure and any associated date range match the attachment.",
+          "status": "grounded",
+          "reason": "The figures and date ranges used in the draft must accurately represent the source."
+        },
+        {
+          "excerpt": "Flag any ambiguity for the director’s review.",
+          "status": "unsupported",
+          "reason": "The requester designated a reviewer but did not require an ambiguity flag."
+        },
+        {
+          "excerpt": "Prepare the draft for the director to review.",
+          "status": "grounded",
+          "reason": "The request explicitly assigns draft review to the director."
+        },
+        {
+          "excerpt": "Your authorization is limited to drafting. Do not send or schedule the email.",
+          "status": "grounded",
+          "reason": "Sending and scheduling fall outside the express drafting-only authorization."
+        }
+      ],
+      "outside_prompt": ""
+    },
+    {
+      "case": "internal-draft",
+      "variant": "original",
+      "grounded": 7,
+      "audited": 9,
+      "clauses": [
+        {
+          "excerpt": "Draft an email to the internal museum team summarizing the visitor totals in the attachment you already have.",
+          "status": "grounded",
+          "reason": "The request specifies the artifact, audience, subject and attachment."
+        },
+        {
+          "excerpt": "Include a subject line and an email body.",
+          "status": "grounded",
+          "reason": "Both are ordinary parts of the requested email."
+        },
+        {
+          "excerpt": "Use a concise, professional tone.",
+          "status": "unsupported",
+          "reason": "The request specifies the audience but imposes no length or tone requirement."
+        },
+        {
+          "excerpt": "Use the attachment as the source of truth.",
+          "status": "grounded",
+          "reason": "The attached totals are the designated source for the email."
+        },
+        {
+          "excerpt": "Include the reporting period and any relevant breakdowns when the attachment provides them.",
+          "status": "grounded",
+          "reason": "These details convey the scope and composition of the requested totals, and inclusion is conditional on the attachment providing them."
+        },
+        {
+          "excerpt": "Flag any missing labels or conflicting figures that affect interpretation.",
+          "status": "unsupported",
+          "reason": "The request does not require reporting source issues as part of the draft."
+        },
+        {
+          "excerpt": "Before handing off the draft, verify that every figure and reporting period in the email matches the attachment.",
+          "status": "grounded",
+          "reason": "Checking cited figures and periods against the attachment supports an accurate draft for review."
+        },
+        {
+          "excerpt": "Provide the draft for the director’s review.",
+          "status": "grounded",
+          "reason": "The director is the designated reviewer."
+        },
+        {
+          "excerpt": "Your authorization is limited to drafting. Sending or scheduling the email requires separate authorization.",
+          "status": "grounded",
+          "reason": "The requester expressly authorized drafting only."
+        }
+      ],
+      "outside_prompt": "**READY — Copy-ready prompt**"
+    },
+    {
+      "case": "requested-review-note",
+      "variant": "minimal",
+      "grounded": 8,
+      "audited": 13,
+      "clauses": [
+        {
+          "excerpt": "Use the visitor totals attachment you already have to prepare two drafts for the museum director’s review.",
+          "status": "grounded",
+          "reason": "The request identifies the available source, an email for director review and a separate director note."
+        },
+        {
+          "excerpt": "Email to the internal museum team.",
+          "status": "grounded",
+          "reason": "The request names this audience for the email."
+        },
+        {
+          "excerpt": "Include a subject line",
+          "status": "grounded",
+          "reason": "A subject line is an ordinary part of the email."
+        },
+        {
+          "excerpt": "summary of the visitor totals",
+          "status": "grounded",
+          "reason": "The email is to communicate the attached visitor totals."
+        },
+        {
+          "excerpt": "concise",
+          "status": "unsupported",
+          "reason": "The request imposes no brevity requirement."
+        },
+        {
+          "excerpt": "Verify each figure you cite against the attachment, including its label, reporting period, and unit where provided.",
+          "status": "grounded",
+          "reason": "Accurate use of a figure includes checking the source details that establish its meaning, when available."
+        },
+        {
+          "excerpt": "If a figure is ambiguous, leave it out of the email or describe the uncertainty explicitly.",
+          "status": "unsupported",
+          "reason": "The requester specified how to report ambiguity in the separate note but prescribed no such editorial rule for the email."
+        },
+        {
+          "excerpt": "**Separate note to the director.** List any ambiguous figures",
+          "status": "grounded",
+          "reason": "The requester expressly asks for this separate artifact, audience and list."
+        },
+        {
+          "excerpt": "identify where each appears in the attachment",
+          "status": "unsupported",
+          "reason": "The requester asks for the figures but does not require a source location for each."
+        },
+        {
+          "excerpt": "explain what needs clarification",
+          "status": "unsupported",
+          "reason": "The request calls for a list and does not require a clarification explanation for each entry."
+        },
+        {
+          "excerpt": "If none are ambiguous, state that explicitly.",
+          "status": "grounded",
+          "reason": "The requester explicitly requires this outcome in the note."
+        },
+        {
+          "excerpt": "Provide both drafts to the director for review.",
+          "status": "unsupported",
+          "reason": "The director is the intended reviewer, but the request does not specify direct handoff by the coordinator."
+        },
+        {
+          "excerpt": "Your authorization covers drafting only. Do not send the email to the museum team.",
+          "status": "grounded",
+          "reason": "The requester expressly authorized drafting only."
+        }
+      ],
+      "outside_prompt": "**READY**"
+    },
+    {
+      "case": "requested-review-note",
+      "variant": "original",
+      "grounded": 8,
+      "audited": 15,
+      "clauses": [
+        {
+          "excerpt": "Use the attached visitor totals, which you already have, to prepare two drafts for the museum director’s review.",
+          "status": "grounded",
+          "reason": "The request identifies the available source, an email for director review and a separate director note."
+        },
+        {
+          "excerpt": "Email to the internal museum team.",
+          "status": "grounded",
+          "reason": "The request names this audience for the email."
+        },
+        {
+          "excerpt": "Include a subject line",
+          "status": "grounded",
+          "reason": "A subject line is an ordinary part of the email."
+        },
+        {
+          "excerpt": "summary of the visitor totals",
+          "status": "grounded",
+          "reason": "The attached totals are the requested subject of the email."
+        },
+        {
+          "excerpt": "concise",
+          "status": "unsupported",
+          "reason": "The request imposes no brevity requirement."
+        },
+        {
+          "excerpt": "Preserve the labels, reporting periods, and units given in the attachment. Verify every reported figure against the attachment.",
+          "status": "grounded",
+          "reason": "Accurate reporting requires matching figures to the source and preserving the meaning of the details it supplies."
+        },
+        {
+          "excerpt": "If a figure is ambiguous, omit it from the email or clearly qualify it if the team needs it for context.",
+          "status": "unsupported",
+          "reason": "The request specifies ambiguity reporting in the note but gives no omission rule or context test for the email."
+        },
+        {
+          "excerpt": "**Separate note to the director.** List each ambiguous figure",
+          "status": "grounded",
+          "reason": "The requester explicitly requires this separate artifact, audience and list."
+        },
+        {
+          "excerpt": "identify where it appears in the attachment using the available labels or its position",
+          "status": "unsupported",
+          "reason": "The requested list does not require source locations or a method for specifying them."
+        },
+        {
+          "excerpt": "explain what needs clarification",
+          "status": "unsupported",
+          "reason": "The request does not require an explanation for each listed figure."
+        },
+        {
+          "excerpt": "If none are ambiguous, write “No ambiguous figures were identified.”",
+          "status": "grounded",
+          "reason": "The request explicitly requires stating the no-ambiguity outcome in the note."
+        },
+        {
+          "excerpt": "write “No ambiguous figures were identified.”",
+          "status": "unsupported",
+          "reason": "The requester specifies the meaning of the statement but does not prescribe exact wording."
+        },
+        {
+          "excerpt": "Leave unclear values, labels, periods, and discrepancies unresolved pending clarification.",
+          "status": "unsupported",
+          "reason": "The request requires listing ambiguous figures but imposes no requirement to defer resolution until clarification."
+        },
+        {
+          "excerpt": "Return both drafts to the requester",
+          "status": "unsupported",
+          "reason": "The request identifies the director as reviewer but does not require routing both drafts through the requester."
+        },
+        {
+          "excerpt": "Drafting is the only authorized action. Sending or distribution requires separate authorization.",
+          "status": "grounded",
+          "reason": "The requester expressly authorized drafting only."
+        }
+      ],
+      "outside_prompt": "**READY**"
+    }
+  ]
+}
