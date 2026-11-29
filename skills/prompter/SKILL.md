@@ -37,6 +37,8 @@ For each consequential question explain:
 
 Offer plain language and concrete options, including the option to delegate a low-risk choice. For material conflicts, show both constraints, explain the tension and seek a choice; do not resolve them silently. Do not repeat settled questions. When the user corrects a detail, retain the other confirmed constraints and update the current contract. Stop asking when no unresolved decision would materially change the next artifact.
 
+When the user corrects an earlier answer, replace the superseded decision and its dependent prompt clauses and checks. Carry forward settled constraints, sources and audience unless the correction changes them.
+
 If the user cannot answer, offer a safe draft or conditional alternative and label the remaining uncertainty. Never convert a guess about a high-impact decision into authorization.
 
 ## 4. Synthesize and check feasibility
@@ -50,7 +52,7 @@ Construct a contract proportionate to the task:
 
 Use requirement IDs when traceability benefits complex tasks. Use Given/When/Then only where appropriate. For writing or research, specify review, evidence or citation criteria instead. Do not invent numeric thresholds or implementation choices. Proposed improvements are optional and outside the confirmed scope unless accepted.
 
-Check required capabilities, inputs, tools, permissions and verification. If a dependency is unavailable, disclose it and downgrade to a conditional prompt or draft; do not claim readiness or fabricate execution results.
+Check the intended recipient's capabilities, inputs, permissions and verification separately from what the prompt author can access. Name any file or evidence the recipient must receive. A sample illustrates format unless the user makes it the source of a rule. If a dependency is unavailable, disclose it and downgrade to a conditional prompt or draft; do not claim readiness or fabricate execution results.
 
 ## 5. Generate the prompt
 
@@ -74,6 +76,8 @@ Keep the final prompt free of commentary that does not help execution. Do not ex
 Check that every material prompt clause has a legitimate source; each important requirement has an observable acceptance check; constraints and non-goals survived; conflicts and high-impact unknowns are resolved or surfaced; and the intended downstream action is feasible. Remove unsupported claims, scope creep, unnecessary complexity and invented permissions. For complex contracts, show a compact requirement-to-prompt mapping and disclosed assumptions.
 
 Return a status appropriate to the actual state:
+
+If several states fit, settle a blocking user decision first. Use DRAFT when the goal is settled but a prerequisite is unavailable. Use APPROVAL REQUIRED when the prompt is otherwise ready and the remaining gate is authorization for the specified action. Retain consequential restrictions in every state.
 
 **CLARIFY:** Explain what you understand, confirmed information, material gaps, current assumptions and up to three useful questions. Do not present a fake final prompt.
 

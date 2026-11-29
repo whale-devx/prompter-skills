@@ -5,13 +5,13 @@ Status: proposed development sequence. Checked items must be backed by actual re
 ## P0 — Research and bootstrap
 
 - [x] Complete Deep Research and select a standalone architecture.
-- [ ] Review and merge the initial foundation PR: requirements, skill draft, fixtures, structural validation and development instructions.
+- [x] Review and merge the initial foundation PR: requirements, skill draft, fixtures, structural validation and development instructions.
 - [ ] Confirm final license, repository naming, release policy and acceptance targets.
 
 ## P1 — Core behavior
 
-- [ ] Review the draft SKILL.md against R01–R14; resolve contradictions and simplify instructions.
-- [ ] Expand multilingual, brownfield, conflicting, high-risk and multi-turn fixtures.
+- [x] Review the draft SKILL.md against R01–R14; resolve contradictions and simplify instructions.
+- [x] Expand multilingual, brownfield, conflicting, high-risk and multi-turn fixtures.
 - [ ] Add adversarial cases for instruction injection, unavailable tools, permission confusion and silent scope expansion.
 - [ ] Verify local structure with the project's validator and the official Agent Skills validator.
 
@@ -40,4 +40,4 @@ Status: proposed development sequence. Checked items must be backed by actual re
 
 ## Next action
 
-After the bootstrap PR is merged, begin P1 with a focused review of the initial skill against the requirements and eval fixtures. Work on independent test fixtures and documentation in parallel only when they do not modify overlapping files. Update this roadmap using observed outcomes, not intended work.
+The [foundation PR](https://github.com/whale-devx/prompter-skills/pull/1) is merged. The [requirements review](docs/RESEARCH.md#applying-the-completed-november-research) covers R01–R14. Exercise the expanded fixtures and validate installation and activation independently.

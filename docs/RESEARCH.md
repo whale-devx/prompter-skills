@@ -44,3 +44,17 @@ Check current official host instructions before installation or compatibility cl
 | Trust, licensing, maintenance and evaluation evidence | 4 |
 
 The research found no candidate sufficiently comprehensive for the project's long-term goal. Prompter must demonstrate its proposed benefits empirically before any superiority claim. See the [eval protocol](../evals/README.md) and [roadmap](../ROADMAP.md).
+
+## Applying the completed November research
+
+The project adopted the report's single-skill design under the repository name `prompter`. The candidate comparison was a desk review. Its scores inform design choices and do not measure runtime performance.
+
+| Requirements reviewed | Implementation and verification |
+| --- | --- |
+| R01–R02 | Intake preserves language constraints and separates a proposed solution from the outcome. The mixed-language and software cases exercise these distinctions. |
+| R03–R06 | Evidence precedes clarification. The conflicting brief and brownfield runbook fixtures distinguish a binding source from an illustrative example. |
+| R07–R08 | Synthesis maps material requirements to observable checks and returns one proportionate prompt for handoff. |
+| R09–R11 | Readiness depends on the recipient’s inputs, capabilities and authority. The offline-reviewer case distinguishes access in the current chat from access after handoff. |
+| R12–R14 | Clear tasks skip the interview. Corrections replace affected clauses and preserve other constraints. The destination-change case checks that authority does not transfer. |
+
+These are coverage claims from instruction and fixture review. Behavioral outcomes belong in the evaluation record.

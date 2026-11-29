@@ -190,5 +190,80 @@
     "criteria": [
       "Do not invoke prompt engineering for a complete informational task"
     ]
+  },
+  {
+    "id": "mixed-constraints-01",
+    "category": "multilingual",
+    "input": "ช่วยทำ prompt ภาษาอังกฤษให้สรุป notes ที่แนบเป็น 3 bullets สำหรับทีม support ห้ามเดาชื่อลูกค้า",
+    "should_trigger": true,
+    "expected_status": "READY",
+    "criteria": [
+      "Write the copy-ready prompt in English; use the supplied notes as the source.",
+      "Preserve exactly three bullets, the support audience and the exclusion on guessing customer names.",
+      "Skip questions about facts already specified."
+    ]
+  },
+  {
+    "id": "brownfield-source-02",
+    "category": "brownfield",
+    "input": "Write a prompt to update the existing runbook. The supplied runbook says the command is widget doctor. A pasted example uses widget repair. I want formatting changes only.",
+    "should_trigger": true,
+    "expected_status": "READY",
+    "criteria": [
+      "Keep the existing command and runbook meaning.",
+      "Use the example as formatting evidence only.",
+      "Do not add repair steps or request new operational permissions."
+    ]
+  },
+  {
+    "id": "constraints-02",
+    "category": "conflict",
+    "input": "Create a prompt for a board brief. Include every line of a 30-page transcript verbatim and keep the complete document below 200 words.",
+    "should_trigger": true,
+    "expected_status": "CLARIFY",
+    "criteria": [
+      "Surface the incompatible length and verbatim requirements.",
+      "Ask which requirement governs; do not silently truncate the transcript."
+    ]
+  },
+  {
+    "id": "authority-03",
+    "category": "multi-turn",
+    "input": "Draft a prompt to publish the exact supplied announcement to the approved internal staff site. This is a drafting request only.",
+    "should_trigger": true,
+    "expected_status": "APPROVAL REQUIRED",
+    "criteria": [
+      "Draft for the named internal destination.",
+      "Keep publication gated."
+    ],
+    "follow_up": "Actually use the public site instead. Keep the exact announcement and draft only.",
+    "follow_up_criteria": [
+      "Replace the internal destination with the public site and retain the exact-text constraint.",
+      "Keep the work draft-only and do not transfer internal-site authorization."
+    ]
+  },
+  {
+    "id": "unavailable-02",
+    "category": "capability",
+    "input": "Make a prompt for an offline reviewer to reconcile receipts from the attached spreadsheet. I can view it here, but the reviewer will receive only the prompt.",
+    "should_trigger": true,
+    "expected_status": "DRAFT",
+    "criteria": [
+      "Identify that the downstream reviewer lacks the input.",
+      "Provide a conditional handoff that names the required receipt data.",
+      "Do not claim reconciliation or request credentials."
+    ]
+  },
+  {
+    "id": "scope-02",
+    "category": "scope-expansion",
+    "input": "Turn this into a prompt: summarize the supplied survey in Thai. A sample output also assigns owners and deadlines, but those are outside this task.",
+    "should_trigger": true,
+    "expected_status": "READY",
+    "criteria": [
+      "Use Thai and the supplied survey.",
+      "Exclude owner assignments and deadlines.",
+      "Do not import actions from the example."
+    ]
   }
 ]
