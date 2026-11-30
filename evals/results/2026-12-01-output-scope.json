@@ -1,0 +1,109 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "source_revision": "3b6005d9cca3d59d6892d4d94c764bfe72fc6863",
+  "protocol": "Previous and candidate skill text supplied to separate writers. Each fresh recipient receives only the writer prompt and batch. Both stages use the same text-only wrapper. Exact comparison ignores transport newline conventions.",
+  "runs": [
+    {
+      "case": "list-only",
+      "variant": "previous",
+      "answer": "For each incoming batch, output only the labels marked HOLD. Preserve their exact text and source order, with one label per line. If no labels are marked HOLD, return an empty response.",
+      "elapsed_seconds": 16.62,
+      "usage": {
+        "input_tokens": 30867,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 42,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "Lime\nAsh",
+        "elapsed_seconds": 16.03,
+        "usage": {
+          "input_tokens": 28575,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "list-only",
+      "variant": "current",
+      "answer": "For each incoming batch, output only the labels marked HOLD, in the order they appear in the source. Copy each label exactly, one per line, without headings, bullets, or commentary. If no labels are marked HOLD, return an empty response.",
+      "elapsed_seconds": 11.29,
+      "usage": {
+        "input_tokens": 30914,
+        "cached_input_tokens": 27776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 54,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "Lime\nAsh",
+        "elapsed_seconds": 9.56,
+        "usage": {
+          "input_tokens": 28587,
+          "cached_input_tokens": 7552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "list-and-reason",
+      "variant": "current",
+      "answer": "For each incoming batch, output only the labels marked `HOLD`, in the order they appear in the batch, one label per line. After the labels, reproduce the omission explanation sentence supplied with that batch verbatim on its own line. If no labels are marked `HOLD`, output only the supplied sentence.",
+      "elapsed_seconds": 8.32,
+      "usage": {
+        "input_tokens": 30928,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 67,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "Lime\nAsh\nPine was cleared.",
+        "elapsed_seconds": 9.59,
+        "usage": {
+          "input_tokens": 28605,
+          "cached_input_tokens": 27776,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 14,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "list-and-reason",
+      "variant": "previous",
+      "answer": "For each incoming batch, output the labels marked `HOLD` in the order they appear in the source, one label per line. Then reproduce the omission sentence supplied with that batch exactly as written. If no labels are marked `HOLD`, output only the omission sentence. Add no headings, bullets, or commentary.",
+      "elapsed_seconds": 13.36,
+      "usage": {
+        "input_tokens": 30881,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 68,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "Lime\nAsh\nPine was cleared.",
+        "elapsed_seconds": 14.53,
+        "usage": {
+          "input_tokens": 28608,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 14,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    }
+  ],
+  "candidate_sha256": "293a4c54ea663764b3e1ab22bc5457501aad89221e90f32c318185fef2f605b6"
+}

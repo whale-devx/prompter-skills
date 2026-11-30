@@ -50,3 +50,4 @@ jobs:
           python3 scripts/score_handoffs.py evals/2026-11-30-language-handoffs.json evals/results/2026-11-30-language-handoffs.json --expect-variant baseline --expect-variant previous --expect-variant revised --expect-variant final
           python3 scripts/score_handoffs.py evals/2026-12-01-equipment-handoff.json evals/results/2026-12-01-equipment-handoff.json --expect-variant baseline --expect-variant current
           python3 scripts/score_handoffs.py evals/2026-12-01-calendar-handoff.json evals/results/2026-12-01-calendar-handoff.json --expect-variant baseline --expect-variant current
+          python3 scripts/score_handoffs.py evals/2026-12-01-output-scope.json evals/results/2026-12-01-output-scope.json --expect-variant previous --expect-variant current
