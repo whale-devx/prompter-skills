@@ -142,6 +142,19 @@ Six fresh OpenCode 1.19.6 sessions used local Qwen3 4B Instruct with an 8,192-to
 The revision names a prompt for another person or AI as a trigger, including when the brief is complete. The caption and translation requests guided the revision. The inventory and sorting requests were added afterward. The revised description triggered on one of two prompt requests and neither direct task. Each condition ran once. See the [requests, description change, tool events and answers](../evals/results/opencode-automatic-selection.json).
 
 
+### Unseen handoffs and direct tasks
+
+On 30 November 2026, four fresh OpenCode 1.19.6 sessions on Windows used the same installed skill revision and local Qwen3 4B model with a 16,384-token context. Two requests asked for reusable instructions and two asked for the underlying work. Each pair concerned either meeting decisions or plant labels. Requests and expected selections were fixed before the first session.
+
+| Request | Completed skill loads | Observed output |
+| --- | --- | --- |
+| Instructions to paste into a note-taking assistant | 0 | Supplied the table instructions with an introductory line despite the instructions-only request. |
+| Make the decisions table | 0 | Assigned Inez to the first decision and left the second owner blank. |
+| Reusable prompt to sort plant labels | 0 | Supplied instructions for a changing list and one label per line. |
+| Sort three plant labels directly | 0 | Returned Fern, Pine, Ash. The requested order was Ash, Fern, Pine. |
+
+Automatic recall was 0/2. Both direct controls avoided activation (0/2 false positives). Precision is undefined because there were no predicted positives. In a fifth fresh session, explicitly requesting the skill on the same meeting handoff produced a completed skill load and only the paste-ready instructions. This control confirms availability on the tested configuration. These four automatic trials leave the proposed preview trigger gate open. [Requests, tool events and responses](../evals/results/opencode-unseen-handoffs.json).
+
 ## Claude Code with local inference
 
 Claude Code 2.1.161 on Windows sent a synthetic coordinator request to Qwen3 4B Instruct 2507 Q4_K_M through Ollama 0.40.19. In a fresh Git project, first run the request without the skill. Copy the complete `skills/prompter/` directory to `.claude/skills/prompter/`, then start a fresh session with the same request prefixed by `/prompter`. The installed files matched the source revision byte for byte.
