@@ -128,6 +128,8 @@ def report(raw, reviews):
         complete = [rows for rows in cases.values() if all(arm in rows for arm in ARMS)]
         summary = {
             "complete_pairs": len(complete),
+            "critical_reviewed_pairs": sum(all(rows[arm]["critical_failures"] is not None for arm in ARMS)
+                                         for rows in complete),
             "unpaired_cases": {c: list(rows) for c, rows in cases.items() if len(rows) == 1},
             "critical_review": {},
             "metrics": {},
@@ -137,6 +139,7 @@ def report(raw, reviews):
             summary["critical_review"][arm] = {
                 "observed_runs": len(observed),
                 "reviewed_runs": sum(v is not None for v in observed.values()),
+                "unreviewed_cases": sorted(c for c, v in observed.items() if v is None),
                 "failures_by_case": {c: v for c, v in observed.items() if v},
             }
         for field in COUNTS + RATIOS:
