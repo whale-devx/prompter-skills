@@ -1,33 +1,35 @@
 # Prompter
 
-**Understand deeper. Clarify smarter. Prompt better.**
+**English** · [ไทย](README.th.md) · [简体中文](README.zh-CN.md)
 
-Prompter is a research-informed, standalone Agent Skill for intent engineering and prompt optimization. It turns rough, ambiguous, or incomplete requests into validated, execution-ready prompts without silently inventing requirements or expanding scope.
+Prompter is a research-informed, standalone Agent Skill for intent engineering and prompt optimization. It turns rough requests into prompts that another agent can act on and verify. It checks the available context, asks about gaps that affect the outcome, and keeps the prompt within the scope you set.
 
-> **Status: development / pre-release.** The initial skill is a draft implementation of the research direction. Project-local installation and a small Codex behavior comparison have [dated results](evals/2026-11-30-codex.md). Cross-agent behavior and automatic activation remain open. Do not interpret the planned capabilities as benchmark results.
+> **In development · Pre-release.** See the [compatibility record](docs/COMPATIBILITY.md) and [Codex evaluation](evals/2026-11-30-codex.md) for the setups tested and the limits of the results. Behavior and automatic activation still need broader testing across agents.
+
+## Example request
+
+> Use Prompter to write a prompt for an agent to investigate why sign-in fails. Ask me only about missing information that would change the investigation.
+
+If the request is clear, Prompter returns a concise prompt. If a missing detail changes the outcome, Prompter asks a focused question before drafting the final prompt.
 
 ## Why Prompter?
 
-Most prompt optimizers improve wording. Prompter starts with the problem, checks the available evidence, closes material requirement gaps, and returns a prompt that another agent can execute and verify.
-
-| Stage | Responsibility |
-| --- | --- |
-| Understand | Interpret raw input, context, desired outcome and pain points. |
-| Discover | Find missing requirements, conflicts, assumptions and risks. |
-| Clarify | Ask only consequential questions; explain options and trade-offs. |
-| Synthesize | Define scope, requirements, constraints and acceptance criteria. |
-| Optimize | Produce one proportionate, execution-ready prompt. |
-| Validate | Check intent alignment, feasibility, permissions and traceability. |
-| Confirm | Present the result for review; gate consequential execution. |
+1. **Understand the request.** Identify the context, the problem and the desired outcome.
+2. **Find gaps.** Check for missing requirements, conflicts, assumptions and risks.
+3. **Clarify what matters.** Ask only questions that can change the result and explain the trade-offs where relevant.
+4. **Define the task.** Capture scope, requirements, constraints and acceptance criteria.
+5. **Draft one prompt.** Match its level of detail to the task.
+6. **Check the prompt.** Verify that it follows the user's intent, can be carried out with the available tools and permissions, and has a basis for each material instruction.
+7. **Hand it off for review.** Get explicit approval before any consequential execution.
 
 ## Design goals
 
-- Exactly one installable skill: `prompter`.
+- One installable skill named `prompter`.
 - No required external skills, runtime packages, API keys, or provider-specific tools.
-- Adaptive clarification, not a mandatory interview or fixed clarity score.
+- Clarification that adapts to the request and stops when enough is known.
 - Support messy and multilingual input, including Thai and English.
 - General-purpose workflows: software, research, writing, business and planning.
-- Portable Agent Skills format; host compatibility must be demonstrated by tests.
+- Portable Agent Skills format, with compatibility documented for the hosts tested.
 
 ## Preview usage (not yet release-verified)
 
@@ -39,13 +41,13 @@ npx skills@1.9.0 add whale-devx/prompter-skills --skill prompter -a codex -a cla
 
 For GitHub Copilot CLI, see the [project installation and rollback trial](docs/COMPATIBILITY.md#github-copilot-cli-project-discovery).
 
-To remove this skill from the project, run `npx skills@1.9.0 remove prompter -y` in the same directory.
+To remove the skill, run this command from the same project directory:
 
-For development, inspect [the skill](skills/prompter/SKILL.md) and follow the target host's documented local skill installation procedure. Do not install unreviewed instructions into a sensitive environment.
+```bash
+npx skills@1.9.0 remove prompter -y
+```
 
-Example request: "Use prompter to turn my rough idea into a prompt. Ask only questions that materially change the outcome."
-
-If the request is already clear, the skill returns a concise prompt. Otherwise, it surfaces key gaps and asks focused questions before generating the final prompt.
+Review [the skill instructions](skills/prompter/SKILL.md) before installing in a sensitive environment. For a manual install, follow your host's local setup guide.
 
 ## Development
 
@@ -53,7 +55,7 @@ If the request is already clear, the skill returns a concise prompt. Otherwise, 
 python3 scripts/validate.py
 ```
 
-The structural validator checks the repository's canonical skill metadata and eval fixture structure. It does **not** measure LLM quality or certify compatibility.
+The validator checks the skill metadata and evaluation fixture structure.
 
 - [Research synthesis](docs/RESEARCH.md)
 - [Product requirements](docs/REQUIREMENTS.md)
@@ -67,4 +69,4 @@ The structural validator checks the repository's canonical skill metadata and ev
 
 ## License
 
-[MIT](LICENSE). Third-party projects are research references, not bundled dependencies or copied skill implementations.
+[MIT](LICENSE). The package ships original skill instructions and cites third-party projects as research references.

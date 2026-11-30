@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "source_language": "en",
+  "translations": [
+    {
+      "source": "README.md",
+      "target": "README.th.md",
+      "language": "th",
+      "source_sha256": "a40df160852b4a553875a5c125771f560e8002c7cde85b6315c17c2c035e07b5",
+      "target_sha256": "8d8f5e7ccd09f1d5e5a05f67ee6415adbe68cfbbac33a0a1de107d136c2be9d5"
+    },
+    {
+      "source": "README.md",
+      "target": "README.zh-CN.md",
+      "language": "zh-CN",
+      "source_sha256": "a40df160852b4a553875a5c125771f560e8002c7cde85b6315c17c2c035e07b5",
+      "target_sha256": "bcf92f080e822d7ba0ab0dc384b9d86342dc284213987126710e62abfc42632a"
+    }
+  ]
+}
