@@ -26,6 +26,14 @@ class FixtureValidation(unittest.TestCase):
         self.assertEqual(run.returncode, 1, run.stdout)
         self.assertIn(message, run.stderr)
 
+    def test_missing_packaged_license(self):
+        (self.repo / "skills/prompter/LICENSE").unlink()
+        self.reject("Missing skills/prompter/LICENSE")
+
+    def test_changed_packaged_license(self):
+        (self.repo / "skills/prompter/LICENSE").write_bytes(b"MIT")
+        self.reject("Packaged LICENSE must match")
+
     def test_draft_coverage(self):
         self.cases = [case for case in self.cases if case["expected_status"] != "DRAFT"]
         self.reject("Missing core readiness/activation scenarios")

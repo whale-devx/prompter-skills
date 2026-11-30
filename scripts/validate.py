@@ -37,8 +37,15 @@ def main():
             check(len(text.splitlines()) <= 500, "Keep core instructions under 500 lines")
     for path in ["README.md", "LICENSE", "AGENTS.md", "ROADMAP.md",
                  "docs/RESEARCH.md", "docs/REQUIREMENTS.md", "evals/README.md",
-                 "skills/prompter/references/discovery.md"]:
+                 "skills/prompter/LICENSE", "skills/prompter/references/discovery.md"]:
         check((ROOT / path).is_file(), f"Missing {path}")
+
+    notice = ROOT / "LICENSE"
+    packaged_notice = ROOT / "skills/prompter/LICENSE"
+    if notice.is_file() and packaged_notice.is_file():
+        check(packaged_notice.read_bytes().replace(b"\r\n", b"\n") ==
+              notice.read_bytes().replace(b"\r\n", b"\n"),
+              "Packaged LICENSE must match the repository LICENSE")
 
     try:
         cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
