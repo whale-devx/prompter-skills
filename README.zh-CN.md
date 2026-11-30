@@ -42,6 +42,8 @@ npx skills@1.9.0 remove prompter -y
 
 在 OpenCode 项目中安装技能后，可在请求开头写上 `Load the installed prompter skill.`。这句话在[本地 Qwen3 测试](docs/COMPATIBILITY.md#unseen-handoffs-and-direct-tasks)中成功加载了 Prompter。
 
+也可以用中文开头：**请先加载已安装的 prompter 技能，再处理以下请求。** 转交前请核对生成的指令；测试中助手额外添加了三个示例占位项。[测试记录](docs/COMPATIBILITY.md#thai-and-simplified-chinese-handoffs)
+
 ## Prompter 如何工作
 
 1. **理解请求。** 明确背景、需要解决的问题和预期结果。

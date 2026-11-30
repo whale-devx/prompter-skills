@@ -157,6 +157,16 @@ Automatic recall was 0/2. Both direct controls avoided activation (0/2 false pos
 
 A follow-up reused the four requests with a shorter description naming reusable instructions and prompts to paste into another assistant. It loaded the skill for the plant-label prompt (1/2 handoffs) and neither direct control (0/2). The generated prompt added a first-letter sorting rule and instructed the volunteer's AI to skip unnamed labels despite also requiring every label to be preserved. The meeting handoff still missed automatic selection. We retained the shipped description; the added selection did not produce a faithful handoff. Each case ran once, and the earlier misses informed the candidate. [Candidate description, requests, events and replies](../evals/results/opencode-handoff-description-trial.json).
 
+### Thai and Simplified Chinese handoffs
+
+Four fresh OpenCode projects used the shipped skill on local Qwen3 4B, once per request. Each language had one request for reusable instructions and one request to perform the underlying task. The Thai pair concerned an equipment table. The Chinese pair concerned sorting events by date. Requests and expected selections were fixed before running the shipped skill. A completed tool call loading Prompter counted as selection.
+
+The shipped skill was selected on 0/2 handoffs and 0/2 direct controls. The Thai handoff repeated the request verbatim, while the Chinese handoff returned a copyable instruction. On the direct controls, the Thai equipment table preserved the blank quantity and the Chinese answer sorted the events correctly but included dates despite the names-only requirement. [Requests, tool events and replies](../evals/results/opencode-localized-handoffs.json).
+
+A candidate appended Thai and Chinese handoff phrases to the description and repeated the four requests in fresh projects. It also loaded on 0/2 handoffs and 0/2 controls. Both Chinese answers included a usable instruction in the handoff condition. Neither Thai handoff supplied table-making instructions directly to the recipient. We kept the shipped description. The candidate used phrases from these cases, and a single pass in each language cannot estimate population recall. [Candidate text and four responses](../evals/results/opencode-localized-description.json).
+
+Explicitly asking in the same language to load the installed Prompter skill produced a completed load in both fresh projects (2/2). The Thai answer added sorting by name. The Chinese answer added three placeholder activities to the requested instruction. Users can invoke the skill explicitly in either language on this setup and should review the resulting prompt before passing it on. [Exact prefixes, calls and replies](../evals/results/opencode-localized-explicit.json).
+
 ## Claude Code with local inference
 
 Claude Code 2.1.161 on Windows sent a synthetic coordinator request to Qwen3 4B Instruct 2507 Q4_K_M through Ollama 0.40.19. In a fresh Git project, first run the request without the skill. Copy the complete `skills/prompter/` directory to `.claude/skills/prompter/`, then start a fresh session with the same request prefixed by `/prompter`. The installed files matched the source revision byte for byte.
