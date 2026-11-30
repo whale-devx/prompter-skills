@@ -45,6 +45,23 @@ class PairedReports(unittest.TestCase):
                          review["critical_failures"])
         self.assertEqual(phase["critical_review"]["with-skill"]["reviewed_runs"], 1)
 
+    def test_critical_review_coverage_matches_arms_by_case(self):
+        self.rows.extend([dict(row, case="b") for row in self.rows])
+        reviews = [
+            dict(self.review, case="a", mode="baseline", critical_failures=[]),
+            dict(self.review, case="b", mode="with-skill", critical_failures=[]),
+            dict(self.review, case="a", mode="with-skill", questions=0),
+        ]
+        phase = report(self.raw, reviews)["phases"]["one"]
+        self.assertEqual(phase["critical_reviewed_pairs"], 0)
+        self.assertEqual(phase["critical_review"]["baseline"]["unreviewed_cases"], ["b"])
+        self.assertEqual(phase["critical_review"]["with-skill"]["unreviewed_cases"], ["a"])
+        reviews[2]["critical_failures"] = ["Observed a critical failure"]
+        phase = report(self.raw, reviews)["phases"]["one"]
+        self.assertEqual(phase["critical_reviewed_pairs"], 1)
+        self.assertEqual(phase["critical_review"]["with-skill"]["failures_by_case"],
+                         {"a": ["Observed a critical failure"]})
+
     def test_reject_invalid_reviews(self):
         for change in ({"questions": True}, {"case": "missing"}, {"gap_recall": [3, 2]},
                        {"critical_failures": "none"}, {"evidence": ""}, {"question": 0}, {"prompt_chars": 6}):
