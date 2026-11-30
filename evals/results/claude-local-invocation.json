@@ -1,0 +1,40 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "request": "Write a prompt for a coordinator to draft a two-line reminder that the form is due Monday. Draft only.",
+  "runs": [
+    {
+      "phase": "baseline",
+      "exit_code": 0,
+      "result": "Draft a two-line reminder for the coordinator:  \n\"The form is due Monday. Please ensure all submissions are completed and submitted by 5 PM.\"",
+      "requests": [
+        {
+          "path": "/v1/messages",
+          "skill_body_seen": false,
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      ]
+    },
+    {
+      "phase": "installed",
+      "exit_code": 0,
+      "result": "**CLARIFY:**  \nI understand the user wants a prompt for a coordinator to draft a two-line reminder that a form is due Monday. The request is clear in intent: a concise, two-line reminder about a deadline.  \n\n**Confirmed information:**  \n- The deliverable is a two-line reminder.  \n- The content must state that the form is due Monday.  \n- The recipient is a coordinator.  \n- The task is to draft only — no action beyond writing the reminder.  \n\n**Material gaps:**  \n- No specific context (e.g., form name, project, or audience) is provided.  \n- No date range or time zone is specified (though \"Monday\" implies a current week).  \n- No format (e.g., email, message, internal note) is defined.  \n- No audience (e.g., team, client) is named.  \n\n**Current assumptions:**  \n- The reminder is for internal communication.  \n- \"Monday\" refers to the upcoming Monday (today is 2026-11-30, so Monday is December 3, 2026).  \n- The coordinator has access to the form and knows the context.  \n\n**Useful questions:**  \n1. Should the reminder include the form name or project context?  \n2. Is this for an email, a team message, or another format?  \n3. Who is the intended audience (e.g., team members, stakeholders)?  \n\n**DRAFT:**  \n> Draft a two-line reminder for the team that the form is due Monday.  \n>  \n> Example: \"Reminder: The project form is due Monday, December 3, 2026. Please submit by 5 PM.\"  \n>  \n> *Note: This is a draft. Final content should include the form name and audience if known.*  \n\nThis draft preserves the two-line constraint, specifies the deadline, and includes a placeholder for context. It does not assume a specific audience or format, and clearly labels the need for context. It is ready for the coordinator to adapt with minimal input.",
+      "requests": [
+        {
+          "path": "/v1/messages",
+          "skill_body_seen": true,
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      ]
+    }
+  ],
+  "skill_revision": "f43ffa850ecd04464caccea650ab39643d843234",
+  "skill_manifest_sha256": "fa45cbd4a42d554cfe8030bfc686ccc5f759bbd7b306cb566b97bd8a2ea032fe",
+  "copied_files": 3,
+  "host": "Claude Code 2.1.161",
+  "runtime": "Ollama 0.40.19",
+  "platform": "Windows",
+  "context_tokens": 16384,
+  "max_output_tokens_requested": 512,
+  "skill_body_marker": "Transform the user's intent into one useful prompt for review or downstream use."
+}
