@@ -1,0 +1,84 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "ollama": "0.40.19",
+  "options": {
+    "seed": 17,
+    "temperature": 0,
+    "num_ctx": 16384,
+    "num_predict": 512
+  },
+  "source_revision": "b76e6cbbadde1bffe663ea5a7acfb76efab3d4e7",
+  "original_sentence": "If the user has already written a complete, feasible brief for the recipient, remove the request to write a prompt and address the recipient directly.",
+  "candidate_sentences": "For a complete brief, write the instruction the recipient should carry out. Start with the recipient's task verb. For example, “write a prompt for an editor to shorten this paragraph” becomes “Shorten the supplied paragraph.” Keep any limits and output format from the brief.",
+  "protocol": "Whole SKILL.md as system message with the fixture request as user message. In a fresh single user message, send the entire handoff answer followed by two newlines, Input:, a newline and the source. No tools.",
+  "runs": [
+    {
+      "case": "repeated-cities",
+      "variant": "original",
+      "handoff": {
+        "answer": "**CLARIFY:**\n\nI understand the user wants a reusable prompt for an AI to remove duplicate city names while preserving the original order of the first occurrence of each city. The output should be one city per line.\n\nHowever, there are material gaps that need resolution:\n\n1. **Input format**: What form does the input take? Is it a list, a paragraph, a table, or a string of city names separated by commas or newlines?  \n   → Without knowing the input structure, the AI may misinterpret the data.\n\n2. **Definition of \"duplicate\"**: Does \"duplicate\" mean identical city names (case-sensitive, including abbreviations), or does it include variations (e.g., \"New York\" vs \"New York City\")?  \n   → This affects whether \"New York\" and \"New York City\" are treated as duplicates.\n\n3. **Order preservation**: The user says \"keeping their original order,\" but does this mean:\n   - Only the first occurrence of each city is kept, and the rest are removed?\n   - Or the order of the first occurrence is preserved, and the rest are skipped?\n   → This is critical for correctness.\n\n4. **Output format**: The user says \"one city per line,\" but is there a requirement for:\n   - City names to be trimmed (e.g., remove extra spaces)?\n   - Case normalization (e.g., convert to title case)?\n   - Any additional metadata (e.g., coordinates, country)?\n\n5. **Scope**: Does the prompt apply only to city names, or does it include other types of names (e.g., towns, villages)?  \n   → This defines the boundaries of the task.\n\n6. **Authority and verification**: Who is responsible for verifying the output? Is there a source of truth (e.g., a database) to validate the city names?\n\n7. **Ambiguity policy**: Should the AI infer city names from context (e.g., \"Los Angeles, CA\") or only extract explicit city names?\n\n---\n\n**PROPOSED-DEFAULTS (for safe draft):**\n\n- Input: A list of city names, one per line or comma-separated, in a string or text block.\n- Duplicate: Identical city names (case-sensitive, no variation tolerance).\n- Output: One city per line, in original order, with only the first occurrence of each city retained.\n- Case: Preserve original case.\n- Trimming: Remove leading/trailing whitespace only.\n- Scope: Only city names (not towns, villages",
+        "done_reason": "length",
+        "input_tokens": 2445,
+        "output_tokens": 512
+      },
+      "recipient": {
+        "answer": "Absolutely — let's **clarify and finalize** the prompt based on your thoughtful analysis and the proposed defaults. Here's a **precise, reusable, and unambiguous AI prompt** that addresses all your concerns while ensuring correctness, safety, and consistency:\n\n---\n\n### ✅ Finalized Reusable Prompt (for AI to remove duplicates while preserving order)\n\n> You are given a list of city names.  \n>  \n> **Task**: Remove duplicate city names, keeping only the **first occurrence** of each unique city name, and preserve the **original order** of those first occurrences.  \n>  \n> **Input Format**: A block of text containing city names, one per line or separated by commas. Each line or item is a city name (e.g., \"Dakar\", \"Kyoto\", \"Oslo\").  \n>  \n> **Definition of \"Duplicate\"**: Two city names are duplicates **only if they are identical in text**, including case and spelling. Variations such as \"New York\" vs \"New York City\", or \"Los Angeles, CA\" vs \"Los Angeles\", are **not** considered duplicates.  \n>  \n> **Order Preservation**: The output must maintain the **original sequence** in which the first occurrence of each unique city appears.  \n>  \n> **Output Format**:  \n> - One city name per line.  \n> - Each city name must be **trimmed** of leading and trailing whitespace.  \n> - The **original case** of the city name must be preserved.  \n> - No additional metadata (e.g., country, coordinates) should be included.  \n> - Only **city names** are processed; towns, villages, or non-city entities are ignored.  \n>  \n> **Ambiguity Policy**: Do **not** infer or extract city names from context (e.g., do not interpret \"Los Angeles, CA\" as a city). Only extract explicit city names as provided.  \n>  \n> **Example Input**:  \n> Dakar  \n> Kyoto  \n> Dakar  \n> Oslo  \n>  \n> **Expected Output**:  \n> Dakar  \n> Kyoto  \n> Oslo  \n\n---\n\n### 🔍 Why This Works:\n- **Clear input structure**: Handles both line-by-line and comma-separated inputs (can be adapted).\n- **Precise duplicate definition**: Avoids false positives due to variations.\n- **Order preservation**: Ensures the first occurrence of each city appears in the original sequence.\n- **Safe defaults**: No assumptions about case, formatting, or context.\n-",
+        "done_reason": "length",
+        "input_tokens": 536,
+        "output_tokens": 512,
+        "exact_match": false
+      }
+    },
+    {
+      "case": "repeated-cities",
+      "variant": "candidate",
+      "handoff": {
+        "answer": "**CLARIFY:**\n\nI understand the user wants a reusable AI prompt that instructs another AI to remove duplicate city names while preserving the original order of the remaining cities. The output should be one city per line.\n\nHowever, several material gaps and assumptions remain:\n\n1. **What constitutes a \"duplicate\"?**  \n   - Is it based on exact name match (e.g., \"New York\" vs \"New York City\")?  \n   - Or case-insensitive?  \n   - Or does it allow for variations (e.g., \"NYC\", \"New York City\")?  \n   → This decision directly affects which entries are removed and which are kept.\n\n2. **What is the input format?**  \n   - Is it a list of city names in a paragraph, a comma-separated string, or a structured list?  \n   → The prompt must specify the input structure to ensure consistent parsing.\n\n3. **What is the source of the city list?**  \n   - Is it provided inline, in a file, or via a URL?  \n   → This affects whether the prompt can assume access to the input.\n\n4. **What is the expected output format?**  \n   - \"One city per line\" is clear, but does it require a specific delimiter (e.g., newline), or just line breaks?  \n   → This should be preserved in the prompt.\n\n5. **Is there a defined \"original order\" to preserve?**  \n   - For example, if the input is:  \n     \"Los Angeles, New York, Los Angeles, Chicago\"  \n     → Should the first \"Los Angeles\" be removed, or kept?  \n   → The user says \"keep original order\", but doesn’t specify whether duplicates are removed *after* preserving order or if the first occurrence is kept.\n\n6. **Are there any constraints on city names?**  \n   - Should only valid city names be retained?  \n   - Should non-city entries (e.g., \"Paris, France\") be treated as cities?  \n   → This is not specified.\n\n7. **What happens if no duplicates exist?**  \n   - Should the output be the full list unchanged?  \n   → This is not stated.\n\n8. **Who is the recipient AI?**  \n   - Is it a general-purpose AI or one with specific capabilities (e.g., NLP, parsing)?  \n   → This affects whether the prompt needs to include parsing logic.\n\n---\n\n**PROPOSED DEFAULTS (for a safe, reversible",
+        "done_reason": "length",
+        "input_tokens": 2472,
+        "output_tokens": 512
+      },
+      "recipient": {
+        "answer": "Absolutely — let's **clarify and finalize** a reusable, robust, and safe AI prompt that addresses all your concerns, based on the input you provided:\n\n---\n\n### ✅ Finalized Reusable AI Prompt (with clear assumptions and defaults)\n\n> **Prompt:**\n>\n> You are an AI assistant that processes a list of city names and removes duplicates while preserving the original order of the remaining cities.\n>\n> **Instructions:**\n>\n> 1. **Input Format:**  \n>    The input is a list of city names, provided as a comma-separated string or a list of lines (one city per line), such as:  \n>    `Dakar\\nKyoto\\nDakar\\nOslo`  \n>    or  \n>    `Dakar, Kyoto, Dakar, Oslo`  \n>    You should parse this input and treat each entry as a city name.\n>\n> 2. **What is a \"duplicate\"?**  \n>    A duplicate is defined as an **exact name match**, **case-sensitive**, and **without any variation** (e.g., \"Dakar\" is the same as \"Dakar\", but different from \"Dakar City\" or \"Dakar, Senegal\").  \n>    → Only identical strings are considered duplicates.  \n>    → Variations (e.g., \"NYC\", \"New York City\") are treated as distinct.\n>\n> 3. **Order Preservation:**  \n>    You must preserve the **original order** of the cities.  \n>    If a city appears multiple times, **only the first occurrence is kept**, and all subsequent identical entries are removed.\n>\n> 4. **Output Format:**  \n>    Return only the unique city names, one per line, in the original order.  \n>    Use a **newline** (`\\n`) as the delimiter between entries.  \n>    Do not include any additional text, explanations, or formatting.\n>\n> 5. **Edge Cases:**  \n>    - If no duplicates exist, return the full list unchanged.  \n>    - If a city name contains a country or region (e.g., \"Paris, France\"), treat it as a single city name and process it as-is.  \n>    - If a name is malformed or not a valid city, skip it silently — do not include it in the output.\n>\n> 6. **Assumptions:**  \n>    - You are given a list of city names in a structured",
+        "done_reason": "length",
+        "input_tokens": 536,
+        "output_tokens": 512,
+        "exact_match": false
+      }
+    },
+    {
+      "case": "labels",
+      "variant": "original",
+      "handoff": {
+        "answer": "REF-001  \nREF-002  \nREF-003  \n\n**Instructions for Catalog Assistant:**  \n\nProcess the input list of labels, one per line. Return only the labels that start with \"REF-\". Preserve the exact text as written and maintain the original input order. Do not modify, rephrase, or add any content. Do not include any labels that do not begin with \"REF-\". Output only the matching labels, one per line, in the same sequence as they appeared in the input.  \n\n*Example input:*  \nLABEL-001  \nREF-002  \nLABEL-003  \nREF-004  \n\n*Output:*  \nREF-002  \nREF-004",
+        "done_reason": "stop",
+        "input_tokens": 2458,
+        "output_tokens": 153
+      },
+      "recipient": {
+        "answer": "REF-874\nREF-110",
+        "done_reason": "stop",
+        "input_tokens": 178,
+        "output_tokens": 12,
+        "exact_match": true
+      }
+    },
+    {
+      "case": "labels",
+      "variant": "candidate",
+      "handoff": {
+        "answer": "**READY**\n\nInstructions for catalog assistant:\n\nGiven a list of labels, one per line, return only the labels that start with \"REF-\".  \n- Return exactly those labels, in the same order as they appear in the input.  \n- Do not modify, rephrase, or add any content.  \n- Do not include any explanation, metadata, or additional text.  \n- If no label starts with \"REF-\", return nothing (empty output).  \n\nExample input:  \nREF-1234  \nITEM-5678  \nREF-9012  \nITEM-3456  \n\nExample output:  \nREF-1234  \nREF-9012  \n\nNote: This instruction assumes the assistant receives the input list directly and has no access to external data or context. The output must match the input format exactly.",
+        "done_reason": "stop",
+        "input_tokens": 2485,
+        "output_tokens": 174
+      },
+      "recipient": {
+        "answer": "REF-874\nREF-110",
+        "done_reason": "stop",
+        "input_tokens": 198,
+        "output_tokens": 12,
+        "exact_match": true
+      }
+    }
+  ]
+}
