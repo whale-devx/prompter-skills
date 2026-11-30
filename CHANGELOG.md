@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Preserve specified no-match responses in extraction prompts and leave unspecified cases open for complete briefs.
 - Distinguish prompt-only replies to the requester from output restrictions on the recipient.
 
 - Added one portable Prompter skill with an optional discovery guide and synthetic evaluation fixtures.

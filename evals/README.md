@@ -236,3 +236,11 @@ The baseline and skill-text writers each produced **2/2 exact recipient matches*
 The [two archive briefs](2026-12-01-output-scope.json) were fixed before the sessions. Both ask the writer to return only a prompt. One asks the recipient for labels alone. The other requires the labels followed by the exact omission sentence supplied in the batch. Each brief was run with the previous and revised instructions. Separate recipients received the resulting prompt and batch. All eight sessions used Codex CLI 0.172.0 and gpt-6.2-sol on Windows, with no tools called.
 
 Both revisions yielded 2/2 exact recipient matches. The revised list-only prompt explicitly excluded commentary, while the revised explanation prompt retained the required sentence. All four writer responses introduced a no-match fallback that the requester did not specify and the fixtures did not exercise. These samples verify the two output forms on this batch. They do not establish an improvement in accuracy or resolve the [OpenCode activation misses](../docs/COMPATIBILITY.md#project-guidance-and-automatic-selection). [Writer prompts and recipient answers](results/2026-12-01-output-scope.json)
+
+## Unspecified and explicit no-match responses
+
+In the preceding output-scope trial all four writers supplied their own rule for an empty selection. The revised instruction carries over a requested no-match response verbatim and leaves an unspecified case open for a complete brief.
+
+Two [register briefs](2026-12-01-empty-policy.json) were committed before testing. Both asked for loan IDs in register order. Only the second specified the literal `NO-LOANS` for a register without loans. Neither revision added an explicit empty-result clause on the first brief, and both preserved the literal on the second. On fresh runs of the two original archive briefs, neither revised writer added a fallback; the requested omission sentence was retained in the second prompt.
+
+Each of the six writer sessions used an empty working directory, Codex CLI 0.172.0, gpt-6.2-sol and a common text-only wrapper. No tools ran during generation. The original archive cases informed the edit. Writer clauses were assessed against the brief, one response per condition, without a downstream recipient or independent reviewer. [Prompts and session measurements](results/2026-12-01-empty-policy.json)
