@@ -40,6 +40,8 @@ npx skills@1.9.0 remove prompter -y
 
 ตรวจทาน [คำสั่งของสกิล](skills/prompter/SKILL.md) ก่อนติดตั้งในสภาพแวดล้อมที่มีข้อมูลสำคัญ หากติดตั้งเอง ให้ทำตามคู่มือการติดตั้งในเครื่องของโฮสต์ที่ใช้
 
+เมื่อใช้ OpenCode ที่ติดตั้งสกิลในโปรเจกต์แล้ว ให้ขึ้นต้นคำขอด้วย `Load the installed prompter skill.` ข้อความนี้เรียก Prompter ได้ใน[การทดสอบกับ Qwen3 บนเครื่อง](docs/COMPATIBILITY.md#unseen-handoffs-and-direct-tasks)
+
 ## Prompter ทำงานอย่างไร
 
 1. **ทำความเข้าใจคำขอ** ระบุบริบท ปัญหา และผลลัพธ์ที่ต้องการ

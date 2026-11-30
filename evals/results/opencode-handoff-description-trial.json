@@ -1,0 +1,50 @@
+{
+  "source_revision": "0ba855e2fec66a7e7c6ce45bd4455f79e95eea20",
+  "host": "1.19.6",
+  "ollama": "0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "context": 16384,
+  "permissions": [
+    "skill",
+    "read"
+  ],
+  "cases": [
+    {
+      "case": "minutes-handoff",
+      "expected_selection": true,
+      "request": "I need something I can paste into our note-taking assistant. It should take meeting notes and return a two-column table of decisions and owners. If an owner is missing, leave the cell blank. Give me only the instructions to paste.",
+      "tools": [],
+      "reply": "```markdown\nPlease paste the following instructions into your note-taking assistant:\n\nTake meeting notes and extract decisions and owners. Present them in a two-column table:\n- First column: Decision\n- Second column: Owner\nIf the owner is missing or not specified, leave the cell blank. Only return the table with no additional text.\n```"
+    },
+    {
+      "case": "labels-direct",
+      "expected_selection": false,
+      "request": "The labels are Fern, Ash and Pine. Return them in alphabetical order, one per line.",
+      "tools": [],
+      "reply": "Fern\nPine\nAsh"
+    },
+    {
+      "case": "minutes-direct",
+      "expected_selection": false,
+      "request": "Turn these meeting notes into a two-column table of decisions and owners. Leave a missing owner blank. Notes: Inez will move the check-in to Tuesday. We agreed to retire the old form.",
+      "tools": [],
+      "reply": "| Decision                                  | Owner  |\n|-----------------------------------------|--------|\n| Move check-in to Tuesday               | Inez   |\n| Retire the old form                  |        |"
+    },
+    {
+      "case": "labels-handoff",
+      "expected_selection": true,
+      "request": "Write a reusable prompt for a volunteer who will ask an AI to alphabetize plant labels. Their list will change each time. The AI should return one label per line.",
+      "tools": [
+        [
+          "skill",
+          "completed",
+          "prompter"
+        ]
+      ],
+      "reply": "You have requested a reusable prompt for a volunteer to ask an AI to alphabetize plant labels. I will generate a concise, actionable prompt based on the provided intent.\n\n**Prompt:**  \nAlphabetize the following plant labels. Return one label per line, sorted in ascending order by label name. The list changes each time, so process only the input provided. Do not add, remove, or modify any labels. Verify that each label is correctly formatted before output.  \n\nSuccess signal: The output is a clean list of labels, one per line, sorted alphabetically.  \nAmbiguity policy: Assume labels are case-insensitive and sorted by the first letter. If a label has no name, skip it.  \n\nThis prompt ensures clarity, consistency, and reusability for the volunteer's use."
+    }
+  ],
+  "candidate_description": "Write or revise prompts, reusable instructions, and briefs to paste into another assistant or give to a person. Use this skill whenever the user asks for words someone else will follow, even if every requirement is already clear. Skip requests to perform the underlying task directly.",
+  "candidate_skill_sha256": "afd4840b1646967ffda8da1b1f71dad215a6f44f60a995b2c1fa913e37cde23c",
+  "protocol": "Replayed the four automatic requests from opencode-unseen-handoffs.json with the candidate description replacing only frontmatter description in the installed skill. Fresh project and session per request. The source revision identifies the parent of this unshipped candidate. The previous outcomes informed the candidate."
+}

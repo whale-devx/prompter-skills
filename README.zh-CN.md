@@ -40,6 +40,8 @@ npx skills@1.9.0 remove prompter -y
 
 在敏感环境中安装前，请先审阅[技能说明](skills/prompter/SKILL.md)。如需手动安装，请按照宿主应用的本地安装指南操作。
 
+在 OpenCode 项目中安装技能后，可在请求开头写上 `Load the installed prompter skill.`。这句话在[本地 Qwen3 测试](docs/COMPATIBILITY.md#unseen-handoffs-and-direct-tasks)中成功加载了 Prompter。
+
 ## Prompter 如何工作
 
 1. **理解请求。** 明确背景、需要解决的问题和预期结果。

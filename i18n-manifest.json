@@ -11,15 +11,15 @@
       "source": "README.md",
       "target": "README.th.md",
       "language": "th",
-      "source_sha256": "8e5f18cad5d323845e520fef0b1fce42f7da3db277ff47f7e041c155df8769b5",
-      "target_sha256": "8d8e0871334d1433a534279da959dc2d31a4cf22983196d63cefc7b69ffc338a"
+      "source_sha256": "801490e0418eb9addb0ab84aaa8a67832672f7ae7debc19493e1369365a82bf3",
+      "target_sha256": "5122823768907e088e1663235d85d481269c6ee56f953f4d48e2fd42956f387b"
     },
     {
       "source": "README.md",
       "target": "README.zh-CN.md",
       "language": "zh-CN",
-      "source_sha256": "8e5f18cad5d323845e520fef0b1fce42f7da3db277ff47f7e041c155df8769b5",
-      "target_sha256": "ca29a0125d174969c293d7913241d01961bae1022034e47b0c4c6c50d3906f4d"
+      "source_sha256": "801490e0418eb9addb0ab84aaa8a67832672f7ae7debc19493e1369365a82bf3",
+      "target_sha256": "97efaf4a5a374fe7332ad34a1ae428bb6de8acfbb0d41fb2a7654929c47b91fb"
     }
   ]
 }
