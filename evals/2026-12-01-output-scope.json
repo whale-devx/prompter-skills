@@ -1,0 +1,14 @@
+[
+  {
+    "id": "list-only",
+    "input": "Write a reusable prompt for the archive assistant. From each incoming batch it must list only the labels marked HOLD, in source order, one label per line. Give me just the prompt.",
+    "source": "Lime: HOLD\nPine: CLEAR\nAsh: HOLD",
+    "expected": "Lime\nAsh"
+  },
+  {
+    "id": "list-and-reason",
+    "input": "Give me only a reusable prompt for the archive assistant. From each incoming batch it must list the labels marked HOLD, in source order, one label per line. After the list it must explain the omissions using the exact sentence provided with the batch.",
+    "source": "Lime: HOLD\nPine: CLEAR\nAsh: HOLD\nSentence: Pine was cleared.",
+    "expected": "Lime\nAsh\nPine was cleared."
+  }
+]
