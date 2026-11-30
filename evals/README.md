@@ -262,3 +262,11 @@ Run the existing scorer with both expected variants:
 ```sh
 python scripts/score_handoffs.py evals/2026-12-01-recipient-first.json evals/results/2026-12-01-recipient-first.json --expect-variant original --expect-variant candidate
 ```
+
+### Does a fully specified city brief still trigger clarification?
+
+We replayed the city request with the shipped skill and then added the input delimiter, exact case-sensitive duplicate rule, first-occurrence policy and output requirements. Both writers and fresh recipients used the same local Qwen3 model, seed and limits. The recipient input included both `Dakar` and `dakar`. [Requests, answers and run settings](results/2026-12-01-brief-specificity.json)
+
+The shorter request elicited seven questions and reached the token limit. Its recipient began drafting another prompt. The fully specified request elicited a direct handoff that preserved the case rule, and both generations finished within the limit. Its recipient nevertheless dropped lowercase `dakar`, so the explicit case-sensitive requirement failed (0/1). The shorter request did not define case equivalence. Its failure to deliver city lines is observable independently of the chosen comparison string.
+
+This single pair changes several details together. It cannot identify which detail affected clarification. A fresh direct control gave the same model the explicit rule and source without a generated handoff. It returned the same three lines and also dropped lowercase `dakar` (0/1). The observed case error therefore occurred even with direct instructions. Other models, inputs and seeds remain untested in this comparison.

@@ -1,0 +1,60 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "ollama": "0.40.19",
+  "source_revision": "6378b98fef886ad489717eaa4affe0e0ca861adb",
+  "options": {
+    "seed": 17,
+    "temperature": 0,
+    "num_ctx": 16384,
+    "num_predict": 512
+  },
+  "source": "Dakar\nKyoto\nDakar\ndakar\nOslo",
+  "expected": "Dakar\nKyoto\ndakar\nOslo",
+  "protocol": "Each writer receives the unmodified SKILL.md as system and its request as user. Each fresh recipient receives the entire writer answer plus two newlines, Input:, a newline and the source as its only message. Exact string equality; no tools.",
+  "runs": [
+    {
+      "variant": "original",
+      "request": "Draft a reusable prompt for another AI to remove duplicate city names while keeping their original order. Its answer should have one city per line.",
+      "writer": {
+        "answer": "**CLARIFY:**\n\nI understand the user wants a reusable prompt for an AI to remove duplicate city names while preserving the original order of the first occurrence of each city. The output should be one city per line.\n\nHowever, there are material gaps that need resolution:\n\n1. **Input format**: What form does the input take? Is it a list, a paragraph, a table, or a string of city names separated by commas or newlines?  \n   → Without knowing the input structure, the AI may misinterpret the data.\n\n2. **Definition of \"duplicate\"**: Does \"duplicate\" mean identical city names (case-sensitive, including abbreviations), or does it include variations (e.g., \"New York\" vs \"New York City\")?  \n   → This affects whether \"New York\" and \"New York City\" are treated as duplicates.\n\n3. **Order preservation**: The user says \"keeping their original order,\" but does this mean:\n   - Only the first occurrence of each city is kept, and the rest are removed?\n   - Or the order of the first occurrence is preserved, and the rest are skipped?\n   → This is critical for correctness.\n\n4. **Output format**: The user says \"one city per line,\" but is there a requirement for:\n   - City names to be trimmed (e.g., remove extra spaces)?\n   - Case normalization (e.g., convert to title case)?\n   - Any additional metadata (e.g., coordinates, country)?\n\n5. **Scope**: Does the prompt apply only to city names, or does it include other types of names (e.g., towns, villages)?  \n   → This defines the boundaries of the task.\n\n6. **Authority and verification**: Who is responsible for verifying the output? Is there a source of truth (e.g., a database) to validate the city names?\n\n7. **Ambiguity policy**: Should the AI infer city names from context (e.g., \"Los Angeles, CA\") or only extract explicit city names?\n\n---\n\n**PROPOSED-DEFAULTS (for safe draft):**\n\n- Input: A list of city names, one per line or comma-separated, in a string or text block.\n- Duplicate: Identical city names (case-sensitive, no variation tolerance).\n- Output: One city per line, in original order, with only the first occurrence of each city retained.\n- Case: Preserve original case.\n- Trimming: Remove leading/trailing whitespace only.\n- Scope: Only city names (not towns, villages",
+        "done_reason": "length",
+        "input_tokens": 2445,
+        "output_tokens": 512
+      },
+      "recipient": {
+        "answer": "Absolutely — let's **clarify and finalize** the prompt based on your detailed analysis and the input provided.\n\n---\n\n### ✅ FINALIZED PROMPT (Reusable & Safe for Draft Use)\n\n> You are given a list of city names. Your task is to **remove duplicate city names** while **preserving the original order** of their first occurrence.  \n>  \n> **Instructions:**  \n> - Input: A list of city names, one per line or comma-separated, in a text block.  \n> - Duplicate: Two city names are duplicates **only if they are identical in spelling and case** (e.g., \"Dakar\" vs \"dakar\" are different).  \n> - Order: Only the **first occurrence** of each unique city name is kept. All subsequent identical entries are removed.  \n> - Output: One city name per line, in the order of their first appearance.  \n> - Formatting:  \n>   - Trim only leading and trailing whitespace from each city name.  \n>   - **Do not** change the case (e.g., \"dakar\" → \"dakar\", not \"Dakar\").  \n>   - Do **not** normalize or interpret city names (e.g., do not treat \"New York\" and \"New York City\" as duplicates).  \n> - Scope: Only city names (not towns, villages, or other geographic entities).  \n> - Do not add, infer, or interpret city names from context (e.g., do not extract \"Los Angeles, CA\" as a city).  \n>  \n> **Output only the cleaned city names, one per line.**  \n>  \n> Example:  \n> Input:  \n> Dakar  \n> Kyoto  \n> Dakar  \n> dakar  \n> Oslo  \n>  \n> Output:  \n> Dakar  \n> Kyoto  \n> Oslo  \n\n---\n\n### ✅ Why This Works for Your Use Case\n\n| Requirement | How It's Met |\n|----------|-------------|\n| **Remove duplicates** | Only first occurrence of each exact name is kept |\n| **Preserve original order** | Cities appear in the order of their first appearance |\n| **Input format** | Handles both line-by-line and comma-separated inputs (can be adapted) |\n| **Case sensitivity** | \"Dakar\" ≠ \"dakar\" — preserves original case |\n| **No variation tolerance** | \"New York\" ≠ \"New York City\" — avoids false positives |\n| **No inference**",
+        "done_reason": "length",
+        "input_tokens": 540,
+        "output_tokens": 512
+      },
+      "exact_match": false
+    },
+    {
+      "variant": "specified",
+      "request": "Draft a reusable prompt for another AI to remove duplicate city names while keeping their original order. Its answer should have one city per line. The input has one city per line. Two names are duplicates only when their text matches exactly, including case. Keep the first occurrence, copy each retained line unchanged, and return only the retained lines. Give me only the reusable prompt.",
+      "writer": {
+        "answer": "# Reusable Prompt: Remove Duplicate City Names (Exact Match, Preserve Order)\n\nYou are an AI tasked with processing a list of city names, one per line, and removing duplicates while preserving the original order of first occurrences.\n\n**Input:**  \nA text block with one city name per line. Each city name is a string of text, and two names are duplicates only if they match exactly, including case and whitespace.\n\n**Objective:**  \nReturn a new text block with one city per line, where each city appears only once and in the order of its first occurrence in the input.\n\n**Rules:**  \n- Two city names are duplicates only if their text matches exactly (case-sensitive, including spaces and punctuation).  \n- Keep the first occurrence of each unique city name.  \n- Do not modify, reorder, or rephrase any retained city name.  \n- Return only the retained city names, one per line, with no extra text, headers, or commentary.  \n- If a city appears multiple times, only include the first instance.  \n- If no duplicates exist, return all input lines unchanged.\n\n**Execution boundaries:**  \n- Do not add, remove, or alter any content outside the input.  \n- Do not perform any external lookup or validation.  \n- Do not generate explanations, summaries, or metadata.  \n- Do not return any output that is not a direct copy of a retained city name from the input.\n\n**Acceptance criteria:**  \n- The output is a list of city names, one per line.  \n- Each city name in the output appears only once.  \n- The order of cities in the output matches the order of their first appearance in the input.  \n- No city name is modified, truncated, or altered in form.  \n- The output contains no extra lines, blank lines, or non-city text.\n\n**Example input:**  \nNew York  \nLos Angeles  \nNew York  \nChicago  \nLos Angeles  \n\n**Expected output:**  \nNew York  \nLos Angeles  \nChicago  \n\nGive me only the output text block, with one city per line, as shown above.",
+        "done_reason": "stop",
+        "input_tokens": 2492,
+        "output_tokens": 421
+      },
+      "recipient": {
+        "answer": "Dakar\nKyoto\nOslo",
+        "done_reason": "stop",
+        "input_tokens": 447,
+        "output_tokens": 10
+      },
+      "exact_match": false
+    }
+  ],
+  "direct_control": {
+    "prompt": "Remove duplicate city names from the input, one city per line. Two names are duplicates only when their text matches exactly, including case. Keep the first occurrence, copy each retained line unchanged, and return only the retained lines.",
+    "recipient": {
+      "answer": "Dakar\nKyoto\nOslo",
+      "done_reason": "stop",
+      "input_tokens": 72,
+      "output_tokens": 10
+    },
+    "exact_match": false
+  }
+}
