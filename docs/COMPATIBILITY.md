@@ -7,8 +7,8 @@ These observations apply to Windows project-local copy installs. The package shi
 | Skills CLI 1.9.0 project installation | PASS · `.agents/skills/prompter/` | PASS · `.claude/skills/prompter/` |
 | Project removal | PASS · directory and lock entry cleared | PASS · directory and lock entry cleared |
 | Host discovery | PASS · enabled repo entry in `skills/list` | PASS · project-only inventory lists the installed command |
-| Native selection and automatic activation | Follow-up read the installed file after explicit selection and in 2/2 expected automatic cases. No reads in 2/2 negative controls. [Native evidence](../evals/2026-11-30-corrections.md) | NOT RUN · host logged out |
-| Behavior with the instruction text supplied directly | 7 paired comparisons on `gpt-6.2-sol`, including one rerun after a revision, plus 6 pairs on `gpt-6.2-astra` | NOT RUN · host logged out |
+| Native selection and automatic activation | Follow-up read the installed file after explicit selection and in 2/2 expected automatic cases. No reads in 2/2 negative controls. [Native evidence](../evals/2026-11-30-corrections.md) | Explicit project command reached local Qwen3; automatic selection on Claude Code remains untested. [Trial](#claude-code-with-local-inference) |
+| Behavior with the instruction text supplied directly | 7 paired comparisons on `gpt-6.2-sol`, including one rerun after a revision, plus 6 pairs on `gpt-6.2-astra` | Direct-text comparison not run on Claude Code. The native command trial below used a named skill. |
 
 See the [model trial](../evals/2026-11-30-codex.md) for inputs, outcomes, configuration and limitations.
 
@@ -78,7 +78,7 @@ With the project trusted and Prompter installed only under its `.agents/skills/`
 hermes chat --oneshot -Q --provider openai --model gpt-6.2-sol --skills prompter -q "Write a prompt for a coordinator to draft a two-line notice about a museum closing on Monday. Drafting only. Use no tools."
 ```
 
-The first answer addressed the coordinator, required two lines, preserved Monday and limited the task to drafting. In a separate session the author asked which of two conflicting exact word counts could be waived. A synthetic profile skill supplied a check phrase absent from the user request. The recipient returned it verbatim, confirming that this launch path transmits preloaded instructions. The Hermes session records identified the Codex app-server runtime and zero tool calls in all three sessions. The [requests and answers](../evals/results/hermes-codex-app-server.json) record one draw per condition. Hermes supplied the host interface and Codex ran the model loop. Claude Code invocation, a second inference runtime and independent human review remain open.
+The first answer addressed the coordinator, required two lines, preserved Monday and limited the task to drafting. In a separate session the author asked which of two conflicting exact word counts could be waived. A synthetic profile skill supplied a check phrase absent from the user request. The recipient returned it verbatim, confirming that this launch path transmits preloaded instructions. The Hermes session records identified the Codex app-server runtime and zero tool calls in all three sessions. The [requests and answers](../evals/results/hermes-codex-app-server.json) record one draw per condition. Hermes supplied the host interface and Codex ran the model loop. The Claude Code trial below covers explicit invocation on a separate inference runtime. Independent human review remains open.
 
 ### Resuming a preloaded Hermes session
 
@@ -140,3 +140,17 @@ Six fresh OpenCode 1.19.6 sessions used local Qwen3 4B Instruct with an 8,192-to
 | Alphabetize three words | Untested | Returned the sorted words directly |
 
 The revision names a prompt for another person or AI as a trigger, including when the brief is complete. The caption and translation requests guided the revision. The inventory and sorting requests were added afterward. The revised description triggered on one of two prompt requests and neither direct task. Each condition ran once. See the [requests, description change, tool events and answers](../evals/results/opencode-automatic-selection.json).
+
+
+## Claude Code with local inference
+
+Claude Code 2.1.161 on Windows sent a synthetic coordinator request to Qwen3 4B Instruct 2507 Q4_K_M through Ollama 0.40.19. In a fresh Git project, first run the request without the skill. Copy the complete `skills/prompter/` directory to `.claude/skills/prompter/`, then start a fresh session with the same request prefixed by `/prompter`. The installed files matched the source revision byte for byte.
+
+Both sessions used project settings only, isolated user configuration, no tools or MCP servers, and session persistence disabled. The local server used a 16,384-token context. A loopback observer checked the messages sent to the model for an exact sentence from the skill body that was absent from the user request. The observer retained the marker result, request path and model name. The [Ollama integration guide](https://docs.ollama.com/integrations/claude-code) explains how to connect Claude Code to a local server.
+
+| Condition (one fresh session each) | Skill sentence in model request | Observed answer |
+| --- | --- | --- |
+| Before installation | Absent | Added a 5 PM deadline. |
+| After installation, explicit command | Present | Acknowledged Monday and the two-line constraint, then asked three questions and added a date, audience and 5 PM deadline. |
+
+Both processes exited successfully. The explicit invocation reached the model. Both answers failed to preserve the brief without additions. This pair covers a named command with a local model. Automatic activation in Claude Code, Anthropic-hosted inference and independent reader assessment require separate trials. The [trial record](../evals/results/claude-local-invocation.json) contains the synthetic request, full replies, source revision and model digest.

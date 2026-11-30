@@ -17,7 +17,7 @@ Status: proposed development sequence. Checked items must be backed by actual re
 
 ## P2 — Evaluation and portability
 
-- [ ] Verify installation, discovery and explicit invocation on Codex and Claude Code.
+- [x] Verify installation, discovery and explicit invocation on Codex and Claude Code. See the [host matrix and local-inference trial](docs/COMPATIBILITY.md).
 - [x] Measure automatic activation independently from behavior, including non-trigger controls.
 - [x] Run paired baseline / with-skill cases across at least two host/model configurations when available.
 - [x] Capture question counts, gap recall, traceability, acceptance quality, prompt length, token/time overhead and unauthorized-action failures.
@@ -40,6 +40,6 @@ Status: proposed development sequence. Checked items must be backed by actual re
 
 ## Next action
 
-The [foundation PR](https://github.com/whale-devx/prompter-skills/pull/1) is merged. The [requirements review](docs/RESEARCH.md#applying-the-completed-november-research) covers R01–R14. All 22 positive fixtures now have a recorded pair across the tested revisions. See the [behavior trials](evals/README.md) for observed failures and reruns. The [Hermes profile trial](docs/COMPATIBILITY.md#explicit-profile-preload-with-the-codex-app-server) verified explicit preload on a second host interface using the same Codex runtime. Verify Claude Code invocation and obtain independent feedback before preview.
+The [foundation PR](https://github.com/whale-devx/prompter-skills/pull/1) is merged. The [requirements review](docs/RESEARCH.md#applying-the-completed-november-research) covers R01–R14. All 22 positive fixtures now have a recorded pair across the tested revisions. See the [behavior trials](evals/README.md) for observed failures and reruns. The [Hermes profile trial](docs/COMPATIBILITY.md#explicit-profile-preload-with-the-codex-app-server) verified explicit preload on a second host interface using the same Codex runtime. Claude Code explicitly loaded the project skill using local Qwen3 inference. Both answers in that paired trial added an unsupported deadline. Obtain independent feedback before preview.
 
 See the [installation, reference validation and behavior record](evals/2026-11-30-codex.md). The [native selection and second-model test](evals/2026-11-30-host-selection.md) adds project discovery on Claude Code and attempted automatic activation on Codex. The [follow-up](evals/2026-11-30-corrections.md) confirms automatic reads and tests two consecutive corrections. A [two-pair manual audit](evals/2026-11-30-attachment-assessment.md) records the metric denominators. The [local Ollama trial](docs/COMPATIBILITY.md#local-ollama-text-handoffs) tested two text handoffs on a separate inference runtime. Larger independent evaluations and release approval remain open.
