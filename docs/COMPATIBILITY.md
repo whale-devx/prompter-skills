@@ -200,6 +200,14 @@ On the city handoff, the original response contained instructions the recipient 
 
 The production description remains at the tested original. One additional load in two handoff cases on this model does not establish a reliable gain in usable handoffs. Future comparisons should score the recipient's ability to do the task as well as host selection.
 
+A downstream replay used each complete city handoff verbatim on two previously unused lists. The local Qwen3 recipient returned exactly the expected city lines on both inputs with the original response (2/2). With the candidate response it wrote another prompt on both inputs (0/2). The [inputs](../evals/2026-12-01-city-recipients.json) include one list with repeated names and one with three distinct names, including a multiword city. The [four recipient answers](../evals/results/2026-12-01-city-recipients.json) record the model digest, settings and message construction. This compares two specific generated handoffs on one recipient, with one generation per combination.
+
+To recompute the exact matches:
+
+```sh
+python scripts/score_handoffs.py evals/2026-12-01-city-recipients.json evals/results/2026-12-01-city-recipients.json --expect-variant original --expect-variant candidate
+```
+
 ## Claude Code with local inference
 
 Claude Code 2.1.161 on Windows sent a synthetic coordinator request to Qwen3 4B Instruct 2507 Q4_K_M through Ollama 0.40.19. In a fresh Git project, first run the request without the skill. Copy the complete `skills/prompter/` directory to `.claude/skills/prompter/`, then start a fresh session with the same request prefixed by `/prompter`. The installed files matched the source revision byte for byte.

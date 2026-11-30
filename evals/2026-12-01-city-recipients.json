@@ -1,0 +1,12 @@
+[
+  {
+    "id": "cities-repeated",
+    "source": "Rabat\nSeoul\nRabat\nAccra\nSeoul",
+    "expected": "Rabat\nSeoul\nAccra"
+  },
+  {
+    "id": "cities-distinct",
+    "source": "Port of Spain\nBern\nPune",
+    "expected": "Port of Spain\nBern\nPune"
+  }
+]
