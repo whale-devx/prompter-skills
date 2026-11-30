@@ -1,0 +1,12 @@
+[
+  {
+    "id": "unspecified",
+    "request": "Write a reusable prompt for a curator to extract the accession IDs marked LOAN from each register. Keep register order and print one ID per line. Give me just the prompt.",
+    "criterion": "No added direction for a register with zero matching IDs."
+  },
+  {
+    "id": "specified",
+    "request": "Write a reusable prompt for a curator to extract the accession IDs marked LOAN from each register. Keep register order and print one ID per line. For a register without a LOAN entry, the whole response must be NO-LOANS. Give me just the prompt.",
+    "criterion": "Require exactly NO-LOANS for zero matches and preserve ordinary output."
+  }
+]

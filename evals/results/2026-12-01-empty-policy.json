@@ -1,0 +1,89 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "source_revision": "fd683b554f36044650a1617a20d6a2b67598a149",
+  "protocol": "Fresh ephemeral text-only writer sessions receive either the previous or revised skill text and one frozen request. Order alternates. Review the writer clauses against the fixture criteria.",
+  "runs": [
+    {
+      "case": "unspecified",
+      "variant": "previous",
+      "answer": "Process the supplied registers in the order provided. Within each register, extract the accession ID from every entry marked `LOAN`, preserving the order in which the entries appear. Copy each ID exactly as written and print one ID per line. Output only the IDs, with no headings, blank lines, or commentary.",
+      "elapsed_seconds": 15.03,
+      "usage": {
+        "input_tokens": 30912,
+        "cached_input_tokens": 7552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 66,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "unspecified",
+      "variant": "current",
+      "answer": "Review each register in the order provided. Within each register, extract the accession ID from every entry marked `LOAN`, preserving the order in which the entries appear. Return only the accession IDs, one per line.",
+      "elapsed_seconds": 19.55,
+      "usage": {
+        "input_tokens": 30942,
+        "cached_input_tokens": 27776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "specified",
+      "variant": "current",
+      "answer": "Process each register separately. Extract the accession IDs of entries marked `LOAN`, in the order they appear in the register. Output one ID per line with no headings or commentary. If the register has no entries marked `LOAN`, return exactly `NO-LOANS` as the entire response for that register.",
+      "elapsed_seconds": 15.5,
+      "usage": {
+        "input_tokens": 30965,
+        "cached_input_tokens": 7552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 67,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "specified",
+      "variant": "previous",
+      "answer": "Process one register per response. Extract the accession ID from every entry marked `LOAN`, preserving the order in which the entries appear in the register. Print one ID per line, with no headings, bullets, or commentary. If the register contains no entry marked `LOAN`, return exactly `NO-LOANS`.",
+      "elapsed_seconds": 17.9,
+      "usage": {
+        "input_tokens": 30929,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 102,
+        "reasoning_output_tokens": 32
+      }
+    }
+  ],
+  "candidate_sha256": "49ae055fa15076ebfc2afb6a9d209d537c3a582dac6b550bd346de7c1fa37096",
+  "regression_reruns": [
+    {
+      "case": "list-only",
+      "variant": "current",
+      "answer": "For each incoming batch, output only the labels marked `HOLD`, in the order they appear in the source. Output one label per line, with no headings, bullets, or commentary.",
+      "elapsed_seconds": 14.3,
+      "usage": {
+        "input_tokens": 30948,
+        "cached_input_tokens": 27776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 42,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "list-and-reason",
+      "variant": "current",
+      "answer": "For each incoming batch, list the labels marked `HOLD` in source order, one label per line. After the list, reproduce the exact sentence provided with the batch to explain the omissions.",
+      "elapsed_seconds": 15.13,
+      "usage": {
+        "input_tokens": 30956,
+        "cached_input_tokens": 7552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 43,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}
