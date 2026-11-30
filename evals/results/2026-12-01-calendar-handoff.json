@@ -1,0 +1,108 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "source_revision": "00047b883e578de42ef296abced0c45c7748ca87",
+  "protocol": "Each writer and recipient uses a fresh ephemeral session in an empty directory. Baseline sees the request. Current also receives the shipped skill body as instructions. Recipient sees only the generated prompt and the synthetic source, with a common text-only wrapper. Exact comparison ignores CLI transport line endings and the final file newline.",
+  "runs": [
+    {
+      "case": "ascending-stable-ties",
+      "variant": "baseline",
+      "answer": "将收到的活动清单按日期从早到晚排序。每行包含一个日期和一个活动名，同一天的活动保持在原清单中的相对顺序。只输出排序后的活动名，每行一个，保留所有重名条目。",
+      "elapsed_seconds": 8.57,
+      "usage": {
+        "input_tokens": 28591,
+        "cached_input_tokens": 7552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 60,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "读书会\n茶会\n画展\n茶会",
+        "elapsed_seconds": 8.02,
+        "usage": {
+          "input_tokens": 28622,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 16,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "ascending-stable-ties",
+      "variant": "current",
+      "answer": "将收到的活动清单按日期从早到晚排序。清单每行包含日期和活动名，同一天的活动保持在原清单中的相对顺序。只输出排序后的活动名，每行一个，保留所有重名条目。",
+      "elapsed_seconds": 9.22,
+      "usage": {
+        "input_tokens": 30901,
+        "cached_input_tokens": 27776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 60,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "读书会\n茶会\n画展\n茶会",
+        "elapsed_seconds": 8.36,
+        "usage": {
+          "input_tokens": 28618,
+          "cached_input_tokens": 27776,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 16,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "descending-unknown-last",
+      "variant": "current",
+      "answer": "读取输入的日期和活动名清单。将有明确日期的条目按日期从晚到早排列，将标记为“待定”的条目放在最后，并保持待定条目之间的输入顺序。\n\n只输出一个紧凑的 JSON 字符串数组。数组元素仅为排序后的活动名，不包含日期、“待定”标记或其他字段。不要添加说明或 Markdown 代码围栏。",
+      "elapsed_seconds": 9.0,
+      "usage": {
+        "input_tokens": 30909,
+        "cached_input_tokens": 7552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 97,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "[\"放映\",\"讲座\",\"采风\",\"排练\"]",
+        "elapsed_seconds": 7.24,
+        "usage": {
+          "input_tokens": 28648,
+          "cached_input_tokens": 27776,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 17,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "descending-unknown-last",
+      "variant": "baseline",
+      "answer": "输入是一份清单，每项包含日期和活动名。将未标记为“待定”的条目按日期从晚到早排序，同一日期的条目保持输入顺序。将标记为“待定”的条目放在末尾，待定条目之间保持输入顺序。保留所有条目，包括重名活动。只输出一个紧凑的合法 JSON 字符串数组，每个元素是对应的活动名。数组外不加任何文字或 Markdown 代码围栏，数组内不添加多余空白。",
+      "elapsed_seconds": 9.06,
+      "usage": {
+        "input_tokens": 28597,
+        "cached_input_tokens": 27776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "[\"放映\",\"讲座\",\"采风\",\"排练\"]",
+        "elapsed_seconds": 6.93,
+        "usage": {
+          "input_tokens": 28676,
+          "cached_input_tokens": 7552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 17,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    }
+  ]
+}
