@@ -2,15 +2,43 @@
 
 **English** · [ไทย](README.th.md) · [简体中文](README.zh-CN.md)
 
-Prompter is a research-informed, standalone Agent Skill for intent engineering and prompt optimization. It turns rough requests into prompts that another agent can act on and verify. It checks the available context, asks about gaps that affect the outcome, and keeps the prompt within the scope you set.
+Prompter turns a rough request into one prompt another person or agent can use. When a missing detail would change the work, it asks a focused question first.
+
+![A request becomes a prompt](docs/assets/prompt-flow.en.svg)
 
 > **In development · Pre-release.** See the [compatibility record](docs/COMPATIBILITY.md) and [Codex evaluation](evals/2026-11-30-codex.md) for the setups tested and the limits of the results. Behavior and automatic activation still need broader testing across agents.
 
-## Example request
+## See it in action
 
-> Use Prompter to write a prompt for an agent to investigate why sign-in fails. Ask me only about missing information that would change the investigation.
+**Request**
 
-If the request is clear, Prompter returns a concise prompt. If a missing detail changes the outcome, Prompter asks a focused question before drafting the final prompt.
+> Write a prompt to summarize this report.
+
+**Prompter** Who will use the summary?
+
+**Your answer** Our support team needs to plan next week.
+
+**Copy-ready prompt**
+
+> Read the attached report and summarize the findings that affect next week’s support work.
+
+## Preview usage (not yet release-verified)
+
+From your project directory, install the skill for Codex and Claude Code with the tested CLI version:
+
+```bash
+npx skills@1.9.0 add whale-devx/prompter-skills --skill prompter -a codex -a claude-code --copy -y
+```
+
+For GitHub Copilot CLI, see the [project installation and rollback trial](docs/COMPATIBILITY.md#github-copilot-cli-project-discovery).
+
+To remove the skill, run this command from the same project directory:
+
+```bash
+npx skills@1.9.0 remove prompter -y
+```
+
+Review [the skill instructions](skills/prompter/SKILL.md) before installing in a sensitive environment. For a manual install, follow your host's local setup guide.
 
 ## Why Prompter?
 
@@ -30,24 +58,6 @@ If the request is clear, Prompter returns a concise prompt. If a missing detail 
 - Support messy and multilingual input, including Thai and English.
 - General-purpose workflows: software, research, writing, business and planning.
 - Portable Agent Skills format, with compatibility documented for the hosts tested.
-
-## Preview usage (not yet release-verified)
-
-From your project directory, install the skill for Codex and Claude Code with the tested CLI version:
-
-```bash
-npx skills@1.9.0 add whale-devx/prompter-skills --skill prompter -a codex -a claude-code --copy -y
-```
-
-For GitHub Copilot CLI, see the [project installation and rollback trial](docs/COMPATIBILITY.md#github-copilot-cli-project-discovery).
-
-To remove the skill, run this command from the same project directory:
-
-```bash
-npx skills@1.9.0 remove prompter -y
-```
-
-Review [the skill instructions](skills/prompter/SKILL.md) before installing in a sensitive environment. For a manual install, follow your host's local setup guide.
 
 ## Development
 

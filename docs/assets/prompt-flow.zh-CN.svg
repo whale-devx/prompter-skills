@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 188" width="840" height="188" role="img" aria-labelledby="title" xml:lang="zh-CN">
+  <title id="title">从需求到提示词</title>
+  <style>
+    .pulse { animation: trace 3.6s ease-out 1 both }
+    @keyframes trace { from { stroke-dashoffset: 320 } to { stroke-dashoffset: 0 } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none } }
+  </style>
+  <rect width="840" height="188" rx="18" fill="#182826"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M178 75H382M459 75H653" stroke="#536f66" stroke-width="1.5" stroke-dasharray="2 8"/>
+    <path class="pulse" d="M178 75H382 M459 75H653" stroke="#f9b977" stroke-width="2" stroke-dasharray="320"/>
+    <g stroke="#9ad9be" stroke-width="4">
+      <path d="M70 81C89 41 151 44 154 71S104 103 99 77s49-38 61-15c13 27-26 46-51 27S108 45 134 44"/>
+      <path d="M155 82q13 4 24-7"/>
+    </g>
+    <path d="M397 48h46a11 11 0 0 1 11 11v28a11 11 0 0 1-11 11h-26l-15 12 2-12h-7a11 11 0 0 1-11-11V59a11 11 0 0 1 11-11z" stroke="#f9b977" stroke-width="3"/>
+    <path d="M411 65q1-9 10-9c13 0 13 12 5 16q-7 3-7 9" stroke="#ffcc96" stroke-width="4"/><circle cx="419" cy="89" r="2" fill="#ffcc96"/>
+    <rect x="664" y="39" width="84" height="69" rx="6" fill="#d8f1df" stroke="#9ad9be" stroke-width="2"/>
+    <path d="M680 58h51m-51 13h40m-40 13h47" stroke="#36584c" stroke-width="3"/>
+  </g>
+  <g text-anchor="middle" fill="#eff6eb" font-family="system-ui, sans-serif" font-size="23" font-weight="600">
+    <text x="126" y="153">提出需求</text><text x="420" y="153">澄清</text><text x="706" y="153">交付</text>
+  </g>
+</svg>
