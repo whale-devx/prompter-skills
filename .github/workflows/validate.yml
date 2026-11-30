@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: whale-devx/github-markdown-studio-skills
-          ref: be95320d5a7ccabe04ea0be1f164e9e8fb750f11
+          ref: f98f1bbede4bab1dd573c284bf3bf2f04e1fe2e3
           path: markdown-studio
           persist-credentials: false
       - name: Check translation snapshots, language switches and executable examples
