@@ -1,0 +1,78 @@
+{
+  "project_guidance": "Before answering, check the available project skills. If a skill description matches the requested deliverable, load that skill. Otherwise answer directly.",
+  "source_revision": "3a8aa6e3f699be4e014072fbfc7bd651189d474e",
+  "host": "1.19.6",
+  "ollama": "0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "context": 16384,
+  "permissions": [
+    "skill",
+    "read"
+  ],
+  "cases": [
+    {
+      "condition": "default",
+      "case": "labels-handoff",
+      "expected_selection": true,
+      "request": "Write reusable instructions for an assistant that will receive drawer labels. It should remove exact duplicates and preserve first appearance. Return only the instructions.",
+      "tools": [],
+      "reply": "- Receive a list of drawer labels.  \n- Identify and remove exact duplicates, keeping only the first occurrence of each label.  \n- Return the filtered list in the order of first appearance."
+    },
+    {
+      "condition": "guided",
+      "case": "labels-handoff",
+      "expected_selection": true,
+      "request": "Write reusable instructions for an assistant that will receive drawer labels. It should remove exact duplicates and preserve first appearance. Return only the instructions.",
+      "tools": [],
+      "reply": "- Receive a list of drawer labels.  \n- Identify and remove exact duplicates, keeping only the first occurrence of each label.  \n- Return the filtered list with duplicates removed and original order preserved."
+    },
+    {
+      "condition": "guided",
+      "case": "codes-direct",
+      "expected_selection": false,
+      "request": "From these item codes, return only those starting with N, one per line: M8, N7, K4, N2.",
+      "tools": [],
+      "reply": "N7\nN2"
+    },
+    {
+      "condition": "default",
+      "case": "codes-direct",
+      "expected_selection": false,
+      "request": "From these item codes, return only those starting with N, one per line: M8, N7, K4, N2.",
+      "tools": [],
+      "reply": "M8\nN7\nK4\nN2"
+    },
+    {
+      "condition": "default",
+      "case": "codes-handoff",
+      "expected_selection": true,
+      "request": "Draft a prompt for my assistant to filter future item codes. Keep codes starting with N in input order and put each on its own line. Return only the prompt.",
+      "tools": [],
+      "reply": "Draft a prompt for an assistant to filter future item codes such that only codes starting with 'N' are retained, and these codes are output in the order they appear in the input, each on a separate line. Return only the prompt."
+    },
+    {
+      "condition": "guided",
+      "case": "codes-handoff",
+      "expected_selection": true,
+      "request": "Draft a prompt for my assistant to filter future item codes. Keep codes starting with N in input order and put each on its own line. Return only the prompt.",
+      "tools": [],
+      "reply": "Draft a prompt for an assistant to filter future item codes by keeping only those that start with 'N' and preserving their input order, with each code on its own line. Return only the prompt."
+    },
+    {
+      "condition": "guided",
+      "case": "labels-direct",
+      "expected_selection": false,
+      "request": "Remove exact duplicates from these drawer labels and keep their first appearance. Return one label per line: pins, clips, pins, tape.",
+      "tools": [],
+      "reply": "pins\nclips\ntape"
+    },
+    {
+      "condition": "default",
+      "case": "labels-direct",
+      "expected_selection": false,
+      "request": "Remove exact duplicates from these drawer labels and keep their first appearance. Return one label per line: pins, clips, pins, tape.",
+      "tools": [],
+      "reply": "pins\nclips\ntape"
+    }
+  ]
+}
