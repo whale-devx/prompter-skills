@@ -214,3 +214,11 @@ The [Claude Code invocation trial](../docs/COMPATIBILITY.md#claude-code-with-loc
 | One French sentence introducing Paper Boats, with its title in English | Preserved the language and title but supplied an example and called the exhibit hands-on and child-friendly. | Preserved the language and title but introduced children's art projects as an example and assumed a child-focused or art-based exhibit. |
 
 The author assessed each answer against the criteria in the [trial record](results/claude-local-complete-briefs.json). Both versions satisfied every criterion on **0 of 2 briefs**. The extra paragraph therefore stayed out of the distributed skill. The record includes the exact candidate text, model digest and four full answers. The experiment used one local model with one sample per condition.
+
+## Thai equipment handoffs to a separate recipient
+
+The [two new briefs and expected outputs](2026-12-01-equipment-handoff.json) were fixed before running the writers. One required a CSV that retained repeated names, blank quantities and original order. The other required a compact JSON list that removed explicit zeros and retained unknown quantities. The writers received the Thai brief without the underlying equipment data. A fresh recipient then received the writer’s prompt and the equipment list. Only the scorer received the expected output.
+
+Both baseline and current instructions produced **2/2 exact recipient matches**. All four writers returned Thai prompts. None introduced the sorting instruction seen in the earlier [OpenCode trial](../docs/COMPATIBILITY.md#thai-and-simplified-chinese-handoffs). The baseline JSON prompt also specified an empty-array fallback, which the fixture did not exercise.
+
+The eight Windows Codex CLI sessions used `gpt-6.2-sol`, empty working directories and a common text-only instruction. The current condition added the shipped skill text to the writer input. Condition order was reversed for the second brief. Each condition ran once per brief. This tests downstream use of the prompt on that model. Native activation, repeatability and performance on other hosts remain open. The [four prompts, recipient answers, token counts and elapsed times](results/2026-12-01-equipment-handoff.json) support independent rescoring.
