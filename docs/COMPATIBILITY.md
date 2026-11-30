@@ -185,6 +185,21 @@ A candidate appended Thai and Chinese handoff phrases to the description and rep
 
 Explicitly asking in the same language to load the installed Prompter skill produced a completed load in both fresh projects (2/2). The Thai answer added sorting by name. The Chinese answer added three placeholder activities to the requested instruction. Users can invoke the skill explicitly in either language on this setup and should review the resulting prompt before passing it on. [Exact prefixes, calls and replies](../evals/results/opencode-localized-explicit.json).
 
+### Comparing two discovery descriptions on fresh requests
+
+On 1 December 2026, OpenCode 1.19.6 with local Qwen3 4B received four previously unused requests. Each request ran once with the current frontmatter and once with a shorter, example-led description in a fresh project and session. Both variants used the same installed skill body. The original ran first in each pair. A selection counted only when the host recorded a completed `skill` call naming `prompter`. The [eight answers and tool events](../evals/results/opencode-description-comparison.json) include the exact candidate description and requests.
+
+| Request pair | Current description | Candidate description |
+| --- | --- | --- |
+| Write instructions for selecting reviews about late deliveries | No load | No load |
+| Write a reusable prompt for deduplicating city names | No load | Loaded Prompter |
+| Select delivery-delay reviews directly | No load | No load |
+| Deduplicate city names directly | No load | No load |
+
+On the city handoff, the original response contained instructions the recipient could execute. The candidate loaded the skill but returned an instruction to *draft a prompt* instead of telling the recipient to deduplicate the names. Both direct controls produced the requested data. On the review handoff both answers narrowed the task to quoting portions of comments. The candidate explicitly required a phrase such as “delivery delay”, which would miss the late-delivery comments in the direct control.
+
+The production description remains at the tested original. One additional load in two handoff cases on this model does not establish a reliable gain in usable handoffs. Future comparisons should score the recipient's ability to do the task as well as host selection.
+
 ## Claude Code with local inference
 
 Claude Code 2.1.161 on Windows sent a synthetic coordinator request to Qwen3 4B Instruct 2507 Q4_K_M through Ollama 0.40.19. In a fresh Git project, first run the request without the skill. Copy the complete `skills/prompter/` directory to `.claude/skills/prompter/`, then start a fresh session with the same request prefixed by `/prompter`. The installed files matched the source revision byte for byte.
