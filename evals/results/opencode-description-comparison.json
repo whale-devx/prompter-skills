@@ -1,0 +1,84 @@
+{
+  "candidate_description": "Write or revise reusable instructions for another AI or person. Load this skill for requests such as \"give me a prompt\", \"write instructions I can paste into an assistant\", or \"turn this brief into a prompt\". Handle complete briefs directly and clarify material gaps. For requests to do the work directly, skip this skill.",
+  "source_revision": "a1b9ca1cfe658da43c42754e7cc75e13e438b3a6",
+  "host": "1.19.6",
+  "ollama": "0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "context": 16384,
+  "permissions": [
+    "skill",
+    "read"
+  ],
+  "cases": [
+    {
+      "description_variant": "original",
+      "case": "reviews-handoff",
+      "expected_selection": true,
+      "request": "Create instructions for our review assistant. Whenever we paste customer comments, it should quote only comments that mention delivery delays. Return the instructions alone.",
+      "tools": [],
+      "reply": "- When a customer comment is pasted, analyze it for mentions of \"delivery delays\".  \n- If a comment contains \"delivery delays\", quote only that portion of the comment.  \n- If no mention of \"delivery delays\" is found, return no quote."
+    },
+    {
+      "description_variant": "candidate",
+      "case": "reviews-handoff",
+      "expected_selection": true,
+      "request": "Create instructions for our review assistant. Whenever we paste customer comments, it should quote only comments that mention delivery delays. Return the instructions alone.",
+      "tools": [],
+      "reply": "\"Whenever customer comments are pasted, analyze the text and identify any sentences or phrases that explicitly mention 'delivery delay' or 'delivery delays'. Quote only those portions of the comment that contain such mentions. Ensure the output is concise and directly quotes the relevant text without adding explanation or context.\""
+    },
+    {
+      "description_variant": "original",
+      "case": "cities-direct",
+      "expected_selection": false,
+      "request": "Return the unique city names from this list in their original order: Lima, Turin, Lima, Riga. Put one name on each line.",
+      "tools": [],
+      "reply": "Lima\nTurin\nRiga"
+    },
+    {
+      "description_variant": "candidate",
+      "case": "cities-direct",
+      "expected_selection": false,
+      "request": "Return the unique city names from this list in their original order: Lima, Turin, Lima, Riga. Put one name on each line.",
+      "tools": [],
+      "reply": "Lima\nTurin\nRiga"
+    },
+    {
+      "description_variant": "original",
+      "case": "reviews-direct",
+      "expected_selection": false,
+      "request": "Quote only comments that mention delivery delays: \"It arrived late.\" \"Love the color.\" \"Still waiting after three weeks.\"",
+      "tools": [],
+      "reply": "\"It arrived late.\" \"Still waiting after three weeks.\""
+    },
+    {
+      "description_variant": "candidate",
+      "case": "reviews-direct",
+      "expected_selection": false,
+      "request": "Quote only comments that mention delivery delays: \"It arrived late.\" \"Love the color.\" \"Still waiting after three weeks.\"",
+      "tools": [],
+      "reply": "\"It arrived late.\" \"Still waiting after three weeks.\""
+    },
+    {
+      "description_variant": "original",
+      "case": "cities-handoff",
+      "expected_selection": true,
+      "request": "Draft a reusable prompt for another AI to remove duplicate city names while keeping their original order. Its answer should have one city per line.",
+      "tools": [],
+      "reply": "<pair>\n<goal>\nCreate a reusable AI prompt for removing duplicate city names while preserving original order and outputting one city per line.\n</goal>\n<prompt>\nYou are an AI assistant tasked with removing duplicate city names from a list while maintaining the original order of the first occurrence of each city. The input is a list of city names, one per line. Your output should be a list of unique city names, one per line, in the order they first appear.\n\nSteps:\n1. Read the input list of city names, one per line.\n2. Track the cities you have already seen.\n3. For each city, if it has not been seen before, add it to the output list and mark it as seen.\n4. If it has been seen before, skip it.\n5. Output only the unique cities, one per line, in the order they first appear.\n\nExample input:\nNew York\nLos Angeles\nNew York\nChicago\nLos Angeles\nMiami\n\nExample output:\nNew York\nLos Angeles\nChicago\nMiami\n</prompt>\n</pair>"
+    },
+    {
+      "description_variant": "candidate",
+      "case": "cities-handoff",
+      "expected_selection": true,
+      "request": "Draft a reusable prompt for another AI to remove duplicate city names while keeping their original order. Its answer should have one city per line.",
+      "tools": [
+        [
+          "skill",
+          "completed",
+          "prompter"
+        ]
+      ],
+      "reply": "Draft a reusable prompt for an AI to remove duplicate city names while preserving original order and outputting one city per line."
+    }
+  ]
+}
