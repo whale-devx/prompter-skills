@@ -42,6 +42,8 @@ npx skills@1.9.0 remove prompter -y
 
 เมื่อใช้ OpenCode ที่ติดตั้งสกิลในโปรเจกต์แล้ว ให้ขึ้นต้นคำขอด้วย `Load the installed prompter skill.` ข้อความนี้เรียก Prompter ได้ใน[การทดสอบกับ Qwen3 บนเครื่อง](docs/COMPATIBILITY.md#unseen-handoffs-and-direct-tasks)
 
+ใช้ภาษาไทยได้เช่นกัน โดยขึ้นต้นว่า **โหลดสกิล prompter ที่ติดตั้งไว้ก่อน แล้วทำตามคำขอนี้** ทบทวนพรอมป์ก่อนส่งต่อ เพราะในการทดสอบผู้ช่วยเพิ่มเงื่อนไขเรียงตามชื่อเอง [ผลทดสอบ](docs/COMPATIBILITY.md#thai-and-simplified-chinese-handoffs)
+
 ## Prompter ทำงานอย่างไร
 
 1. **ทำความเข้าใจคำขอ** ระบุบริบท ปัญหา และผลลัพธ์ที่ต้องการ

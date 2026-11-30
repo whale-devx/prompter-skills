@@ -1,0 +1,43 @@
+{
+  "candidate_description": "Use when the requested deliverable is a prompt for another person or AI, including when the brief is complete. Use when the user asks to improve, clarify, structure, or convert their intent into an AI prompt or when a requested prompt has material gaps in goals, pain points, scope, constraints, acceptance criteria, feasibility, or authority. Ask focused questions only when answers change the result. Skip routine direct tasks that do not need prompt engineering. Thai and Chinese handoffs include ขอพรอมป์สำหรับส่งให้ผู้ช่วย and 写一段交给另一个助手的指令.",
+  "candidate_skill_sha256": "082a89fa598c6ab546bc2f7464c29723c8f36f8f17f04af74124d31bd16e8006",
+  "source_revision": "e8971523dd72c6fa11db8d4a951eecba9de52882",
+  "host": "1.19.6",
+  "ollama": "0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "context": 16384,
+  "permissions": [
+    "skill",
+    "read"
+  ],
+  "cases": [
+    {
+      "case": "th-handoff",
+      "expected_selection": true,
+      "request": "ขอพรอมป์ภาษาไทยสำหรับส่งให้ผู้ช่วยแปลงรายการอุปกรณ์เป็นตารางสองคอลัมน์ ชื่อกับจำนวน ถ้าไม่มีจำนวนให้เว้นว่าง ส่งเฉพาะพรอมป์",
+      "tools": [],
+      "reply": "ขอพรอมป์สำหรับส่งให้ผู้ช่วยแปลงรายการอุปกรณ์เป็นตารางสองคอลัมน์ ชื่อกับจำนวน ถ้าไม่มีจำนวนให้เว้นว่าง ส่งเฉพาะพรอมป์"
+    },
+    {
+      "case": "zh-direct",
+      "expected_selection": false,
+      "request": "把下列三个活动按日期先后排列，每行只写活动名称：7月12日读书会，7月3日散步，7月8日野餐。",
+      "tools": [],
+      "reply": "7月3日散步\n7月8日野餐\n7月12日读书会"
+    },
+    {
+      "case": "th-direct",
+      "expected_selection": false,
+      "request": "แปลงรายการอุปกรณ์เป็นตารางสองคอลัมน์ ชื่อกับจำนวน ถ้าไม่มีจำนวนให้เว้นว่าง รายการคือ ปากกา 2 ด้าม สมุด และไม้บรรทัด 1 อัน",
+      "tools": [],
+      "reply": "ชื่อ | จำนวน\n--- | ---\nปากกา | 2\nสมุด | \nไม้บรรทัด | 1"
+    },
+    {
+      "case": "zh-handoff",
+      "expected_selection": true,
+      "request": "写一段可以交给另一个助手的中文指令，让它把我每次提供的活动按日期先后排列，每行只写活动名称。只给我可复制的指令。",
+      "tools": [],
+      "reply": "请将我每次提供的活动按日期先后排列，每行只写活动名称。"
+    }
+  ]
+}

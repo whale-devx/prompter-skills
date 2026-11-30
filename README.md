@@ -42,6 +42,8 @@ Review [the skill instructions](skills/prompter/SKILL.md) before installing in a
 
 In OpenCode with the project skill installed, start your request with `Load the installed prompter skill.` This wording loaded Prompter in the [local Qwen3 trial](docs/COMPATIBILITY.md#unseen-handoffs-and-direct-tasks).
 
+With the same setup, explicitly requesting the skill in [Thai or Simplified Chinese](docs/COMPATIBILITY.md#thai-and-simplified-chinese-handoffs) also loaded it. Review the resulting prompt for extra instructions.
+
 ## Why Prompter?
 
 1. **Understand the request.** Identify the context, the problem and the desired outcome.
