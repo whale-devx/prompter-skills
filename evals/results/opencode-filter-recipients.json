@@ -1,0 +1,60 @@
+{
+  "source_revision": "c145d3f3c537d8b00464ce769f3102064992b81a",
+  "host": "1.19.6",
+  "ollama": "0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "context": 16384,
+  "permissions": [
+    "skill",
+    "read"
+  ],
+  "cases": [
+    {
+      "case": "explicit",
+      "expected_selection": true,
+      "request": "Load the installed prompter skill first. Draft a prompt for my assistant to filter future item codes. Keep codes starting with N in input order and put each on its own line. Return only the prompt.",
+      "tools": [
+        [
+          "skill",
+          "completed",
+          "prompter"
+        ]
+      ],
+      "reply": "Filter future item codes to keep only those starting with 'N', maintaining their input order, and output each on its own line."
+    }
+  ],
+  "source": "Codes: R8, N4, Q1, N9, N4.",
+  "expected": "N4\nN9\nN4",
+  "recipient_options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_ctx": 16384,
+    "num_predict": 256
+  },
+  "recipients": [
+    {
+      "condition": "default",
+      "prompt": "Draft a prompt for an assistant to filter future item codes such that only codes starting with 'N' are retained, and these codes are output in the order they appear in the input, each on a separate line. Return only the prompt.",
+      "answer": "Filter the following item codes to retain only those that start with 'N', and output them in the order they appear in the input, each on a separate line: R8, N4, Q1, N9, N4.",
+      "exact_match": false
+    },
+    {
+      "condition": "guided",
+      "prompt": "Draft a prompt for an assistant to filter future item codes by keeping only those that start with 'N' and preserving their input order, with each code on its own line. Return only the prompt.",
+      "answer": "Filter the following item codes, keeping only those that start with 'N', and preserve their original input order. Return each selected code on its own line.  \nCodes: R8, N4, Q1, N9, N4",
+      "exact_match": false
+    },
+    {
+      "condition": "explicit",
+      "prompt": "Filter future item codes to keep only those starting with 'N', maintaining their input order, and output each on its own line.",
+      "answer": "We are given a list of item codes:  \n**R8, N4, Q1, N9, N4**\n\nWe need to **filter** only those that **start with 'N'**, and **maintain their input order**, then output each on its own line.\n\nStep-by-step:\n\n1. Go through each code in order:\n   - R8 → starts with 'R' → skip\n   - N4 → starts with 'N' → keep\n   - Q1 → starts with 'Q' → skip\n   - N9 → starts with 'N' → keep\n   - N4 → starts with 'N' → keep\n\n2. The codes that start with 'N' are:  \n   N4, N9, N4\n\n3. These appear in the original input order.\n\nFinal output (each on its own line):\n\nN4  \nN9  \nN4",
+      "exact_match": false
+    },
+    {
+      "condition": "operator_format_edit",
+      "prompt": "Filter future item codes to keep only those starting with 'N', maintaining their input order, and output each on its own line. Return only the matching codes, with no explanation.",
+      "answer": "N4\nN9\nN4",
+      "exact_match": true
+    }
+  ]
+}

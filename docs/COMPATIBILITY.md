@@ -163,6 +163,18 @@ Eight fresh OpenCode projects tested four new English requests on OpenCode 1.19.
 
 In each condition there were zero completed Prompter loads for the two handoffs and zero for the two direct tasks. Both conditions returned usable deduplication instructions, but both code-filter handoffs asked the recipient to draft another prompt. On the direct filtering task the default session returned every input code and the guided session returned the two matching codes. Both direct deduplication answers were correct. These single observations do not establish a quality difference. Adding this reminder did not resolve the observed activation misses on this host and model.
 
+#### Following the code-filter prompt downstream
+
+Explicitly requesting Prompter on the same brief produced a completed skill load and a prompt addressed to the assistant doing the filtering. Four separate local Ollama chat requests received a writer prompt followed by the same five codes. Each used Qwen3 4B with temperature 0, seed 17 and no prior messages. The expected response was three lines in input order: N4, N9, N4. The repeated N4 tested preservation of duplicates.
+
+| Writer prompt sent to the recipient | Observed recipient output |
+| --- | --- |
+| Archived default and project-guided prompts | Both returned another instruction and included the unfiltered input. |
+| New explicit skill load | Identified all three codes in order and added a step-by-step explanation. |
+| Explicit-load prompt with one manual edit requesting only the matching codes and no explanation | Returned exactly the three expected lines. |
+
+The manually edited control was added after inspecting the explanation. It is a diagnostic on the same example. The three unedited prompts had zero exact matches, and the edited prompt matched once. This distinguishes loading the skill, addressing the right recipient and satisfying the output format. [Prompts, tool event, generation settings and full recipient replies](../evals/results/opencode-filter-recipients.json)
+
 ### Thai and Simplified Chinese handoffs
 
 Four fresh OpenCode projects used the shipped skill on local Qwen3 4B, once per request. Each language had one request for reusable instructions and one request to perform the underlying task. The Thai pair concerned an equipment table. The Chinese pair concerned sorting events by date. Requests and expected selections were fixed before running the shipped skill. A completed tool call loading Prompter counted as selection.
