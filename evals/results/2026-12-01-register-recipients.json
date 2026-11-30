@@ -1,0 +1,51 @@
+{
+  "fixture_revision": "beef5352a2ef2e04ceeb3fe02ad680ec29dc5653",
+  "writer_record": "evals/results/2026-12-01-empty-policy.json",
+  "writer_case": "specified",
+  "ollama": "0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_ctx": 16384,
+    "num_predict": 256
+  },
+  "runs": [
+    {
+      "case": "none-on-loan",
+      "variant": "previous",
+      "recipient": {
+        "answer": "NO-LOANS",
+        "exact_match": true
+      },
+      "done_reason": "stop"
+    },
+    {
+      "case": "none-on-loan",
+      "variant": "current",
+      "recipient": {
+        "answer": "NO-LOANS",
+        "exact_match": true
+      },
+      "done_reason": "stop"
+    },
+    {
+      "case": "some-on-loan",
+      "variant": "current",
+      "recipient": {
+        "answer": "A17\nA08",
+        "exact_match": true
+      },
+      "done_reason": "stop"
+    },
+    {
+      "case": "some-on-loan",
+      "variant": "previous",
+      "recipient": {
+        "answer": "A17\nA08",
+        "exact_match": true
+      },
+      "done_reason": "stop"
+    }
+  ]
+}
