@@ -6,13 +6,11 @@ from pathlib import Path
 import secrets
 
 if __package__:
+    from .eval_json import load
     from .report_pairs import ARMS, report, run_index
 else:
+    from eval_json import load
     from report_pairs import ARMS, report, run_index
-
-
-def load(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def fingerprint(value):

@@ -3,6 +3,11 @@ import argparse
 import json
 from pathlib import Path
 
+if __package__:
+    from .eval_json import load
+else:
+    from eval_json import load
+
 
 def score(fixtures, observations, expected_variants=()):
     expected = {}
@@ -43,7 +48,6 @@ if __name__ == "__main__":
                         help="Require exactly the named conditions (repeat for each condition)")
     args = parser.parse_args()
     try:
-        print(json.dumps(score(json.loads(args.fixtures.read_bytes()),
-                               json.loads(args.observations.read_bytes()), args.expect_variant), indent=2))
+        print(json.dumps(score(load(args.fixtures), load(args.observations), args.expect_variant), indent=2))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(2, f"error: {exc}\n")
