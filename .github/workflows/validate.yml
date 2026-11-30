@@ -10,6 +10,29 @@ permissions:
   contents: read
 
 jobs:
+  readme-translations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: prompter
+          persist-credentials: false
+      - name: Get the documentation auditor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: whale-devx/github-markdown-studio-skills
+          ref: be95320d5a7ccabe04ea0be1f164e9e8fb750f11
+          path: markdown-studio
+          persist-credentials: false
+      - name: Check translation snapshots, language switches and executable examples
+        run: |
+          auditor=markdown-studio/skills/github-markdown-studio/scripts
+          python3 -m venv "$RUNNER_TEMP/markdown-audit"
+          python="$RUNNER_TEMP/markdown-audit/bin/python"
+          "$python" -m pip install -r "$auditor/requirements.txt"
+          "$python" "$auditor/audit.py" prompter README.md README.th.md README.zh-CN.md --translations i18n-manifest.json --strict
+
   structure:
     runs-on: ubuntu-latest
     timeout-minutes: 5

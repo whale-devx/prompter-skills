@@ -1,20 +1,25 @@
 {
   "version": 1,
   "source_language": "en",
+  "navigation_labels": {
+    "en": "English",
+    "th": "ไทย",
+    "zh-CN": "简体中文"
+  },
   "translations": [
     {
       "source": "README.md",
       "target": "README.th.md",
       "language": "th",
-      "source_sha256": "a40df160852b4a553875a5c125771f560e8002c7cde85b6315c17c2c035e07b5",
-      "target_sha256": "8d8f5e7ccd09f1d5e5a05f67ee6415adbe68cfbbac33a0a1de107d136c2be9d5"
+      "source_sha256": "8e5f18cad5d323845e520fef0b1fce42f7da3db277ff47f7e041c155df8769b5",
+      "target_sha256": "8d8e0871334d1433a534279da959dc2d31a4cf22983196d63cefc7b69ffc338a"
     },
     {
       "source": "README.md",
       "target": "README.zh-CN.md",
       "language": "zh-CN",
-      "source_sha256": "a40df160852b4a553875a5c125771f560e8002c7cde85b6315c17c2c035e07b5",
-      "target_sha256": "bcf92f080e822d7ba0ab0dc384b9d86342dc284213987126710e62abfc42632a"
+      "source_sha256": "8e5f18cad5d323845e520fef0b1fce42f7da3db277ff47f7e041c155df8769b5",
+      "target_sha256": "ca29a0125d174969c293d7913241d01961bae1022034e47b0c4c6c50d3906f4d"
     }
   ]
 }
