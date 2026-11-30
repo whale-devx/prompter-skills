@@ -4,6 +4,11 @@ import json
 import math
 from pathlib import Path
 
+if __package__:
+    from .eval_json import load
+else:
+    from eval_json import load
+
 ARMS = ("baseline", "with-skill")
 COUNTS = ("questions", "prompt_chars", "input_tokens", "output_tokens", "elapsed_seconds", "answer_chars")
 RATIOS = ("gap_recall", "clause_traceability", "observable_acceptance")
@@ -171,8 +176,8 @@ def main():
     parser.add_argument("--reviews", type=Path)
     args = parser.parse_args()
     try:
-        raw = json.loads(args.runs.read_text(encoding="utf-8-sig"))
-        reviews = json.loads(args.reviews.read_text(encoding="utf-8-sig")) if args.reviews else []
+        raw = load(args.runs)
+        reviews = load(args.reviews) if args.reviews else []
         print(json.dumps(report(raw, reviews), indent=2, allow_nan=False))
     except (ValueError, OSError) as exc:
         parser.exit(2, f"error: {exc}\n")

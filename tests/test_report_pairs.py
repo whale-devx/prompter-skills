@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -100,3 +101,17 @@ class PairedReports(unittest.TestCase):
         self.assertEqual(phase["complete_pairs"], 4)
         self.assertEqual(phase["metrics"]["questions"]["measured_pairs"], 1)
         self.assertEqual(phase["metrics"]["input_tokens"]["baseline"], 108163)
+
+    def test_cli_rejects_a_repeated_review_field_before_reporting(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as temporary:
+            runs = Path(temporary) / "runs.json"
+            scores = Path(temporary) / "scores.json"
+            runs.write_text(json.dumps(self.raw), encoding="utf-8")
+            row = json.dumps(self.review)[:-1] + ',"critical_failures":["observed"],"critical_failures":[]}'
+            scores.write_text("[" + row + "]", encoding="utf-8-sig")
+            result = subprocess.run([sys.executable, "scripts/report_pairs.py", str(runs),
+                                     "--reviews", str(scores)], cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("duplicate JSON field: critical_failures", result.stderr)
