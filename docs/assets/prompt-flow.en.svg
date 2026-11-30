@@ -18,7 +18,7 @@
     <rect x="664" y="39" width="84" height="69" rx="6" fill="#d8f1df" stroke="#9ad9be" stroke-width="2"/>
     <path d="M680 58h51m-51 13h40m-40 13h47" stroke="#36584c" stroke-width="3"/>
   </g>
-  <g text-anchor="middle" fill="#eff6eb" font-family="system-ui, sans-serif" font-size="23" font-weight="600">
-    <text x="126" y="153">Request</text><text x="420" y="153">Clarify</text><text x="706" y="153">Handoff</text>
+  <g text-anchor="middle" fill="#eff6eb" font-family="system-ui, sans-serif" font-size="38" font-weight="600">
+    <text x="126" y="159">Request</text><text x="420" y="159">Clarify</text><text x="706" y="159">Handoff</text>
   </g>
 </svg>
