@@ -203,3 +203,14 @@ Prepare a blinded packet for the current skill versus the baseline with the comm
 ```bash
 python scripts/blind_review.py prepare evals/results/caption-editorial-choices.json evals/caption-editorial-choices.json previous ../caption-assignment
 ```
+
+## Complete briefs in Claude Code with local Qwen3
+
+The [Claude Code invocation trial](../docs/COMPATIBILITY.md#claude-code-with-local-inference) surfaced an invented deadline in a coordinator handoff. A follow-up compared the installed instructions with a candidate that added a final reminder to preserve the user's level of specificity. Four fresh sessions used the same named command, model and tool restrictions. Each brief ran once per version, with the order reversed for the second brief.
+
+| Brief | Current instructions | Experimental appendix |
+| --- | --- | --- |
+| Two-line draft, form due Monday | Included a 5 PM deadline in a sample and asked three questions. | Assumed 9 AM, added a 5 PM example and asked three questions. |
+| One French sentence introducing Paper Boats, with its title in English | Preserved the language and title but supplied an example and called the exhibit hands-on and child-friendly. | Preserved the language and title but introduced children's art projects as an example and assumed a child-focused or art-based exhibit. |
+
+The author assessed each answer against the criteria in the [trial record](results/claude-local-complete-briefs.json). Both versions satisfied every criterion on **0 of 2 briefs**. The extra paragraph therefore stayed out of the distributed skill. The record includes the exact candidate text, model digest and four full answers. The experiment used one local model with one sample per condition.

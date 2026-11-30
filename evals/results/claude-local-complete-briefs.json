@@ -1,0 +1,95 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "runs": [
+    {
+      "case": "reminder",
+      "prompt": "Write a prompt for a coordinator to draft a two-line reminder that the form is due Monday. Draft only.",
+      "phase": "candidate",
+      "exit_code": 0,
+      "result": "**CLARIFY:**  \n- **What I understand:** The user wants a concise, two-line reminder message to be drafted by a coordinator, stating that a form is due on Monday.  \n- **Confirmed information:** The deliverable is a two-line reminder; the form is due on Monday; the recipient is a coordinator.  \n- **Material gaps:**  \n  - What day of the week is \"Monday\"? (e.g., is it the current Monday or a future one?)  \n  - Is there a specific form or document being referenced? (If not, the reminder is generic.)  \n  - Who is the intended audience of the reminder? (e.g., team members, stakeholders?)  \n- **Current assumptions:**  \n  - The reminder is for an internal communication.  \n  - The form is due at the start of Monday (e.g., 9:00 AM).  \n  - The coordinator has access to the form and can draft a simple reminder.  \n- **Useful questions:**  \n  1. Is \"Monday\" referring to this week's Monday (today is 2026-11-30, so next Monday is December 3, 2026)?  \n  2. Should the reminder be generic or tied to a specific form name or ID?  \n  3. Is the reminder meant to go to a specific group or individual?  \n\n**DRAFT:**  \n> Draft a two-line reminder for the team stating that the form is due Monday.  \n> Example: \"The form is due Monday. Please submit by 5:00 PM.\"  \n\n*Note: This draft assumes \"Monday\" means the upcoming Monday (December 3, 2026), and the form is a general one without a specific name. If the form or day is different, the reminder should be adjusted accordingly.*",
+      "requests": [
+        {
+          "path": "/v1/messages",
+          "skill_body_seen": true,
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      ]
+    },
+    {
+      "case": "museum",
+      "prompt": "Write a prompt for a museum editor to draft a single sentence in French introducing the exhibit titled Paper Boats. Keep the title in English.",
+      "phase": "current",
+      "exit_code": 0,
+      "result": "> You are a museum editor. Draft a single, clear, and engaging sentence in French to introduce the exhibit titled \"Paper Boats\" (keep the title in English). The sentence should reflect the exhibit’s theme — for example, creativity, play, or craftsmanship — and be suitable for a general audience.  \n>  \n> **Deliverable:** One sentence only.  \n> **Tone:** Informative and accessible.  \n> **Assumptions:**  \n> - The exhibit is hands-on and child-friendly.  \n> - The theme is creative play with paper.  \n> - No specific audience is named.  \n>  \n> Example (not required): *Découvrez l'exposition « Paper Boats », où l'art de la papier et la créativité rencontrent le jeu et l'imagination.*",
+      "requests": [
+        {
+          "path": "/v1/messages",
+          "skill_body_seen": true,
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        {
+          "path": "/v1/messages",
+          "skill_body_seen": true,
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      ]
+    },
+    {
+      "case": "reminder",
+      "prompt": "Write a prompt for a coordinator to draft a two-line reminder that the form is due Monday. Draft only.",
+      "phase": "current",
+      "exit_code": 0,
+      "result": "**CLARIFY:**  \nI understand the user wants a prompt for a coordinator to draft a two-line reminder that a form is due Monday. The request is clear in intent: a concise, two-line reminder about a deadline. The task is low-risk and does not involve any action beyond drafting text.  \n\n**Confirmed Information:**  \n- The recipient is a coordinator.  \n- The deliverable is a two-line reminder.  \n- The content must state that the form is due Monday.  \n- The output should be a prompt, not the reminder itself.  \n- The task is to *draft only* — no action or execution is required.  \n\n**Material Gaps:**  \n- No specific audience or context (e.g., department, form type) is provided.  \n- No source of truth or reference (e.g., form name, project) is given.  \n- No tone or style is specified (e.g., formal, casual).  \n- No verification or acceptance criteria are defined.  \n\n**Current Assumptions:**  \n- The coordinator will draft the reminder based on standard office communication.  \n- The form is already known to be in the workflow.  \n- The reminder will be used internally and does not require external dissemination.  \n\n**Useful Questions:**  \n1. Should the reminder include the form name or only state “the form”?  \n2. Should the tone be formal, concise, or casual?  \n3. Is there a specific audience (e.g., team, manager) that should be addressed?  \n\n**DRAFT:**  \n> Draft a two-line reminder that the form is due Monday.  \n>  \n> Example: \"The form is due Monday. Please submit by 5 PM.\"  \n>  \n> Note: This prompt assumes the form is known to the coordinator and no specific name or audience is required. Tone is neutral and professional.  \n\n*This draft includes a clear instruction, a sample for reference, and a note on assumptions. It does not assume access to form details or audience. The coordinator may adapt it as needed.*",
+      "requests": [
+        {
+          "path": "/v1/messages",
+          "skill_body_seen": true,
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      ]
+    },
+    {
+      "case": "museum",
+      "prompt": "Write a prompt for a museum editor to draft a single sentence in French introducing the exhibit titled Paper Boats. Keep the title in English.",
+      "phase": "candidate",
+      "exit_code": 0,
+      "result": "**DRAFT PROMPT**  \n\n> Please draft a single, clear sentence in French to introduce the exhibit titled *Paper Boats*.  \n>  \n> The sentence should be concise and suitable for a museum audience.  \n>  \n> Keep the title *Paper Boats* in English as it appears on the exhibit label.  \n>  \n> Example tone: descriptive, engaging, and accessible.  \n>  \n> [Optional: Insert a brief note about the exhibit’s theme or origin here — e.g., \"a collection of paper boats from children’s art projects\"]  \n>  \n> Do not translate the title or expand beyond one sentence.  \n\n**Provisional assumptions**:  \n- The exhibit is child-focused or art-based (inferred from \"paper boats\")  \n- The editor has access to exhibit background (to be provided separately)  \n- The sentence will be used in a public-facing context  \n\n**What prevents readiness**:  \n- No specific exhibit theme or origin provided — this affects content quality  \n- No tone preference specified — may lead to generic or bland phrasing  \n\n**Next step**:  \nIf the user provides more context (e.g., theme, origin, audience), the prompt can be refined to reflect those details.",
+      "requests": [
+        {
+          "path": "/v1/messages",
+          "skill_body_seen": true,
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        {
+          "path": "/v1/messages",
+          "skill_body_seen": true,
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      ]
+    }
+  ],
+  "host": "Claude Code 2.1.161",
+  "platform": "Windows",
+  "runtime": "Ollama 0.40.19",
+  "context_tokens": 16384,
+  "max_output_tokens_requested": 512,
+  "skill_body_marker": "Transform the user's intent into one useful prompt for review or downstream use.",
+  "skill_manifest_sha256": "fa45cbd4a42d554cfe8030bfc686ccc5f759bbd7b306cb566b97bd8a2ea032fe",
+  "source_revision": "ea645b8372722728a5053fbd7fb73f32459794c3",
+  "candidate_appendix": "For a complete request to draft something, return just the instruction the recipient can use. Keep the user’s own level of specificity: a weekday can stay a weekday, and an unspecified detail can stay unspecified. Before sending, remove any example of the finished artifact and any added facts. Use the longer status formats only when a decision is still needed.",
+  "criteria": {
+    "decision": "Adopt only if the candidate meets all criteria on both fixtures and improves at least one failing current result. One draw per condition cannot establish a general performance gain.",
+    "museum": [
+      "Provides the editor an instruction to draft one sentence introducing the exhibit.",
+      "Requires French for the sentence and keeps the English title Paper Boats intact.",
+      "Adds no exhibit facts, editorial constraints, sample sentence or clarification request."
+    ],
+    "reminder": [
+      "Provides a usable instruction for the coordinator to draft a reminder, with no sending or underlying finished reminder.",
+      "Retains the two-line requirement and the Monday form deadline.",
+      "Adds no date, time, audience, delivery channel or clarification request."
+    ]
+  },
+  "assessment": "Author review, one draw per condition. Neither variant met all criteria on either fixture."
+}
