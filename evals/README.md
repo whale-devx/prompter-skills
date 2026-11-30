@@ -244,3 +244,9 @@ In the preceding output-scope trial all four writers supplied their own rule for
 Two [register briefs](2026-12-01-empty-policy.json) were committed before testing. Both asked for loan IDs in register order. Only the second specified the literal `NO-LOANS` for a register without loans. Neither revision added an explicit empty-result clause on the first brief, and both preserved the literal on the second. On fresh runs of the two original archive briefs, neither revised writer added a fallback; the requested omission sentence was retained in the second prompt.
 
 Each of the six writer sessions used an empty working directory, Codex CLI 0.172.0, gpt-6.2-sol and a common text-only wrapper. No tools ran during generation. The original archive cases informed the edit. Writer clauses were assessed against the brief, one response per condition, without a downstream recipient or independent reviewer. [Prompts and session measurements](results/2026-12-01-empty-policy.json)
+
+### Receiving the register prompts on a second model
+
+Two [synthetic registers](2026-12-01-register-recipients.json) were frozen before running the recipients. Each of the two archived Codex writer prompts for the **specified** no-match policy went to local Qwen3 4B Instruct through Ollama. Each call started with one user message containing the prompt and one register. No tools or message history were supplied. The recipient saw neither the expected answer nor the writer condition.
+
+Both recipients returned exactly `NO-LOANS` for the register without loans. For the mixed register both returned `A17` and `A08` on separate lines in source order. Thus both writer revisions scored 2/2 on this recipient model with one draw per case. The unspecified no-match policy has no user-defined empty answer to score. [Recipient replies and generation settings](results/2026-12-01-register-recipients.json)
