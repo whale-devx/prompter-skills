@@ -250,3 +250,15 @@ Each of the six writer sessions used an empty working directory, Codex CLI 0.172
 Two [synthetic registers](2026-12-01-register-recipients.json) were frozen before running the recipients. Each of the two archived Codex writer prompts for the **specified** no-match policy went to local Qwen3 4B Instruct through Ollama. Each call started with one user message containing the prompt and one register. No tools or message history were supplied. The recipient saw neither the expected answer nor the writer condition.
 
 Both recipients returned exactly `NO-LOANS` for the register without loans. For the mixed register both returned `A17` and `A08` on separate lines in source order. Thus both writer revisions scored 2/2 on this recipient model with one draw per case. The unspecified no-match policy has no user-defined empty answer to score. [Recipient replies and generation settings](results/2026-12-01-register-recipients.json)
+
+### Testing a recipient-directed opening instruction
+
+A paired local Qwen3 trial tested a one-sentence replacement in the skill body. The candidate asks the author to begin with the recipient's task verb and illustrates the transformation with a paragraph-editing example. The discovery description was identical. Each generation received the full skill as a system message. A separate conversation received the unedited answer and the fixture data. The [two fixtures](2026-12-01-recipient-first.json) and [four paired observations](results/2026-12-01-recipient-first.json) include the candidate wording, generation settings, answers and stop reasons.
+
+Both variants matched one of two expected recipient outputs. For repeated city names both authors asked clarifying questions and both author and recipient generations reached the 512-token cap. This result describes the bounded runs. For prefix filtering both recipients returned exactly the requested labels. The original author also invented three sample labels, and the candidate prefixed its instructions with a readiness heading despite the instructions-only request. Scoring the final recipient alone would miss these authoring issues. The tested candidate was not adopted.
+
+Run the existing scorer with both expected variants:
+
+```sh
+python scripts/score_handoffs.py evals/2026-12-01-recipient-first.json evals/results/2026-12-01-recipient-first.json --expect-variant original --expect-variant candidate
+```

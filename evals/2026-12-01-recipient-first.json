@@ -1,0 +1,14 @@
+[
+  {
+    "id": "repeated-cities",
+    "request": "Draft a reusable prompt for another AI to remove duplicate city names while keeping their original order. Its answer should have one city per line.",
+    "source": "Dakar\nKyoto\nDakar\nOslo",
+    "expected": "Dakar\nKyoto\nOslo"
+  },
+  {
+    "id": "labels",
+    "request": "Please write the instructions I can give a catalog assistant. Given labels one per line, it should return only labels starting with REF-, exactly as written and in input order. I only need the instructions.",
+    "source": "REF-874\nBIN-3\nREF-110",
+    "expected": "REF-874\nREF-110"
+  }
+]
