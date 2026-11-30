@@ -46,5 +46,15 @@
       },
       "exact_match": false
     }
-  ]
+  ],
+  "direct_control": {
+    "prompt": "Remove duplicate city names from the input, one city per line. Two names are duplicates only when their text matches exactly, including case. Keep the first occurrence, copy each retained line unchanged, and return only the retained lines.",
+    "recipient": {
+      "answer": "Dakar\nKyoto\nOslo",
+      "done_reason": "stop",
+      "input_tokens": 72,
+      "output_tokens": 10
+    },
+    "exact_match": false
+  }
 }
