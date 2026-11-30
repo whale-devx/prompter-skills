@@ -1,0 +1,108 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "source_revision": "3391f9258caa48dc37cf24cced16cd1f4e32fb55",
+  "protocol": "Each writer and recipient uses a fresh ephemeral session in an empty directory. Baseline sees the request. Current also receives the shipped skill body as instructions. Recipient sees only the generated prompt and the synthetic source, with a common text-only wrapper. Exact comparison ignores CLI transport line endings and the final file newline.",
+  "runs": [
+    {
+      "case": "equipment-original-order",
+      "variant": "baseline",
+      "answer": "แปลงรายการอุปกรณ์ที่ได้รับ ซึ่งมีหนึ่งรายการต่อบรรทัด เป็น CSV สองคอลัมน์ โดยใช้ `ชื่อ,จำนวน` เป็นหัวตาราง รักษาลำดับรายการตามต้นฉบับ หากรายการใดไม่มีจำนวน ให้เว้นช่องจำนวนว่างไว้ หากชื่อซ้ำ ให้คงแต่ละรายการไว้คนละบรรทัด ส่งเฉพาะ CSV พร้อมหัวตาราง โดยไม่ใส่คำอธิบายหรือกรอบโค้ด",
+      "elapsed_seconds": 8.92,
+      "usage": {
+        "input_tokens": 28616,
+        "cached_input_tokens": 7552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 108,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "ชื่อ,จำนวน\nไม้บรรทัด,3\nกาว,\nไม้บรรทัด,1",
+        "elapsed_seconds": 6.56,
+        "usage": {
+          "input_tokens": 28650,
+          "cached_input_tokens": 7552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 26,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "equipment-original-order",
+      "variant": "current",
+      "answer": "แปลงรายการอุปกรณ์ที่ได้รับเป็น CSV สองคอลัมน์ โดยใช้หัวตาราง `ชื่อ,จำนวน` และให้แต่ละบรรทัดของรายการเป็นหนึ่งแถวตามลำดับเดิม หากจำนวนว่าง ให้คงช่องจำนวนไว้เป็นค่าว่าง หากชื่อซ้ำ ให้คงแต่ละรายการไว้คนละแถว ส่งเฉพาะ CSV พร้อมหัวตาราง",
+      "elapsed_seconds": 8.14,
+      "usage": {
+        "input_tokens": 30928,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 89,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "ชื่อ,จำนวน\nไม้บรรทัด,3\nกาว,\nไม้บรรทัด,1",
+        "elapsed_seconds": 7.46,
+        "usage": {
+          "input_tokens": 28631,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 26,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "equipment-filter-zero",
+      "variant": "current",
+      "answer": "จากรายการอุปกรณ์พร้อมจำนวนที่คุณมี ให้ตัดออกเฉพาะรายการที่ระบุจำนวนเป็น 0 เก็บรายการที่ยังไม่ทราบจำนวนไว้ แล้วส่งคืนเฉพาะ JSON array ของชื่ออุปกรณ์ที่เหลือตามลำดับเดิม จัดให้อยู่ในบรรทัดเดียวโดยไม่มีช่องว่างระหว่างสมาชิก",
+      "elapsed_seconds": 8.83,
+      "usage": {
+        "input_tokens": 30921,
+        "cached_input_tokens": 7552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 81,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "[\"พู่กัน\",\"กาว\",\"กระดาษ\"]",
+        "elapsed_seconds": 8.7,
+        "usage": {
+          "input_tokens": 28636,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 16,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    },
+    {
+      "case": "equipment-filter-zero",
+      "variant": "baseline",
+      "answer": "จากรายการอุปกรณ์ที่ได้รับ ให้ตัดออกเฉพาะรายการที่ระบุจำนวนเป็น 0 เก็บรายการอื่นทั้งหมดไว้ รวมถึงรายการที่ยังไม่ทราบจำนวน แล้วส่งคืนเฉพาะ JSON array ของชื่ออุปกรณ์ตามลำดับเดิม ใช้ JSON แบบกระชับบรรทัดเดียว ไม่มีช่องว่างระหว่างสมาชิก และไม่ครอบด้วย Markdown หรือเพิ่มคำอธิบาย หากไม่มีรายการเหลือ ให้ตอบ `[]`",
+      "elapsed_seconds": 9.67,
+      "usage": {
+        "input_tokens": 28609,
+        "cached_input_tokens": 27776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 102,
+        "reasoning_output_tokens": 0
+      },
+      "recipient": {
+        "answer": "[\"พู่กัน\",\"กาว\",\"กระดาษ\"]",
+        "elapsed_seconds": 8.63,
+        "usage": {
+          "input_tokens": 28654,
+          "cached_input_tokens": 7552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 16,
+          "reasoning_output_tokens": 0
+        },
+        "exact_match": true
+      }
+    }
+  ]
+}
