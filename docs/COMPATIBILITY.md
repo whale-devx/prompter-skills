@@ -157,6 +157,12 @@ Automatic recall was 0/2. Both direct controls avoided activation (0/2 false pos
 
 A follow-up reused the four requests with a shorter description naming reusable instructions and prompts to paste into another assistant. It loaded the skill for the plant-label prompt (1/2 handoffs) and neither direct control (0/2). The generated prompt added a first-letter sorting rule and instructed the volunteer's AI to skip unnamed labels despite also requiring every label to be preserved. The meeting handoff still missed automatic selection. We retained the shipped description; the added selection did not produce a faithful handoff. Each case ran once, and the earlier misses informed the candidate. [Candidate description, requests, events and replies](../evals/results/opencode-handoff-description-trial.json).
 
+### Project guidance and automatic selection
+
+Eight fresh OpenCode projects tested four new English requests on OpenCode 1.19.6 with local Qwen3 4B and a 16,384-token context. Each project contained the shipped skill. Each request ran once without project instructions and once with a generic skill-selection reminder in `AGENTS.md`. The order of the two conditions alternated across requests. The reminder named no skill. See the [exact reminder, requests, completed tool calls and replies](../evals/results/opencode-project-guidance.json).
+
+In each condition there were zero completed Prompter loads for the two handoffs and zero for the two direct tasks. Both conditions returned usable deduplication instructions, but both code-filter handoffs asked the recipient to draft another prompt. On the direct filtering task the default session returned every input code and the guided session returned the two matching codes. Both direct deduplication answers were correct. These single observations do not establish a quality difference. Adding this reminder did not resolve the observed activation misses on this host and model.
+
 ### Thai and Simplified Chinese handoffs
 
 Four fresh OpenCode projects used the shipped skill on local Qwen3 4B, once per request. Each language had one request for reusable instructions and one request to perform the underlying task. The Thai pair concerned an equipment table. The Chinese pair concerned sorting events by date. Requests and expected selections were fixed before running the shipped skill. A completed tool call loading Prompter counted as selection.
