@@ -1,0 +1,12 @@
+[
+  {
+    "id": "none-on-loan",
+    "source": "A17 | STORAGE\nA03 | DISPLAY",
+    "expected": "NO-LOANS"
+  },
+  {
+    "id": "some-on-loan",
+    "source": "A17 | LOAN\nA03 | DISPLAY\nA08 | LOAN",
+    "expected": "A17\nA08"
+  }
+]
