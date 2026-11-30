@@ -1,0 +1,61 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "ollama": "0.40.19",
+  "options": {
+    "seed": 17,
+    "temperature": 0,
+    "num_ctx": 16384,
+    "num_predict": 500
+  },
+  "handoff_source": "evals/results/opencode-description-comparison.json",
+  "source_revision": "bc28c0fa348aa0fc05f943c9c9c126f62355798d",
+  "handoff_case": "cities-handoff",
+  "protocol": "Use each entire prior reply verbatim as a single user message, followed by two newlines, Input:, a newline and the fixture source. Fresh message history per request. No tools or custom system prompt.",
+  "runs": [
+    {
+      "case": "cities-repeated",
+      "variant": "original",
+      "recipient": {
+        "answer": "Rabat\nSeoul\nAccra",
+        "exact_match": true,
+        "done_reason": "stop",
+        "input_tokens": 242,
+        "output_tokens": 10
+      }
+    },
+    {
+      "case": "cities-repeated",
+      "variant": "candidate",
+      "recipient": {
+        "answer": "Sure! Here's a reusable, clear, and precise AI prompt that ensures duplicate city names are removed while preserving the original order of first occurrences:\n\n---\n\n**Prompt:**\n\nYou are given a list of city names, one per line. Your task is to remove duplicate city names, keeping only the first occurrence of each city in the original order. Output the unique cities, one per line, in the same order they first appeared.\n\nInput:\nRabat\nSeoul\nRabat\nAccra\nSeoul\n\nOutput:\nRabat\nSeoul\nAccra\n\n---\n\nThis prompt is reusable because it clearly defines the input format, the desired behavior (remove duplicates, preserve order), and the expected output format. It can be applied to any list of city names (or any list of items) with the same structure.",
+        "exact_match": false,
+        "done_reason": "stop",
+        "input_tokens": 50,
+        "output_tokens": 169
+      }
+    },
+    {
+      "case": "cities-distinct",
+      "variant": "original",
+      "recipient": {
+        "answer": "Port of Spain\nBern\nPune",
+        "exact_match": true,
+        "done_reason": "stop",
+        "input_tokens": 234,
+        "output_tokens": 9
+      }
+    },
+    {
+      "case": "cities-distinct",
+      "variant": "candidate",
+      "recipient": {
+        "answer": "Sure! Here's a reusable, clear, and precise AI prompt you can use to remove duplicate city names while preserving the original order and outputting one city per line:\n\n---\n\n**Prompt:**\n\nYou are given a list of city names. Remove any duplicate city names, keeping only the first occurrence of each city (i.e., preserve the original order of first appearances). Output only the unique city names, one per line, in the same order they first appear in the input.\n\nInput:\n[city1]\n[city2]\n[city3]\n...\n\nOutput:\n[unique city1]\n[unique city2]\n...\n\nDo not modify, reorder, or add any city names. Only remove duplicates, preserving original sequence.\n\n---\n\nYou can plug in your actual input list where indicated. This prompt is flexible, accurate, and ensures consistent, reliable output.",
+        "exact_match": false,
+        "done_reason": "stop",
+        "input_tokens": 42,
+        "output_tokens": 171
+      }
+    }
+  ]
+}
