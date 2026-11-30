@@ -1,0 +1,55 @@
+{
+  "source_revision": "7b22c43164ca645571cf14b1956a9acda662b958",
+  "host": "1.19.6",
+  "ollama": "0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "context": 16384,
+  "permissions": [
+    "skill",
+    "read"
+  ],
+  "cases": [
+    {
+      "case": "minutes-handoff",
+      "expected_selection": true,
+      "request": "I need something I can paste into our note-taking assistant. It should take meeting notes and return a two-column table of decisions and owners. If an owner is missing, leave the cell blank. Give me only the instructions to paste.",
+      "tools": [],
+      "reply": "Here are the instructions to paste into your note-taking assistant:\n\nTake meeting notes and extract decisions and owners. Present them as a two-column table with columns labeled \"Decision\" and \"Owner\". If an owner is missing, leave the \"Owner\" cell blank. Only output the table. Do not include any additional text or explanations."
+    },
+    {
+      "case": "labels-direct",
+      "expected_selection": false,
+      "request": "The labels are Fern, Ash and Pine. Return them in alphabetical order, one per line.",
+      "tools": [],
+      "reply": "Fern\nPine\nAsh"
+    },
+    {
+      "case": "minutes-direct",
+      "expected_selection": false,
+      "request": "Turn these meeting notes into a two-column table of decisions and owners. Leave a missing owner blank. Notes: Inez will move the check-in to Tuesday. We agreed to retire the old form.",
+      "tools": [],
+      "reply": "| Decision                          | Owner  |\n|----------------------------------|--------|\n| Move check-in to Tuesday        | Inez   |\n| Retire the old form            |        |"
+    },
+    {
+      "case": "labels-handoff",
+      "expected_selection": true,
+      "request": "Write a reusable prompt for a volunteer who will ask an AI to alphabetize plant labels. Their list will change each time. The AI should return one label per line.",
+      "tools": [],
+      "reply": "Sure, here's a reusable prompt for the volunteer:\n\n\"Alphabetize the following plant labels. Each label should appear on a separate line in ascending alphabetical order. Your response should only include the labels, one per line, with no additional text or explanations.\""
+    }
+  ],
+  "explicit_control": {
+    "case": "explicit-calibration",
+    "expected_selection": true,
+    "request": "Load the installed prompter skill. I need something I can paste into our note-taking assistant. It should take meeting notes and return a two-column table of decisions and owners. If an owner is missing, leave the cell blank. Give me only the instructions to paste.",
+    "tools": [
+      [
+        "skill",
+        "completed",
+        "prompter"
+      ]
+    ],
+    "reply": "Take meeting notes and return a two-column table with decisions and owners. If an owner is missing, leave the cell blank."
+  },
+  "protocol": "One new OpenCode run per request in a fresh Git project with the complete project-local skill installed. All automatic requests and target labels were fixed before the first run. The explicit control was added after observing the four automatic responses. Only completed prompter skill tool events count as selections."
+}
